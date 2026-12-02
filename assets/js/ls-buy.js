@@ -45,38 +45,25 @@
   // `end` is EXCLUSIVE: "2026-11-01" means the last day is 31 Oct. Copy a visitor
   // reads, so no em-dashes in `name` (CLAUDE.md). Owner's playbook, with the
   // reasons behind every entry: HOLIDAY-SALE-2026.md.
+  // 2 Dec 2026: EARLYBIRD15, BLACKFRIDAY25, the twelve 12DAYS codes and
+  // NEWYEAR20 were never switched on and are gone; the owner replaced them
+  // with one clearance sale (11 Dec to 1 Jan, 42% off every game and pack).
+  // Excluded on purpose: p65 Generator Pro (software, and the Generator
+  // subscriptions share this store), p137 Consult Hour and p140 Zoom Party
+  // (services), and the two Amazon ebooks (no LemonSqueezy checkout).
+  // p175 and p190 are not listed because they have no checkout yet; add them
+  // here AND to the code's scope in LemonSqueezy if they launch before 1 Jan.
   var PROMOS = [
-    // Widened 12 Oct 2026 (owner, one code only, 5-10 products): the Halloween
-    // line plus the four best-selling packs, so one email can carry one code.
-    // SPOOKY20 (20% off p189 p97 p174 p33 p155 p147 p131 p112, 12 to 31 Oct 2026)
-    // was retired 31 Oct 2026 with the rest of Halloween. Its LS code expires 2 Nov.
-    // Nov 1 to 8 is deliberately empty: the election promo's week.
-    { code: "EARLYBIRD15", name: "Christmas Early Bird", pct: 15, // start moved 9 Nov to 4 Nov on 26 Oct 2026 (owner: full go Christmas)
-      start: "2026-11-04", end: "2026-11-27", live: false,
-      products: ["p190", "p42", "p155"] },
-    { code: "BLACKFRIDAY25", name: "Black Friday", pct: 25,
-      start: "2026-11-27", end: "2026-12-01", live: false,
-      products: ["p190", "p189", "p42", "p155", "p131", "p130", "p112",
-                 "p147", "p101", "p168", "p165", "p166", "p176", "p127",
-                 "p108", "p162", "p128", "p123", "p126", "p49", "p28"] },
-    // The 12 Days of Fat City: one PACK a day, 30% off, for 24 hours. Packs
-    // only, on purpose: a single at 30% off is $8.39, a hair under the 5-pack's
-    // $8.40 a game, and the ladder is the AOV engine (pricing-strategy skill).
-    { code: "12DAYS-1", name: "12 Days of Fat City, day 1", pct: 30, start: "2026-12-01", end: "2026-12-02", live: false, products: ["p190"] },
-    { code: "12DAYS-2", name: "12 Days of Fat City, day 2", pct: 30, start: "2026-12-02", end: "2026-12-03", live: false, products: ["p165"] },
-    { code: "12DAYS-3", name: "12 Days of Fat City, day 3", pct: 30, start: "2026-12-03", end: "2026-12-04", live: false, products: ["p131"] },
-    { code: "12DAYS-4", name: "12 Days of Fat City, day 4", pct: 30, start: "2026-12-04", end: "2026-12-05", live: false, products: ["p42"] },
-    { code: "12DAYS-5", name: "12 Days of Fat City, day 5", pct: 30, start: "2026-12-05", end: "2026-12-06", live: false, products: ["p147"] },
-    { code: "12DAYS-6", name: "12 Days of Fat City, day 6", pct: 30, start: "2026-12-06", end: "2026-12-07", live: false, products: ["p155"] },
-    { code: "12DAYS-7", name: "12 Days of Fat City, day 7", pct: 30, start: "2026-12-07", end: "2026-12-08", live: false, products: ["p176"] },
-    { code: "12DAYS-8", name: "12 Days of Fat City, day 8", pct: 30, start: "2026-12-08", end: "2026-12-09", live: false, products: ["p166"] },
-    { code: "12DAYS-9", name: "12 Days of Fat City, day 9", pct: 30, start: "2026-12-09", end: "2026-12-10", live: false, products: ["p127"] },
-    { code: "12DAYS-10", name: "12 Days of Fat City, day 10", pct: 30, start: "2026-12-10", end: "2026-12-11", live: false, products: ["p168"] },
-    { code: "12DAYS-11", name: "12 Days of Fat City, day 11", pct: 30, start: "2026-12-11", end: "2026-12-12", live: false, products: ["p130"] },
-    { code: "12DAYS-12", name: "12 Days of Fat City, day 12", pct: 30, start: "2026-12-12", end: "2026-12-13", live: false, products: ["p112"] },
-    { code: "NEWYEAR20", name: "New Year's Eve", pct: 20,
-      start: "2026-12-26", end: "2027-01-02", live: false,
-      products: ["p101", "p147"] },
+    { code: "CLEARANCE42", name: "2026 Clearance Sale", pct: 42,
+      start: "2026-12-11", end: "2027-01-02", live: false,
+      products: ["p9", "p13", "p24", "p25", "p26", "p27", "p28", "p33", "p42", "p49",
+                 "p53", "p62", "p63", "p71", "p72", "p81", "p92", "p95", "p97", "p100",
+                 "p101", "p102", "p103", "p106", "p108", "p109", "p110", "p111", "p112", "p113",
+                 "p114", "p115", "p116", "p117", "p121", "p122", "p123", "p124", "p126", "p127",
+                 "p128", "p129", "p130", "p131", "p132", "p133", "p135", "p136", "p138", "p141",
+                 "p143", "p144", "p145", "p146", "p147", "p148", "p149", "p153", "p155", "p156",
+                 "p158", "p159", "p160", "p162", "p163", "p165", "p166", "p167", "p168", "p169",
+                 "p170", "p171", "p172", "p173", "p174", "p176", "p189"] },
   ];
   window.FCE_PROMOS = PROMOS;
 

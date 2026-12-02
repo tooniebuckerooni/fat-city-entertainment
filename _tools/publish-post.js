@@ -94,6 +94,17 @@ function toHtml(md) {
       i++; continue;
     }
     if (/^\s*$/.test(line)) { i++; continue; }
+    // A ```html fenced block is passed through untouched (2 Dec 2026, for the
+    // New Year's Eve post's playable-card iframe). Opt-in: nothing else in a
+    // draft is raw HTML, so an ordinary "<" in prose is still escaped.
+    if (/^```html\s*$/.test(line)) {
+      const raw = [];
+      i++;
+      while (i < lines.length && !/^```\s*$/.test(lines[i])) { raw.push(lines[i]); i++; }
+      i++;
+      out.push(raw.join("\n"));
+      continue;
+    }
     if (/^[-*]\s/.test(line)) {
       const items = [];
       while (i < lines.length && /^[-*]\s/.test(lines[i])) {

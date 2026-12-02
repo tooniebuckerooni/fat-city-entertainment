@@ -7,6 +7,70 @@ switches each one on and off by date. **Start with section 3.**
 
 ---
 
+## 000. CURRENT PLAN (2 Dec 2026): the 2026 Clearance Sale and New Year's Eve
+
+**What happened to the plan below.** None of the October codes were ever
+created, so EARLYBIRD15, Black Friday, the 12 Days and NEWYEAR20 never ran, and
+p175 and p190 never launched (both still staged, no checkout link). Owner, 2 Dec:
+*"We blanked on black Friday entirely. Let's just roll it into an early Boxing day
+sale. 42% 2026 clearance sale."* Those entries are gone from `PROMOS`; sections
+3D and 4 are history.
+
+**The sale.** `CLEARANCE42`, 42% off, **11 Dec to 1 Jan** inclusive, on 77
+products: every game, pack and club with a LemonSqueezy checkout. Excluded: p65
+Generator Pro and the Generator subscriptions (shared store), p137 Consult Hour,
+p140 Zoom Party, and the two Amazon ebooks. A flat percentage keeps every pack
+cheaper per game than singles, so no new ladder inversion. It is a code, not a
+price change, so no former-price claim is made and nothing needs reverting.
+
+Prices after the code (what the chip under each price will say):
+
+| | Now | With CLEARANCE42 |
+|---|---|---|
+| Any single game | $11.99 | $6.95 |
+| 5-packs (Year Was, Decades, Things In Songs) | $41.99 | $24.35 |
+| Christmas Party Trivia 3-Pack (p42) | $53.99 | $31.31 |
+| Holidays 6-Pack (p155) | $57.56 | $33.38 |
+| Starter Pack / Bronze (p131) | $79.00 | $45.82 |
+| Silver Club (p130) | $193.75 | $112.37 |
+| Gold Club (p112) | $386.49 | $224.16 |
+
+LemonSqueezy computes its own discount and may differ from the chip by a cent.
+
+**Owner, in LemonSqueezy, before 11 Dec:**
+1. Create discount code **`CLEARANCE42`**: 42% off, **scoped to exactly the 77
+   products** in the `CLEARANCE42` entry of `assets/js/ls-buy.js` (not
+   store-wide: that would discount Generator subscriptions), starts on or before
+   11 Dec, **expires 3 Jan** (a day after the site's end, per the time-zone note
+   in `ls-buy.js`).
+2. Tell the agent "CLEARANCE42 is live". It flips `live: true`, runs
+   `check-promos.js`, and merges. The tile tags are already planted (hidden).
+3. Optional, same sitting: launch p175 and/or p190 (section 3A/3B). If either
+   launches before 1 Jan, add it to the code's scope AND to the entry.
+
+**The New Year's Eve freebie, staged 2 Dec:**
+- **Round:** `_content/season-rounds/new-years-eve-2026.json`, "Remember 2026?",
+  ten year-in-review questions (Super Bowl LX, the halftime show, Milan Cortina
+  twice, the Oscars, Artemis II, Eurovision, the 250th, the World Cup final, the
+  World Series). Non-political. `check-city-rounds.js --season`: **10/10**
+  against Wikipedia. Written and evidenced by the same agent, so it still needs
+  the owner's read before `"status": "live"`.
+- **Phone card:** New Year's Eve Bingo, `play/new-years-eve.*` on
+  `tooniebuckerooni/bingocardgenerator2` branch `claude/serene-lovelace-m2arto`.
+  No landing page there (that domain is demoted); every share link and the
+  embed's canonical point at the Fat City post.
+- **Post:** `/triviahostresources/new-years-eve-trivia-and-bingo/` (draft
+  `blog09-…`), with the round, the embedded card, then The Year Was... (p101),
+  Decades (p147), the GK 5-Pack (p176) and the Gold Club. On the blog index and
+  in the sitemap. **It links the round, so it ships when the round goes live,
+  and the card branch must merge first** or the embed is blank.
+- The NYE countdown chips on p101/p147 (`add-season-countdown.js`) already exist.
+
+**Takedown:** nothing to revert on 2 Jan; the code expires and the chip stops.
+After New Year's, retitle the post evergreen and take "2026" out of the title tag.
+
+---
+
 ## 00. THIS WEEK (written 26 Oct 2026): the owner's list, in order
 
 Owner, 26 Oct: Halloween parties did not sell; move fast on Election Party,

@@ -2741,3 +2741,9 @@ p.fce-reviews-kicker {
   font-weight: 700;
 }
 .fce-promo-xs { color: #b0122b; font-weight: 600; }
+
+/* A playable bingo card embedded in a post (New Year's Eve post, 2 Dec 2026).
+   The iframe is bingocardgenerator.online/play/<game>.html; its card is about
+   820px tall in a 346px column, so the height is fixed rather than measured. */
+.fce-play-embed { margin: 1.5em auto; max-width: 440px; }
+.fce-play-embed iframe { display: block; width: 100%; height: 840px; border: 0; border-radius: 12px; background: #fff; }

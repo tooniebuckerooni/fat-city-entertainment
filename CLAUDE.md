@@ -1270,6 +1270,9 @@ footer, theme, the lot) — never hand-write one from scratch, clone via the
   **`_tools/add-pillar-uplinks.js`** (so it is on the live page without one).
   The tool places it at the end of the prose, which on the six blog posts means
   **before** the "Complete Your Night" CTA, not after the buy buttons.
+- **A draft can carry raw HTML in a ```` ```html ```` fenced block** (2 Dec 2026, for the
+  New Year's Eve post's playable-card iframe, styled `.fce-play-embed`). Nothing
+  else in a draft is raw; prose `<` is still escaped.
 - **`publish-post.js` on an EXISTING post is destructive. Do not "just
   re-publish" to add something.** Measured on a real post 11 Sept 2026: it
   regenerates the page from the Zoo Rock template and throws away everything

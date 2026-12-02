@@ -1,0 +1,12 @@
+{ "slug": "new-years-eve-2026", "checked": "2026-12-02", "items": [
+  {"n": 1, "verdict": "confirmed", "wiki": "en:Super_Bowl_LX", "quote": "Seattle Seahawks defeated the American Football Conference (AFC) champion New England Patriots 29–13", "match": "Seahawks", "note": ""},
+  {"n": 2, "verdict": "confirmed", "wiki": "en:Super_Bowl_LX_halftime_show", "quote": "It was headlined by Bad Bunny and featured guest appearances from Lady Gaga", "match": "Bad Bunny", "note": "The Grammy half of the clue: 68th Grammys, 1 Feb 2026, Album of the Year for DeBI TiRAR MaS FOToS (NPR, PBS). Super Bowl LX was 8 Feb."},
+  {"n": 3, "verdict": "confirmed", "wiki": "en:2026_Winter_Olympics", "quote": "Milan and Cortina d'Ampezzo were selected as the host cities on 24 June 2019", "match": "Cortina", "note": "Accept 'Cortina'."},
+  {"n": 4, "verdict": "confirmed", "wiki": "en:2026_Winter_Olympics_medal_table", "quote": "Norwegian athletes also won the most gold medals with 18, breaking the previous record of 16 golds set by the Norwegians at the 2022 Winter Olympics", "match": "Norw", "note": ""},
+  {"n": 5, "verdict": "confirmed", "wiki": "en:98th_Academy_Awards", "quote": "Golden\" from KPop Demon Hunters – Music and lyrics by Ejae", "match": "Golden", "note": "Bolded (winner) line of the Best Original Song list. Same article: 'KPop Demon Hunters with two'."},
+  {"n": 6, "verdict": "confirmed", "wiki": "en:Artemis_II", "quote": "Canadian Space Agency astronaut Jeremy Hansen the only person not from the United States", "match": "Jeremy Hansen", "note": ""},
+  {"n": 7, "verdict": "confirmed", "wiki": "en:Eurovision_Song_Contest_2026", "quote": "and gave Bulgaria its first win in the contest", "match": "Bulgaria", "note": ""},
+  {"n": 8, "verdict": "confirmed", "wiki": "en:United_States_Semiquincentennial", "quote": "was the 250th anniversary of the United States Declaration of Independence", "match": "250th", "note": "Civic, not partisan."},
+  {"n": 9, "verdict": "confirmed", "wiki": "en:2026_FIFA_World_Cup_final", "quote": "Ferran Torres scored from a Nico Williams header to secure a 1–0 victory for Spain", "match": "Spain", "note": ""},
+  {"n": 10, "verdict": "confirmed", "wiki": "en:2026_World_Series", "quote": "The Brewers defeated the Rays in five games to win their first championship in franchise history", "match": "Brewers", "note": ""}
+] }

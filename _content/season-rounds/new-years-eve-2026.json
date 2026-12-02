@@ -1,0 +1,52 @@
+{
+  "title": "Remember 2026? New Year's Eve Trivia",
+  "status": "draft",
+  "round": {
+    "name": "Remember 2026?",
+    "format": "open",
+    "ageRange": "family",
+    "points": 10,
+    "questions": [
+      {
+        "q": "In February, which team beat the New England Patriots to win Super Bowl LX?",
+        "a": "The Seattle Seahawks"
+      },
+      {
+        "q": "Which Puerto Rican superstar headlined the Super Bowl LX halftime show, one week after winning Album of the Year at the Grammys?",
+        "a": "Bad Bunny"
+      },
+      {
+        "q": "The 2026 Winter Olympics were shared between Milan and which Italian mountain resort?",
+        "a": "Cortina d'Ampezzo"
+      },
+      {
+        "q": "Which country won the most gold medals at those Winter Games, 18 of them, a record?",
+        "a": "Norway"
+      },
+      {
+        "q": "KPop Demon Hunters won two Oscars in March, including Best Original Song. Name the song.",
+        "a": "Golden"
+      },
+      {
+        "q": "In April, Artemis II flew four astronauts around the Moon. Three were American; which country was the fourth astronaut from?",
+        "a": "Canada (astronaut Jeremy Hansen)"
+      },
+      {
+        "q": "Dara's song \"Bangaranga\" won Eurovision in Vienna in May, giving which country its first ever win?",
+        "a": "Bulgaria"
+      },
+      {
+        "q": "July 4, 2026 marked which anniversary of the Declaration of Independence?",
+        "a": "The 250th"
+      },
+      {
+        "q": "Ferran Torres scored the only goal, in extra time, as which country beat Argentina in the World Cup final in July?",
+        "a": "Spain"
+      },
+      {
+        "q": "In October, which team won the first World Series in its history, beating the Tampa Bay Rays in five games?",
+        "a": "The Milwaukee Brewers"
+      }
+    ]
+  }
+}
