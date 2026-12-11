@@ -17,6 +17,7 @@
 //   blog posts (109)    BlogPosting + BreadcrumbList  (+ HowTo on the guide)
 //   blog landing        Blog
 //   faqs.html           FAQPage
+//   trivia-show-maker-plans.html  Product + 3 Offers + BreadcrumbList
 //   index.html          Organization + WebSite
 //   song lists (51)     MusicPlaylist + BreadcrumbList  (hub: CollectionPage)
 //
@@ -254,6 +255,56 @@ function product(html, url) {
     };
   }
   return node;
+}
+
+// The Trivia Show Maker plans page (11 Dec 2026). It sells three things on its
+// own page, with prices and buy buttons, and carried no structured data at all:
+// Ahrefs' 9 Dec crawl flagged it as a product page missing Product schema. It is
+// not a Weebly product page, so product() can't read it; the offers are read off
+// the plan cards themselves (.fce-plan-card), so a price edit on the page carries
+// through on the next --write. USD like every other price on the site. The
+// subscription card says "/mo", so its offer says monthly in the
+// UnitPriceSpecification rather than passing the monthly fee off as a one-time
+// price. No rating or review markup, same rule as everywhere else.
+function planPage(html, url) {
+  const offers = [];
+  const re = /<div class="fce-plan-card[^"]*">([\s\S]*?)<a class="fce-cta"[^>]*href="([^"]*)"/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const card = m[1];
+    const name = clean(attr(card, /class="fce-plan-card-name">([\s\S]*?)<\/div>/i) || "");
+    const priceHtml = attr(card, /class="fce-plan-card-price">([\s\S]*?)<\/div>/i) || "";
+    const price = attr(priceHtml, /\$([0-9]+(?:\.[0-9]{2})?)/);
+    if (!name || !price) continue;
+    const offer = {
+      "@type": "Offer",
+      name,
+      url,
+      price,
+      priceCurrency: "USD",
+      availability: /lemonsqueezy/i.test(m[2]) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      seller: { "@id": ORG_ID },
+    };
+    if (/\/mo\b/i.test(priceHtml)) {
+      offer.priceSpecification = {
+        "@type": "UnitPriceSpecification",
+        price,
+        priceCurrency: "USD",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+      };
+    }
+    offers.push(offer);
+  }
+  if (!offers.length) return null;
+  return {
+    "@type": "Product",
+    name: "Trivia Show Maker Pro Credits",
+    url,
+    description: metaDesc(html) ? clean(metaDesc(html)) : undefined,
+    image: ogImage(html) || undefined,
+    brand: { "@type": "Brand", name: "Fat City Entertainment" },
+    offers,
+  };
 }
 
 function collection(html, url) {
@@ -511,6 +562,16 @@ for (const file of walk(REPO).sort()) {
         { name: c.name, url },
       ]));
       bump("category");
+    }
+  } else if (rel === "trivia-show-maker-plans.html") {
+    const p = planPage(html, url);
+    if (p) {
+      graph.push(p, breadcrumbs([
+        { name: "Home", url: SITE + "/" },
+        { name: "Trivia Show Maker", url: SITE + "/trivia-show-maker/" },
+        { name: "Credits & Plans", url },
+      ]));
+      bump("plans page");
     }
   } else if (rel === "aboutus.html") {
     // person().url points here, so this is where the full entity belongs.
