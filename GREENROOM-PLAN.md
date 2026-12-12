@@ -7,8 +7,10 @@ corrections are folded in below and it added nothing this doesn't already say.
 
 **Status: live.** The `green-room` thread is deployed and taking real
 comments on `/features.html` (Worker + D1 + daily bake, all working — see
-`README-greenroom.md` for the technical reference). `hosting`,
-`trivia-generator`, `bingo`, and `triv101` are configured in
+`README-greenroom.md` for the technical reference). `hosting` launched in
+Dec 2026 on `/gameshowhosts.html` with the second-trivia-night question
+pinned (the walk-in anchor post is parked for later). `trivia-generator`,
+`bingo`, and `triv101` are configured in
 `greenroom-api/seed/threads.json` but not yet launched — see §7/§8 for what's
 actually left. Decisions marked ✅ are settled; ❓ are still open.
 

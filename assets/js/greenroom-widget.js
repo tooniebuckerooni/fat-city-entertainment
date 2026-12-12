@@ -35,10 +35,9 @@
     },
     "hosting": {
       kind: "category",
-      prompt: "One more, optional: how did you get your first venue?",
-      label: "How you got in",
-      options: ["Someone referred me", "I was already a regular there", "Cold walk-in",
-                "Cold email or DM", "They approached me", "Through an agency or operator"]
+      prompt: "One more, optional: would a second trivia night at your venue bother you?",
+      label: "Your answer",
+      options: ["Not at all", "A little", "A lot", "Only without a heads-up", "I run the venue"]
     },
     "trivia-generator": {
       kind: "item", prompt: "One more, optional: add the theme to the list.", label: "Theme"
@@ -55,8 +54,8 @@
   var COPY = {
     "green-room": { title: "The Green Room", tagline: "Hosts talking shop",
       norm: "Share your own numbers. Don't tell anyone else what to charge." },
-    "hosting": { title: "The Green Room", tagline: "Getting the gig",
-      norm: "Share what worked for you. Don't tell anyone else what to charge." }
+    "hosting": { title: "The Green Room", tagline: "Keeping the gig",
+      norm: "Share what happened at your venue. Keep names out of it." }
   };
   var DEFAULT_COPY = { title: "The Green Room", tagline: "Talking shop", norm: "Share your own experience." };
 
