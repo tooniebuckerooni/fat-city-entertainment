@@ -91,7 +91,9 @@ now does:
       engine that runs on the players themselves, the same indexability
       pattern the Green Room already proves out (`_tools/bake-green-room.js`
       is a template for this, not a rewrite).
-- [ ] **Finish the `/triv101/surveys.html` bake** (see the SEO item above) —
+- [x] **Finish the `/triv101/surveys.html` bake** (Dec 2026: real page with the 100
+      seed questions baked in, noindex removed, back in the sitemap; the per-prompt
+      results pages above are still open) (see the SEO item above) —
       it's the same underlying idea: real survey content, statically
       rendered, indexable. Doing both at once is likely less work than doing
       them separately.
