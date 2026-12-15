@@ -363,6 +363,11 @@
       } });
     } catch (err) { /* the gift must never break checkout */ }
   }
+  // Preview without buying: add ?nye-gift-preview to any page with a buy button.
+  if (/[?&]nye-gift-preview\b/.test(location.search)) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { nyeGiftShow(); });
+    else setTimeout(nyeGiftShow, 0);
+  }
   function nyeGiftShow() {
     if (document.getElementById("nye-gift")) return;
     var box = document.createElement("div");
