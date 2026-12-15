@@ -78,7 +78,7 @@ for n, slug in ((1, "new-years-eve-countdown"), (2, "new-years-eve-party-songs")
 sheet = [["#", "Round 1: Countdown to Midnight", "Round 2: Party Songs"]] + [[str(i), "", ""] for i in range(1, 11)] + [["", "Total:", "Total:"]]
 t = table(sheet, [0.4 * inch, 3.05 * inch, 3.05 * inch]); t.setStyle(TableStyle([("ROWHEIGHT", (0, 1), (-1, -1), 26)]))
 trivia += [PageBreak(), Paragraph("Team answer sheet", H2), para("Team name: ______________________________________"), Spacer(1, 10), t,
-           Spacer(1, 18), Paragraph("Want another night? Every game at " + SITE + " is 44% off with code BOXINGDAY44 through December 30.", SMALL)]
+           Spacer(1, 18), Paragraph("Want another night? A third off games for your next party, through December 30. Use code PARTYTHIRD at " + SITE + ".", SMALL)]
 build("new-years-eve-trivia-night.pdf", "New Year's Eve Trivia Night", trivia)
 
 # ---- Music bingo: free with any purchase ----
