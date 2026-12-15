@@ -1169,10 +1169,17 @@ write the `.html`.
 - **D1** database `triv101`. **Ably** provides live vote/comment updates.
   Secrets on the Worker: `ADMIN_PASS`, `ABLY_API_KEY` (set in the CF dashboard;
   NOT in the repo). Vars: `QUOTA=100`, `ADMIN_USER=admin`.
-- Flow: users vote on answers / comment / suggest questions. Comments are
-  visible immediately (moderated by removal). Suggested questions are hidden
-  until approved in `/admin`. When a prompt hits the 100-vote quota, a moderator
-  **confirms** it and its top 3 snapshot into `/api/game-bank` → the game.
+- Flow: users ask questions (`/api/suggest`, from the "Ask the crowd" box on
+  `/triv101/surveys.html`), answer, vote and comment. Questions, answers and
+  comments that trip the WordJab profanity filter are refused. Asked questions
+  stay hidden until approved in `/admin`. **Auto-graduation (Dec 2026 branch
+  `triv101-overhaul-phase1`):** the answer or vote that takes an approved
+  question to `QUOTA` flips it to `confirmed`, and `/api/game-bank` serves its
+  top 3 live, so hiding a bad answer later also swaps it out of the game.
+  `/admin/confirm` is now only a manual override. `GET /api/prompt?id=` gives
+  any question's status and tally, for share links.
+- Test the whole pipeline with no installs: `node triv101-api/test/pipeline.test.mjs`
+  (Node's built-in SQLite stands in for D1).
 - **The Worker was deployed by pasting code into the CF dashboard**, so Worker
   code changes don't go live until re-pasted — UNLESS someone connects it to
   Git (Workers Builds). Setting that up needs the D1 `database_id` in

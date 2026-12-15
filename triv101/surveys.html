@@ -130,6 +130,12 @@
     .step p{color:#cfd2ee;font-size:.95rem}
 
     /* All questions (baked, indexable) */
+    .ask{margin:0 0 40px}
+    .ask form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .ask input{flex:1 1 320px;min-width:0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit}
+    .ask .mine{list-style:none;padding:0;margin:14px 0 0}
+    .ask .mine li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);color:#cfd2ee}
+    .ask .mine .st{font-size:.85rem;color:var(--dim)}
     .allq{margin-bottom:40px}
     .allq p.sub{color:var(--dim);margin-bottom:14px}
     .allq ol{columns:2;column-gap:28px;padding-left:22px}
@@ -201,12 +207,25 @@
       <p class="msg" id="msg"></p>
     </section>
 
+    <section class="card ask" aria-labelledby="askh">
+      <span class="tag">Ask the crowd</span>
+      <h2 id="askh">Got a question you want everyone to answer?</h2>
+      <p class="hint">Ask it here. Once we check it's friendly, it opens to everyone. When 100 people have answered, it becomes a real Triv 101 question and you can say you wrote it.</p>
+      <form id="askForm" autocomplete="off">
+        <label class="sr" for="askInput">Your survey question</label>
+        <input id="askInput" maxlength="140" minlength="8" placeholder="Name something you always forget to pack..." required>
+        <button class="btn btn-go" id="askBtn" type="submit">Send my question</button>
+      </form>
+      <p class="msg" id="askMsg" aria-live="polite"></p>
+      <ul class="mine" id="mine" hidden></ul>
+    </section>
+
     <section aria-labelledby="how">
       <h2 id="how">How your answer ends up in the game</h2>
       <div class="steps">
-        <div class="step"><div class="num">1</div><h3>You answer</h3><p>Each question collects answers until it reaches 100 responses.</p></div>
+        <div class="step"><div class="num">1</div><h3>You ask and answer</h3><p>Anyone can ask a question. Each one collects answers until it reaches 100 responses.</p></div>
         <div class="step"><div class="num">2</div><h3>The crowd decides</h3><p>Matching answers are counted together, so the most common ones rise to the top.</p></div>
-        <div class="step"><div class="num">3</div><h3>It goes into Triv 101</h3><p>Once a question is full, its top 3 answers become a real question in the game.</p></div>
+        <div class="step"><div class="num">3</div><h3>It goes into Triv 101</h3><p>The moment a question hits 100 answers, its top 3 go straight into the game. No waiting.</p></div>
       </div>
     </section>
 
@@ -340,6 +359,8 @@
     "use strict";
     var API = "https://triv101-api.dustinramsbottom.workers.dev";
     var KEY = "triv101_answered_v1";
+    var ASKED = "triv101_asked_v1";
+    var lastMine = "";
     var $ = function(id){ return document.getElementById(id); };
     var quota = 100, prompts = [], current = null, live = false;
 
@@ -378,6 +399,7 @@
       $("answerForm").style.display = "";
       $("preActions").style.display = "";
       $("msg").textContent = ""; $("msg").className = "msg";
+      $("nextBtn").textContent = "Next question";
       if (!p) {
         $("q").textContent = "You've answered every open question. Legend.";
         $("hint").textContent = "New questions get added as the old ones fill up. Come back soon, or go play the game.";
@@ -435,9 +457,11 @@
       .then(function(res){
         if (!res.ok) {
           var full = res.d && /not open/.test(res.d.error || "");
+          if (res.d && /friendlier/.test(res.d.error || "")) throw new Error(res.d.error);
           throw new Error(full ? "This one just filled up and is heading into the game. Try the next question." : "That didn't go through. Give it another try.");
         }
-        answered[p.id] = 1; save(); count(); markList();
+        answered[p.id] = 1; save(); count(); markList(); lastMine = text;
+        if (res.d && res.d.graduated) { $("msg").textContent = "Your answer was number 100. This question just went into the game!"; $("msg").className = "msg"; }
         track("triv101_survey_answer", { prompt_id: p.id });
         // Pull fresh totals so the reveal includes this answer.
         return load().then(function(){
@@ -456,7 +480,8 @@
     $("shareBtn").addEventListener("click", function(){
       if (!current) return;
       var url = "https://www.fatcityentertainment.com/triv101/surveys.html?q=" + encodeURIComponent(current.id);
-      var text = current.q + " What's the first thing that comes to mind?";
+      var shown = $("reveal").classList.contains("on") && lastMine;
+      var text = shown ? "I said \"" + lastMine + "\" to \"" + current.q + "\" What would you say?" : current.q + " What's the first thing that comes to mind?";
       track("triv101_survey_share", { prompt_id: current.id });
       if (navigator.share) { navigator.share({ title: "Triv 101 survey", text: text, url: url }).catch(function(){}); return; }
       var done = function(){ $("msg").textContent = "Link copied. Send it to a friend."; $("msg").className = "msg"; };
@@ -479,11 +504,80 @@
       $("answerInput").focus({ preventScroll: true });
     });
 
-    count(); markList();
+    // ---- Ask the crowd
+    var asked = [];
+    try { asked = JSON.parse(localStorage.getItem(ASKED)) || []; } catch (e) {}
+    function saveAsked(){ try { localStorage.setItem(ASKED, JSON.stringify(asked.slice(-20))); } catch (e) {} }
+    function shareLink(id, q){
+      var url = "https://www.fatcityentertainment.com/triv101/surveys.html?q=" + encodeURIComponent(id);
+      var text = "I asked the crowd: \"" + q + "\" What would you say?";
+      track("triv101_question_share", { prompt_id: id });
+      if (navigator.share) { navigator.share({ title: "Triv 101 survey", text: text, url: url }).catch(function(){}); return; }
+      var done = function(){ $("askMsg").textContent = "Link copied. Send it to a friend."; $("askMsg").className = "msg"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function(){ prompt("Copy this link:", url); });
+      else prompt("Copy this link:", url);
+    }
+    var STATUS = { pending: "Waiting for a quick check", surveying: "Open for answers", confirmed: "In the game!" };
+    function drawMine(){
+      var ul = $("mine"); ul.innerHTML = ""; ul.hidden = !asked.length;
+      asked.slice().reverse().forEach(function(a){
+        var li = document.createElement("li");
+        var t = document.createElement("span"); t.textContent = a.q;
+        var st = document.createElement("span"); st.className = "st";
+        st.textContent = (STATUS[a.status] || "Sent") + (a.status === "surveying" && a.total ? ", " + a.total + " of " + quota + " answers" : "");
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-ghost btn-small"; b.textContent = "Share it";
+        b.addEventListener("click", function(){ shareLink(a.id, a.q); });
+        li.appendChild(t); li.appendChild(st); li.appendChild(b); ul.appendChild(li);
+      });
+    }
+    function refreshMine(){
+      asked.forEach(function(a){
+        fetch(API + "/api/prompt?id=" + encodeURIComponent(a.id)).then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(d){ if (d) { a.status = d.status; a.total = d.total; saveAsked(); drawMine(); } }).catch(function(){});
+      });
+    }
+    $("askForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var q = $("askInput").value.trim();
+      if (q.length < 8) return;
+      $("askBtn").disabled = true; $("askMsg").textContent = "";
+      fetch(API + "/api/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: q }) })
+        .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+        .then(function(res){
+          if (!res.ok || !res.d.id) throw new Error((res.d && res.d.error) || "That didn't go through. Give it another try.");
+          if (!asked.some(function(a){ return a.id === res.d.id; })) asked.push({ id: res.d.id, q: q, status: res.d.pending ? "pending" : "surveying" });
+          saveAsked(); drawMine(); refreshMine();
+          $("askInput").value = "";
+          $("askMsg").textContent = res.d.duplicate ? "Someone already asked that one, so it's on your list too. Share it to get answers rolling." : "Got it. It opens to everyone once we check it. Share it so your friends answer first.";
+          $("askMsg").className = "msg";
+          track("triv101_question_ask", { duplicate: !!res.d.duplicate });
+        })
+        .catch(function(err){ $("askMsg").textContent = err.message; $("askMsg").className = "msg err"; })
+        .then(function(){ $("askBtn").disabled = false; });
+    });
+
+    // A shared link to a question that isn't open right now: say where it stands.
+    function showShared(id){
+      return fetch(API + "/api/prompt?id=" + encodeURIComponent(id)).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+        if (!d) return false;
+        if (d.status === "surveying") { show({ id: d.id, q: d.q, answers: d.answers, total: d.total }); return true; }
+        show(null); current = { id: d.id, q: d.q };
+        $("q").textContent = d.q;
+        if (d.status === "pending") { $("hint").textContent = "This question is waiting for a quick check. It opens soon, so try another one for now."; return true; }
+        $("hint").textContent = "This one is full and already in the game. Here's what the crowd said.";
+        reveal({ answers: d.answers, total: d.total }, "");
+        $("nextBtn").textContent = "Answer a different one";
+        return true;
+      }).catch(function(){ return false; });
+    }
+
+    count(); markList(); drawMine();
     load().then(function(){
+      refreshMine();
       var want = new URLSearchParams(location.search).get("q");
       var p = want && prompts.filter(function(x){ return x.id === want; })[0];
-      show(p || pick());
+      if (p || !want || !live) return show(p || pick());
+      return showShared(want).then(function(ok){ if (!ok) show(pick()); });
     });
   })();
   </script>
