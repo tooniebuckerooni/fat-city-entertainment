@@ -90,6 +90,53 @@
       ],
       "utm_content": "election-night-2026",
       "note": "Free, non-partisan (ELECTION-PLAN.md): broadcast moments only, no names, no outcome squares. Neutral navy/cream/gold, never one party's colour. Built 26 Oct 2026."
+    },
+    {
+      "slug": "new-years-eve",
+      "name": "New Year's Eve music bingo",
+      "title": "New Year's Eve Music Bingo",
+      "squares": [
+        "Auld Lang Syne",
+        "Happy New Year",
+        "What Are You Doing New Year's Eve?",
+        "New Year's Day",
+        "1999",
+        "Celebration",
+        "I Gotta Feeling",
+        "Party Rock Anthem",
+        "Dancing Queen",
+        "Uptown Funk",
+        "Countdown",
+        "The Final Countdown",
+        "Raise Your Glass",
+        "Shut Up and Dance",
+        "Good Feeling",
+        "Hey Ya!",
+        "Don't Stop Me Now",
+        "Mr. Brightside",
+        "Shake It Off",
+        "Firework",
+        "Tik Tok",
+        "We Found Love",
+        "Levitating",
+        "Happy",
+        "Get Lucky",
+        "Don't Stop Believin'",
+        "Sweet Caroline",
+        "(I've Had) The Time of My Life",
+        "Tonight Tonight",
+        "Closing Time"
+      ],
+      "theme": "custom",
+      "colours": [
+        "#0E0E1A",
+        "#F5E6B8",
+        "#D4AF37",
+        "#FFFFFF",
+        "#D4AF37"
+      ],
+      "utm_content": "nye-free-night",
+      "note": "Free NYE Music Bingo and Trivia Night (Dec 2026), song list in _content/nye-night/songs.json."
     }
   ]
 }
