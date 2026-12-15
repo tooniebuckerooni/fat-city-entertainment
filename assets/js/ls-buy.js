@@ -342,11 +342,11 @@
     try { stickyBar(); } catch (e) { /* never let the bar break a buy button */ }
   }
 
-  // Free NYE Night gift (Dec 2026): after an overlay checkout of US$15 or more,
-  // up to the end of New Year's Eve (Toronto), show a link to the gift page.
+  // Free NYE Night gift (Dec 2026): after any overlay checkout, up to the end
+  // of New Year's Eve (Toronto), show a link to the gift page.
   // Runs only for overlay checkouts on this site; the gift page is unlisted,
   // not secret. Remove after 1 Jan 2027.
-  var NYE_GIFT = { minCents: 1500, endsUtc: Date.UTC(2027, 0, 1, 5, 0, 0),
+  var NYE_GIFT = { endsUtc: Date.UTC(2027, 0, 1, 5, 0, 0),
                    url: "/thank-you/new-years-eve-night.html" };
   function nyeGiftSetup() {
     try {
@@ -355,10 +355,6 @@
       if (!window.LemonSqueezy || !window.LemonSqueezy.Setup) return;
       window.LemonSqueezy.Setup({ eventHandler: function (e) {
         if (!e || e.event !== "Checkout.Success") return;
-        var d = e.data || {}, o = (d.order && (d.order.data || d.order)) || d;
-        var a = o.attributes || o;
-        var cents = Number(a.total_usd != null ? a.total_usd : a.total);
-        if (!(cents >= NYE_GIFT.minCents)) return;
         nyeGiftShow();
       } });
     } catch (err) { /* the gift must never break checkout */ }
