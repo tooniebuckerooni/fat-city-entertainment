@@ -336,9 +336,48 @@
       s.id = "lemon-js";
       s.src = "https://assets.lemonsqueezy.com/lemon.js";
       s.defer = true;
+      s.onload = nyeGiftSetup;
       document.body.appendChild(s);
     }
     try { stickyBar(); } catch (e) { /* never let the bar break a buy button */ }
+  }
+
+  // Free NYE Night gift (Dec 2026): after an overlay checkout of US$15 or more,
+  // up to the end of New Year's Eve (Toronto), show a link to the gift page.
+  // Runs only for overlay checkouts on this site; the gift page is unlisted,
+  // not secret. Remove after 1 Jan 2027.
+  var NYE_GIFT = { minCents: 1500, endsUtc: Date.UTC(2027, 0, 1, 5, 0, 0),
+                   url: "/thank-you/new-years-eve-night.html" };
+  function nyeGiftSetup() {
+    try {
+      if (Date.now() >= NYE_GIFT.endsUtc) return;
+      if (window.createLemonSqueezy) window.createLemonSqueezy();
+      if (!window.LemonSqueezy || !window.LemonSqueezy.Setup) return;
+      window.LemonSqueezy.Setup({ eventHandler: function (e) {
+        if (!e || e.event !== "Checkout.Success") return;
+        var d = e.data || {}, o = (d.order && (d.order.data || d.order)) || d;
+        var a = o.attributes || o;
+        var cents = Number(a.total_usd != null ? a.total_usd : a.total);
+        if (!(cents >= NYE_GIFT.minCents)) return;
+        nyeGiftShow();
+      } });
+    } catch (err) { /* the gift must never break checkout */ }
+  }
+  function nyeGiftShow() {
+    if (document.getElementById("nye-gift")) return;
+    var box = document.createElement("div");
+    box.id = "nye-gift";
+    box.setAttribute("role", "dialog");
+    box.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483647;" +
+      "max-width:420px;width:calc(100% - 32px);background:#0e0e1a;color:#fff;border:2px solid #d4af37;" +
+      "border-radius:12px;padding:18px 20px;font:16px/1.5 Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)";
+    box.innerHTML = '<strong style="color:#d4af37">Your free gift is ready.</strong> ' +
+      "Thanks for your order! Your New Year's Eve Music Bingo and Trivia Night is free with it. " +
+      '<a href="' + NYE_GIFT.url + '" style="display:inline-block;margin-top:10px;background:#d4af37;color:#0e0e1a;' +
+      'font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none">Get my free NYE Night</a> ' +
+      '<button type="button" aria-label="Close" style="float:right;background:none;border:0;color:#fff;font-size:20px;cursor:pointer">&times;</button>';
+    box.querySelector("button").onclick = function () { box.remove(); };
+    document.body.appendChild(box);
   }
 
   // A sticky buy bar for phones.

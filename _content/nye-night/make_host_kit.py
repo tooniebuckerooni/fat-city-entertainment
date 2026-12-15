@@ -36,12 +36,12 @@ def table(rows, widths, header=True):
 def para(s): return Paragraph(s, P)
 
 story = [Paragraph("New Year's Eve Music Bingo and Trivia Night", H1),
-         Paragraph("Free host kit from Fat City Entertainment", ParagraphStyle("sub", parent=P, alignment=1, textColor=GOLD, fontSize=13)),
+         Paragraph("Your free gift from Fat City Entertainment", ParagraphStyle("sub", parent=P, alignment=1, textColor=GOLD, fontSize=13)),
          Spacer(1, 14),
          para("Everything for a complete New Year's Eve: two rounds of trivia, a full game of music bingo and a run of show that lands on midnight. Print this, print your bingo cards, build the playlist and you are ready."),
          Paragraph("What you need", H2),
          para("1. <b>Bingo cards:</b> open <b>" + SITE + "/cards/new-years-eve/</b>, choose how many players you have and print. Every card is different."),
-         para("2. <b>The playlist:</b> the 30 songs on page 4, on Spotify, YouTube or your own library. Shuffle them."),
+         para("2. <b>The playlist:</b> the 30 songs on page 4. They are all in the Spotify playlist \"New Year's Eve Music Bingo\", linked from your download page. Press shuffle."),
          para("3. <b>Trivia:</b> read the questions from pages 2 and 3, or put them on a screen: <b>" + SITE + "/trivia-show-maker/?round=new-years-eve-countdown</b> and <b>?round=new-years-eve-party-songs</b>."),
          para("4. <b>Answer sheets:</b> the last page, one per team, plus pens and a small prize or two."),
          Paragraph("Run of show (start at 10:00 PM)", H2),
@@ -70,11 +70,11 @@ story += [PageBreak(), Paragraph("Music bingo song list (30 songs)", H2),
 sheet = [["#", "Round 1: Countdown to Midnight", "Round 2: Party Songs"]] + [[str(i), "", ""] for i in range(1, 11)] + [["", "Total:", "Total:"]]
 t = table(sheet, [0.4 * inch, 3.05 * inch, 3.05 * inch]); t.setStyle(TableStyle([("ROWHEIGHT", (0, 1), (-1, -1), 26)]))
 story += [PageBreak(), Paragraph("Team answer sheet", H2), para("Team name: ______________________________________"), Spacer(1, 10), t,
-          Spacer(1, 18), Paragraph("Want more nights like this one? Every game at " + SITE + " is 44% off with code BOXINGDAY44 through December 30.", SMALL)]
+          Spacer(1, 18), Paragraph("Want another night? Every game at " + SITE + " is 44% off with code BOXINGDAY44 through December 30.", SMALL)]
 
 def footer(c, d):
     c.saveState(); c.setFont("Helvetica", 8); c.setFillColor(colors.HexColor("#888888"))
-    c.drawCentredString(letter[0] / 2, 0.45 * inch, "Fat City Entertainment  |  " + SITE + "  |  Free to use at your own party or venue")
+    c.drawCentredString(letter[0] / 2, 0.45 * inch, "Fat City Entertainment  |  " + SITE + "  |  Yours to use at your own party or venue")
     c.restoreState()
 
 out = os.path.join(REPO, "downloads/new-years-eve-night-host-kit.pdf")
