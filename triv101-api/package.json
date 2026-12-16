@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "wrangler dev --local",
     "migrate:local": "wrangler d1 execute triv101 --local --file=migrations/0001_init.sql && wrangler d1 execute triv101 --local --file=migrations/0002_seed_prompts.sql",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node test/pipeline.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.116.0"
