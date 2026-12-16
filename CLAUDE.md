@@ -1155,7 +1155,12 @@ write the `.html`.
   **survey** prompts (what users get surveyed on — separate from the game bank).
   `survey.js` = engine; on load it fetches confirmed questions from the Worker's
   `/api/game-bank` and folds them into play (falls back to seed if offline).
-- `/triv101/surveys.html` just **redirects** to the live Worker stream.
+- `/triv101/surveys.html` is the **public survey page** (rebuilt Dec 2026): one question at a
+  time, posts to the Worker's `/api/answer` (CORS is open), then reveals the live
+  tally. The 100 seed questions are baked into the HTML for indexing (from
+  `0002_seed_prompts.sql`); it falls back to them if the Worker is unreachable.
+  Hero has a small Three.js flip-board (jsDelivr CDN). The Worker's own stream
+  (votes and comments) is linked from the page, not replaced.
 
 ## Survey backend (Cloudflare Worker + D1 + Ably)
 - Source in **`triv101-api/`** (lives on the branch; not served by Pages).
