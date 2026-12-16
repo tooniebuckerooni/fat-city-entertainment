@@ -1,0 +1,52 @@
+{
+  "title": "New Year's Eve Party Songs Trivia",
+  "status": "live",
+  "round": {
+    "name": "Party Songs",
+    "format": "open",
+    "ageRange": "family",
+    "points": 10,
+    "questions": [
+      {
+        "q": "In his 1982 hit, Prince wants to party like it's which year?",
+        "a": "1999"
+      },
+      {
+        "q": "Which band had a 1986 hit with \"The Final Countdown\"?",
+        "a": "Europe"
+      },
+      {
+        "q": "Kool & the Gang's 1980 party hit invites everyone to \"come on\" and do what?",
+        "a": "Celebrate (\"Celebration\")"
+      },
+      {
+        "q": "Which Irish band released the song \"New Year's Day\" in 1983?",
+        "a": "U2"
+      },
+      {
+        "q": "Which Black Eyed Peas song says \"tonight's gonna be a good night\"?",
+        "a": "\"I Gotta Feeling\""
+      },
+      {
+        "q": "Which ABBA hit says \"you can dance, you can jive, having the time of your life\"?",
+        "a": "\"Dancing Queen\""
+      },
+      {
+        "q": "Mark Ronson and Bruno Mars sang \"don't believe me, just watch\" in which hit?",
+        "a": "\"Uptown Funk\""
+      },
+      {
+        "q": "Ella Fitzgerald sang \"What Are You Doing\" on which night?",
+        "a": "New Year's Eve"
+      },
+      {
+        "q": "Which Semisonic last-call anthem says \"you don't have to go home, but you can't stay here\"?",
+        "a": "\"Closing Time\""
+      },
+      {
+        "q": "In which Queen song does Freddie Mercury sing \"I'm having such a good time, I'm having a ball\"?",
+        "a": "\"Don't Stop Me Now\""
+      }
+    ]
+  }
+}

@@ -116,6 +116,7 @@ window.LS_LINKS = {
   "p188": "", // [ ] Pop Culture Trivia Shows — 5-Pack — $44.99 USD — /store/p188/triviashowpopculture5pack.html
   "p189": "https://bingocardgenerator.lemonsqueezy.com/checkout/buy/43a558b5-33e1-49d0-baa7-1570fac9c2c3", // [x] Halloween Complete Pack - Music Bingo & 2 Trivia Shows — $35.97 USD — /store/p189/halloweencompletepack.html
   "p190": "", // [ ] Christmas Complete Pack - 3 Christmas Games & a Print and Play Trivia Show — $54.99 USD — /store/p190/christmascompletepack.html
+  "p191": "", // [ ] New Year's Eve - 250 Music Bingo Cards — $11.99 USD — /store/p191/newyearseve.html
 }
 
 // USD display prices for NEW pages that use <span class="ls-price" data-product="...">

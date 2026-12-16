@@ -583,5 +583,17 @@
     ],
     "description": "Everything we make for Christmas in one download: Christmas music bingo with the playlist, the Christmas game show and music trivia presentations, a print and play trivia night, and a free month of Bingo Card Generator 2.0.",
     "body": "<div><p>Everything we make for Christmas, in one download.</p>\n<ul>\n<li><strong>Christmas Party Music Bingo.</strong> 250 cards, the callsheet, and the playlist ready on Spotify and Apple Music.</li>\n<li><strong>Christmas Game Show.</strong> Five festive categories on the big screen.</li>\n<li><strong>Music Trivia Game Show.</strong> Five rounds of music trivia with a final challenge and bonus rounds.</li>\n<li><strong>Christmas Trivia Night.</strong> Five rounds and a tiebreaker, print and play, no screen required.</li>\n<li><strong>1 month free of Bingo Card Generator 2.0, with one-click autoload.</strong> One link drops the Christmas game straight into the generator. Set your colours, add your logo and the company name, print. Nothing to retype.</li>\n</ul>\n<p>Built for the staff party: a screen for the game show, paper for the quiz, a speaker for the bingo. Yours to run every Christmas.</p></div>"
+  },
+  {
+    "id": "p191",
+    "slug": "newyearseve",
+    "name": "New Year's Eve - 250 Music Bingo Cards",
+    "title": "New Year's Eve Music Bingo - Download And Print 250 Cards",
+    "price": "11.99",
+    "template": "store/p62/goldenoldies.html",
+    "publish": false,
+    "image": "/uploads/4/3/3/6/43362499/music-bingo-new-years-eve.jpeg",
+    "description": "New Year's Eve music bingo: 30 party songs, 250 printable cards and a ready-made Spotify playlist. Download, print and play before midnight.",
+    "body": "<div><p>Thirty party songs to get the room to midnight, from \"Celebration\" to \"Auld Lang Syne\".</p><p>Answers are song titles in the squares.</p><p>---------------------------------</p><p>We recommend playing about 60 seconds of each song. Go for a Line, 4 Corners, or a Blackout!</p><p>Prints 250 randomized cards, two to a sheet of letter paper.</p><p>Find the matching playlist and hit Shuffle: <strong><a href=\"https://open.spotify.com/playlist/6bE2okF5s5h9AJZAPPzPjW\" target=\"_blank\" rel=\"noreferrer noopener\">Spotify</a></strong></p></div>"
   }
 ]

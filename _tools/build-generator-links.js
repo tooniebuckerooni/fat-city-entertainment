@@ -113,7 +113,7 @@ function destination(link) {
     w: squares.join("\n"),
     fn: link.font || "oswald",
     th: link.theme || "eco",
-    fz: 11,
+    fz: link.fontSize || 11,
     fo: true,
     fp: "center",
     ft: link.freeText || "FREE",

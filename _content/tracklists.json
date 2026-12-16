@@ -2169,5 +2169,54 @@
     "artist": "Screamin' Jay Hawkins"
    }
   ]
+ },
+ "store/p191/newyearseve.html": {
+  "pack": "New Year's Eve",
+  "total": 30,
+  "shown": 10,
+  "callsheet": false,
+  "apple": false,
+  "tracks": [
+   {
+    "song": "Auld Lang Syne",
+    "artist": "Guy Lombardo"
+   },
+   {
+    "song": "Happy New Year",
+    "artist": "ABBA"
+   },
+   {
+    "song": "What Are You Doing New Year's Eve?",
+    "artist": "Ella Fitzgerald"
+   },
+   {
+    "song": "New Year's Day",
+    "artist": "U2"
+   },
+   {
+    "song": "1999",
+    "artist": "Prince"
+   },
+   {
+    "song": "Celebration",
+    "artist": "Kool & the Gang"
+   },
+   {
+    "song": "I Gotta Feeling",
+    "artist": "The Black Eyed Peas"
+   },
+   {
+    "song": "Party Rock Anthem",
+    "artist": "LMFAO"
+   },
+   {
+    "song": "Dancing Queen",
+    "artist": "ABBA"
+   },
+   {
+    "song": "Uptown Funk",
+    "artist": "Mark Ronson and Bruno Mars"
+   }
+  ]
  }
 }
