@@ -1163,7 +1163,7 @@ write the `.html`.
   (votes and comments) is linked from the page, not replaced.
 
 ## Survey backend (Cloudflare Worker + D1 + Ably)
-- Source in **`triv101-api/`** (lives on the branch; not served by Pages).
+- Source in **`triv101-api/`** (on `main`; not served by Pages).
 - Live at **https://triv101-api.dustinramsbottom.workers.dev** — serves the
   server-rendered survey stream (for SEO) + JSON API + `/admin` moderation.
 - **D1** database `triv101`. **Ably** provides live vote/comment updates.
@@ -1180,10 +1180,14 @@ write the `.html`.
   any question's status and tally, for share links.
 - Test the whole pipeline with no installs: `node triv101-api/test/pipeline.test.mjs`
   (Node's built-in SQLite stands in for D1).
-- **The Worker was deployed by pasting code into the CF dashboard**, so Worker
-  code changes don't go live until re-pasted — UNLESS someone connects it to
-  Git (Workers Builds). Setting that up needs the D1 `database_id` in
-  `triv101-api/wrangler.toml`.
+- **Deploys: GitHub Action** `.github/workflows/deploy-triv101-worker.yml`
+  runs the pipeline test, then `wrangler deploy`, on every push to `main` that
+  touches `triv101-api/` (also runnable by hand from the Actions tab). Needs the
+  repo secret `CLOUDFLARE_API_TOKEN` ("Edit Cloudflare Workers" template).
+  `wrangler.toml` has `keep_vars = true` and lists only `QUOTA` and
+  `ADMIN_USER`, so dashboard vars and Worker secrets survive deploys; never add
+  a blank var there, it would overwrite the dashboard value. Before the secret
+  exists, the Worker was a dashboard paste.
 
 ## The Green Room (comment layer)
 - **Live and taking real comments**: `green-room` thread on **`/features.html`**
