@@ -1,0 +1,36 @@
+# Deploys the Triv 101 survey Worker (triv101-api) to Cloudflare whenever a
+# change to triv101-api/ lands on main, after the pipeline test passes.
+# One-time setup by the owner: add a repo secret CLOUDFLARE_API_TOKEN made from
+# Cloudflare's "Edit Cloudflare Workers" token template. Secrets on the Worker
+# itself (ADMIN_PASS, ABLY_API_KEY, RESEND_API_KEY) stay in the dashboard and
+# are untouched by deploys.
+name: Deploy Triv 101 Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "triv101-api/**"
+      - ".github/workflows/deploy-triv101-worker.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-triv101-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pipeline test
+        run: node triv101-api/test/pipeline.test.mjs
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          workingDirectory: triv101-api
+          command: deploy
