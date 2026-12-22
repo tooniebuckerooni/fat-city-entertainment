@@ -7,7 +7,8 @@
  *   POST /api/answer       { prompt_id, text }         add/boost an answer
  *   POST /api/vote         { answer_id }               one vote per anon voter
  *   POST /api/comment      { prompt_id, name?, text }  visible immediately
- *   POST /api/suggest      { text }                    -> pending prompt
+ *   POST /api/suggest      { text }                    -> pending prompt (returns id)
+ *   GET  /api/prompt?id=    one prompt's status and live tally (share links)
  *   POST /api/subscribe    { email }                   email-capture gate on
  *                                                       bingocardgenerator.html
  *                                                       -> Resend audience + welcome email
@@ -17,8 +18,12 @@
  *   POST /admin/approve|reject|confirm|hide  moderation actions (basic auth)
  *
  * Moderation model: suggested prompts stay hidden until approved; answers and
- * comments are visible immediately and moderated by hiding. A prompt whose
- * votes reach QUOTA can be confirmed, snapshotting its top 3 into the game.
+ * comments are visible immediately and moderated by hiding. Anything profane
+ * is turned away at the door (same filter as WordJab). An approved prompt
+ * whose answers reach QUOTA graduates into the game on its own: the answer
+ * that crosses the line flips it to 'confirmed', and /api/game-bank serves its
+ * top 3 live, so hiding a bad answer later also takes it out of the game.
+ * /admin/confirm stays as a manual override.
  */
 
 const enc = (s) => String(s == null ? "" : s)
@@ -27,6 +32,27 @@ const enc = (s) => String(s == null ? "" : s)
 const uid = () => "id" + crypto.randomUUID().replace(/-/g, "").slice(0, 12);
 const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, " ");
 const now = () => Date.now();
+
+// ---- Profanity check (copied from WordJab's worker/wordjab-api.js) --------
+// Catches the obvious dodges: l33t digits (sh1t), stretched letters
+// (fuuuck), spaces or dots between letters (f u c k), while leaving ordinary
+// words that merely contain a short bad word alone (grape, Dickens, peacock,
+// class). PROFANE_ANY matches anywhere, PROFANE_WORDS only as a whole word.
+const PROFANE_ANY = ['fuck','fvck','fuk','fck','fcuk','phuck','fuq','cunt','nigg','nigger','fagg','faggot','shit','bitch','biatch',
+  'whore','slut','nazi','hitler','twat','wank','kike','retard','asshole','arsehole','jizz','dildo','cocksuck','motherf',
+  'penis','vagina','porn','molest','bollock','bastard','clit','boner','horny','milf','hentai','handjob','blowjob'];
+const PROFANE_WORDS = ['cock','cocks','dick','dicks','dik','puss','pussy','pussies','rape','raped','raping','rapist','ass','arse','asses',
+  'cum','tit','tits','titty','titties','fag','fags','hoe','hoes','spic','chink','pedo','pedos','sex','sexy','anal','coon',
+  'gook','dyke','homo','nig','nigs','negro','kkk','wtf','stfu','gtfo','ho'];
+const PROFANE_LEET = { '0':'o','1':'i','!':'i','|':'i','3':'e','4':'a','@':'a','5':'s','$':'s','7':'t','+':'t','8':'b','9':'g' };
+const profCollapse = (s) => s.replace(/(.)\1+/g, '$1');
+function isProfane(text) {
+  const n = String(text || '').toLowerCase().replace(/[01!|3457@$+89]/g, (c) => PROFANE_LEET[c]);
+  const flat = n.replace(/[^a-z]/g, '');
+  const flatC = profCollapse(flat);
+  if (PROFANE_ANY.some((w) => flat.includes(w) || (profCollapse(w) === w && flatC.includes(w)))) return true;
+  return n.split(/[^a-z]+/).some((t) => t && (PROFANE_WORDS.includes(t) || PROFANE_WORDS.includes(profCollapse(t))));
+}
 
 function json(data, init = {}) {
   return new Response(JSON.stringify(data), {
@@ -197,6 +223,23 @@ async function feed(env) {
   return { quota, prompts: out.filter((p) => p.total < quota) };
 }
 
+// Auto-graduation: once an open (approved) prompt's visible answers reach
+// QUOTA, it becomes 'confirmed' and its top 3 join the game. The status guard
+// makes this a no-op if it already graduated or was pulled by a moderator.
+async function maybeGraduate(env, promptId) {
+  const quota = parseInt(env.QUOTA || "100", 10);
+  const t = await env.DB.prepare(
+    "SELECT COALESCE(SUM(votes),0) v FROM answers WHERE prompt_id=? AND status='visible'"
+  ).bind(promptId).first();
+  if ((t && t.v || 0) < quota) return false;
+  const r = await env.DB.prepare(
+    "UPDATE prompts SET status='confirmed', confirmed_at=? WHERE id=? AND status='surveying'"
+  ).bind(now(), promptId).run();
+  const flipped = !!(r && r.meta && r.meta.changes);
+  if (flipped) await ablyPublish(env, "triv101:stream", "graduated", { prompt_id: promptId });
+  return flipped;
+}
+
 // ---- Admin (basic auth) ----------------------------------------------------
 function checkAdmin(request, env) {
   const h = request.headers.get("authorization") || "";
@@ -338,11 +381,23 @@ export default {
         const out = [];
         for (const p of rows) {
           const top = (await env.DB.prepare(
-            "SELECT text FROM answers WHERE prompt_id=? AND status='visible' ORDER BY votes DESC LIMIT 3"
+            "SELECT text FROM answers WHERE prompt_id=? AND status='visible' ORDER BY votes DESC, created_at ASC LIMIT 3"
           ).bind(p.id).all()).results || [];
           if (top.length === 3) out.push({ question: p.q, answers: top.map((a) => a.text) });
         }
         return json({ questions: out });
+      }
+      if (request.method === "GET" && path === "/api/prompt") {
+        const id = url.searchParams.get("id") || "";
+        const p = await env.DB.prepare(
+          "SELECT id,text,status FROM prompts WHERE id=? AND status<>'rejected'"
+        ).bind(id).first();
+        if (!p) return bad("no such question", 404);
+        const quota = parseInt(env.QUOTA || "100", 10);
+        if (p.status === "suggested") return json({ id: p.id, q: p.text, status: "pending", quota, total: 0, answers: [] });
+        const full = await promptWithChildren(env, p);
+        return json({ id: full.id, q: full.q, status: full.status, quota, total: full.total,
+          answers: full.answers.map((a) => ({ text: a.text, votes: a.votes })) });
       }
       if (request.method === "GET" && path === "/api/ably-token") {
         if (!env.ABLY_API_KEY) return json({ configured: false });
@@ -370,6 +425,7 @@ export default {
         if (r.meta && r.meta.changes) {
           await env.DB.prepare("UPDATE answers SET votes=votes+1 WHERE id=?").bind(b.answer_id).run();
           await ablyPublish(env, "triv101:stream", "vote", { prompt_id: a.prompt_id, answer_id: b.answer_id });
+          await maybeGraduate(env, a.prompt_id);
         }
         return json({ ok: true }, { headers: setCookies.length ? { "set-cookie": setCookies[0] } : {} });
       }
@@ -378,6 +434,7 @@ export default {
         const text = (b.text || "").trim();
         if (!b.prompt_id || !text) return bad("prompt_id and text required");
         if (text.length > 80) return bad("answer too long");
+        if (isProfane(text)) return bad("Try a friendlier answer.", 422);
         const p = await env.DB.prepare("SELECT id FROM prompts WHERE id=? AND status='surveying'").bind(b.prompt_id).first();
         if (!p) return bad("prompt not open", 404);
         const n = norm(text);
@@ -390,13 +447,15 @@ export default {
           ).bind(uid(), b.prompt_id, text, n, 1, now()).run();
         }
         await ablyPublish(env, "triv101:stream", "answer", { prompt_id: b.prompt_id });
-        return json({ ok: true });
+        const graduated = await maybeGraduate(env, b.prompt_id);
+        return json({ ok: true, graduated });
       }
       if (request.method === "POST" && path === "/api/comment") {
         const b = await readBody(request);
         const text = (b.text || "").trim();
         if (!b.prompt_id || !text) return bad("prompt_id and text required");
         if (text.length > 500) return bad("comment too long");
+        if (isProfane(text) || isProfane(b.name)) return bad("Try friendlier words.", 422);
         await env.DB.prepare(
           "INSERT INTO comments (id,prompt_id,name,text,status,created_at) VALUES (?,?,?,?, 'visible', ?)"
         ).bind(uid(), b.prompt_id, (b.name || "").trim().slice(0, 40) || "Guest", text, now()).run();
@@ -408,10 +467,18 @@ export default {
         const text = (b.text || "").trim();
         if (!text) return bad("text required");
         if (text.length > 140) return bad("too long");
+        if (text.length < 8) return bad("Ask a full question.");
+        if (isProfane(text)) return bad("Try a friendlier question.", 422);
+        // Same question already asked? Point the asker at it instead of a duplicate.
+        const all = (await env.DB.prepare("SELECT id,text,status FROM prompts WHERE status<>'rejected'").all()).results || [];
+        const key = norm(text).replace(/[^a-z0-9 ]/g, "");
+        const dupe = all.find((p) => norm(p.text).replace(/[^a-z0-9 ]/g, "") === key);
+        if (dupe) return json({ ok: true, id: dupe.id, duplicate: true, pending: dupe.status === "suggested" });
+        const id = uid();
         await env.DB.prepare(
           "INSERT INTO prompts (id,text,source,status,created_at) VALUES (?,?, 'suggested','suggested', ?)"
-        ).bind(uid(), text, now()).run();
-        return json({ ok: true, pending: true });
+        ).bind(id, text, now()).run();
+        return json({ ok: true, id, pending: true });
       }
       if (request.method === "POST" && path === "/api/subscribe") {
         const b = await readBody(request);

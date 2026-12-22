@@ -3,27 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Community Surveys — Triv 101 | Fat City Entertainment</title>
-  <meta name="description" content="Vote on answers to Triv 101 survey questions, add your own, and comment. The most popular answers become the game's answers.">
-  <!-- The live, shared Community Surveys stream is served by the Cloudflare
-       Worker (D1 + Ably). This page forwards there. Once the surveys subdomain
-       is on Cloudflare we can serve the stream under this path directly and
-       drop the redirect. -->
+  <title>Take the Triv 101 Survey: Your Answers Become the Game | Fat City Entertainment</title>
+  <meta name="description" content="Answer quick survey questions like &quot;Name something you always forget to pack for a trip.&quot; The most popular answers become the answers in Triv 101, the free survey trivia game.">
   <link rel="canonical" href="https://www.fatcityentertainment.com/triv101/surveys.html">
-  <!-- noindex until this page carries the survey stream itself rather than
-       forwarding to it. Google reported it under "Page indexed without content"
-       on 2026-08-16 — a 15-word meta-refresh shell is not something it can
-       index, and asking it to (via the sitemap) was a contradiction of the same
-       kind this branch has been removing. Both the sitemap entry and this tag
-       come straight back out once GREENROOM-PLAN.md §3 bakes real content in;
-       until then the page still works normally for visitors. -->
-  <meta name="robots" content="noindex,follow">
-  <meta http-equiv="refresh" content="0; url=https://triv101-api.dustinramsbottom.workers.dev/">
-  <style>
-    body{font-family:'PT Serif',Georgia,serif;background:#0b0e1f;color:#f4f2ff;
-      display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0}
-    a{color:#ffb703}
-  </style>
+  <meta property="og:site_name" content="Fat City Entertainment">
+  <meta property="og:title" content="Survey says... you. Help write the Triv 101 game">
+  <meta property="og:description" content="Ten seconds a question. Type the first thing that comes to mind, then see what everyone else said. Top answers go into the game.">
+  <meta property="og:url" content="https://www.fatcityentertainment.com/triv101/surveys.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.fatcityentertainment.com/uploads/4/3/3/6/43362499/crowd_orig.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Survey says... you. Help write the Triv 101 game">
+  <meta name="twitter:description" content="Type the first thing that comes to mind, then see what everyone else said. Top answers go into the game.">
+  <meta name="twitter:image" content="https://www.fatcityentertainment.com/uploads/4/3/3/6/43362499/crowd_orig.jpg">
+  <link href="/assets/fonts/Montserrat/font.css" rel="stylesheet" type="text/css">
 <!-- fce:favicon -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -31,9 +24,663 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <!-- /fce:favicon -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LYMVV05F3X"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-LYMVV05F3X');
+</script>
+<!-- fce:tracking -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "y99er61yhf");
+</script>
+<script defer src="/assets/js/track.js"></script>
+<!-- /fce:tracking -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Take the Triv 101 Survey",
+    "url": "https://www.fatcityentertainment.com/triv101/surveys.html",
+    "description": "Answer quick survey questions. The most popular answers become the answers in Triv 101, a free survey trivia game.",
+    "isPartOf": { "@type": "WebSite", "name": "Fat City Entertainment", "url": "https://www.fatcityentertainment.com/" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Fat City Entertainment", "item": "https://www.fatcityentertainment.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Triv 101", "item": "https://www.fatcityentertainment.com/triv101/" },
+        { "@type": "ListItem", "position": 3, "name": "Surveys", "item": "https://www.fatcityentertainment.com/triv101/surveys.html" }
+      ]
+    }
+  }
+  </script>
+  <style>
+    :root{--stage:#0b0e1f;--stage-2:#131834;--stage-3:#1b2148;--ink:#f4f2ff;--dim:#9aa0c3;--hot:#ff4d6d;--amber:#ffb703;--go:#46c93a;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Montserrat',Arial,sans-serif;background:var(--stage);color:var(--ink);line-height:1.55;overflow-x:hidden}
+    a{color:var(--amber)}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .crumbs{font-size:.82rem;color:var(--dim);padding:16px 0 0}
+    .crumbs a{color:var(--dim)}
+
+    /* Hero: copy on the left, 3D survey board on the right */
+    .hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;padding:28px 0 12px;min-height:420px}
+    .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+    .hero h1 .n{background:linear-gradient(120deg,var(--amber),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p.lead{color:#cfd2ee;font-size:1.08rem;margin:16px 0 22px;max-width:520px}
+    .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .board-wrap{position:relative;height:400px}
+    #board3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .board-glow{position:absolute;inset:10% 8%;background:radial-gradient(closest-side,rgba(255,183,3,.22),transparent);filter:blur(10px);pointer-events:none}
+
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .15s ease,filter .15s ease}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    .btn:disabled{opacity:.5;cursor:default;transform:none}
+    .btn-go{background:var(--go);color:#08210a}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+    .btn-small{padding:9px 14px;font-size:.9rem}
+
+    /* The survey card */
+    #play{scroll-margin-top:20px}
+    .card{background:linear-gradient(180deg,var(--stage-3),var(--stage-2));border:1px solid var(--line);border-radius:18px;padding:26px;margin:18px 0 36px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--amber);font-weight:700}
+    .streak{font-size:.85rem;color:var(--dim)}
+    .streak b{color:var(--ink)}
+    #q{font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:700;line-height:1.25;min-height:2.5em}
+    .hint{color:var(--dim);font-size:.9rem;margin:8px 0 16px}
+    form.answer{display:flex;gap:10px;flex-wrap:wrap}
+    form.answer input{flex:1 1 240px;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink);font-family:inherit;font-size:1.05rem}
+    form.answer input:focus{outline:2px solid var(--amber);outline-offset:1px}
+    form.answer input::placeholder{color:var(--dim)}
+    .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .msg{margin-top:12px;color:var(--dim);font-size:.92rem;min-height:1.2em}
+    .msg.err{color:#ff9aa9}
+
+    /* "Survey says" reveal */
+    .reveal{display:none;margin-top:6px}
+    .reveal.on{display:block;animation:pop .35s ease}
+    @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .says{font-size:1rem;text-transform:uppercase;letter-spacing:2px;color:var(--amber);font-weight:800;margin:4px 0 12px}
+    ol.tally{list-style:none;counter-reset:t}
+    ol.tally li{counter-increment:t;position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border-radius:10px;background:rgba(255,255,255,.04);overflow:hidden}
+    ol.tally li::before{content:counter(t);flex:0 0 28px;height:28px;border-radius:50%;background:#2747c9;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:1}
+    ol.tally li .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(255,183,3,.22),rgba(255,77,109,.12));width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+    ol.tally li .t{flex:1;z-index:1;font-weight:600}
+    ol.tally li .c{z-index:1;color:var(--dim);font-size:.88rem}
+    ol.tally li.you{outline:2px solid var(--go)}
+    ol.tally li.you .t::after{content:"your answer";color:var(--go);font-size:.78rem;font-weight:700;margin-left:10px}
+    .progress{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--dim);font-size:.86rem}
+    .bar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+    .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--hot));transition:width .8s ease}
+
+    /* How it works */
+    h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 14px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+    .step{background:var(--stage-2);border:1px solid var(--line);border-radius:14px;padding:18px}
+    .step .num{font-size:2rem;font-weight:800;color:var(--amber);line-height:1}
+    .step h3{font-size:1.05rem;margin:8px 0 6px}
+    .step p{color:#cfd2ee;font-size:.95rem}
+
+    /* All questions (baked, indexable) */
+    .ask{margin:0 0 40px}
+    .ask form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .ask input{flex:1 1 320px;min-width:0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit}
+    .ask .mine{list-style:none;padding:0;margin:14px 0 0}
+    .ask .mine li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);color:#cfd2ee}
+    .ask .mine .st{font-size:.85rem;color:var(--dim)}
+    .allq{margin-bottom:40px}
+    .allq p.sub{color:var(--dim);margin-bottom:14px}
+    .allq ol{columns:2;column-gap:28px;padding-left:22px}
+    .allq li{break-inside:avoid;margin:0 0 8px;color:#cfd2ee}
+    .allq li button{all:unset;cursor:pointer;color:#cfd2ee;border-bottom:1px dotted rgba(255,255,255,.25)}
+    .allq li button:hover,.allq li button:focus-visible{color:var(--amber);border-color:var(--amber)}
+    .allq li.done button{color:var(--dim);text-decoration:line-through}
+
+    .more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px}
+    .more .box{background:var(--stage-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .more .box p{color:#cfd2ee;margin:6px 0 14px}
+    footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--dim);font-size:.88rem}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+    @media (max-width:820px){
+      .hero{grid-template-columns:1fr;min-height:0;padding-top:16px}
+      .board-wrap{height:240px;order:-1;margin:0 -10px}
+      .steps,.more{grid-template-columns:1fr}
+      .allq ol{columns:1}
+    }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  </style>
 </head>
 <body>
-  <p>Taking you to the Community Surveys…<br>
-  If you're not redirected, <a href="https://triv101-api.dustinramsbottom.workers.dev/" target="_blank" rel="noopener">open the survey stream</a>.</p>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Fat City Entertainment</a> / <a href="/triv101/">Triv 101</a> / Surveys</nav>
+
+    <header class="hero">
+      <div>
+        <h1>Survey says... <span class="n">you.</span></h1>
+        <p class="lead">Triv 101 is a free survey trivia game, and its answers come from people like you. Type the first thing that comes to mind, then see what everyone else said. The top answers go straight into the game.</p>
+        <div class="ctas">
+          <a class="btn btn-go" href="#play">Answer a question</a>
+          <a class="btn btn-ghost" href="/triv101/">Play Triv 101</a>
+        </div>
+      </div>
+      <div class="board-wrap" aria-hidden="true">
+        <div class="board-glow"></div>
+        <canvas id="board3d"></canvas>
+      </div>
+    </header>
+
+    <section id="play" class="card" aria-live="polite">
+      <div class="card-top">
+        <span class="tag">Quick survey</span>
+        <span class="streak">You've answered <b id="count">0</b></span>
+      </div>
+      <h2 id="q">Loading a question...</h2>
+      <p class="hint" id="hint">No wrong answers. Go with your gut, it takes ten seconds.</p>
+
+      <form class="answer" id="answerForm" autocomplete="off">
+        <label class="sr" for="answerInput">Your answer</label>
+        <input id="answerInput" maxlength="80" placeholder="First thing that comes to mind..." required>
+        <button class="btn btn-go" id="submitBtn" type="submit">Lock it in</button>
+      </form>
+      <div class="row-actions" id="preActions">
+        <button class="btn btn-ghost btn-small" id="skipBtn" type="button">Skip this one</button>
+      </div>
+
+      <div class="reveal" id="reveal">
+        <div class="says">Survey says...</div>
+        <ol class="tally" id="tally"></ol>
+        <div class="progress"><div class="bar"><span id="qbar"></span></div><span id="qtext"></span></div>
+        <div class="row-actions">
+          <button class="btn btn-go" id="nextBtn" type="button">Next question</button>
+          <button class="btn btn-ghost btn-small" id="shareBtn" type="button">Ask a friend</button>
+        </div>
+      </div>
+      <p class="msg" id="msg"></p>
+    </section>
+
+    <section class="card ask" aria-labelledby="askh">
+      <span class="tag">Ask the crowd</span>
+      <h2 id="askh">Got a question you want everyone to answer?</h2>
+      <p class="hint">Ask it here. Once we check it's friendly, it opens to everyone. When 100 people have answered, it becomes a real Triv 101 question and you can say you wrote it.</p>
+      <form id="askForm" autocomplete="off">
+        <label class="sr" for="askInput">Your survey question</label>
+        <input id="askInput" maxlength="140" minlength="8" placeholder="Name something you always forget to pack..." required>
+        <button class="btn btn-go" id="askBtn" type="submit">Send my question</button>
+      </form>
+      <p class="msg" id="askMsg" aria-live="polite"></p>
+      <ul class="mine" id="mine" hidden></ul>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How your answer ends up in the game</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>You ask and answer</h3><p>Anyone can ask a question. Each one collects answers until it reaches 100 responses.</p></div>
+        <div class="step"><div class="num">2</div><h3>The crowd decides</h3><p>Matching answers are counted together, so the most common ones rise to the top.</p></div>
+        <div class="step"><div class="num">3</div><h3>It goes into Triv 101</h3><p>The moment a question hits 100 answers, its top 3 go straight into the game. No waiting.</p></div>
+      </div>
+    </section>
+
+    <section class="allq" aria-labelledby="allq">
+      <h2 id="allq">Every survey question</h2>
+      <p class="sub">Pick any question to answer it. Questions that have filled up are already in the game.</p>
+      <!-- Baked from triv101-api/migrations/0002_seed_prompts.sql (ids seed-001 to seed-100)
+           so this page carries real, indexable content even before the live feed loads. -->
+      <ol id="allList">
+        <li><button type="button" data-id="seed-001">Name something people do to relax after a long day.</button></li>
+        <li><button type="button" data-id="seed-002">Name a food that's messy to eat on a first date.</button></li>
+        <li><button type="button" data-id="seed-003">Name something you always forget to pack for a trip.</button></li>
+        <li><button type="button" data-id="seed-004">Name a chore nobody likes doing.</button></li>
+        <li><button type="button" data-id="seed-005">Name something people keep in their car but rarely use.</button></li>
+        <li><button type="button" data-id="seed-006">Name a reason someone might be running late to work.</button></li>
+        <li><button type="button" data-id="seed-007">Name something you'd find in a junk drawer.</button></li>
+        <li><button type="button" data-id="seed-008">Name a topic you should avoid at family dinner.</button></li>
+        <li><button type="button" data-id="seed-009">Name something people pretend to like just to be polite.</button></li>
+        <li><button type="button" data-id="seed-010">Name a sound that instantly annoys you.</button></li>
+        <li><button type="button" data-id="seed-011">Name something you do more when nobody's watching.</button></li>
+        <li><button type="button" data-id="seed-012">Name a food that tastes better the next day.</button></li>
+        <li><button type="button" data-id="seed-013">Name something people stretch the truth about on a resume.</button></li>
+        <li><button type="button" data-id="seed-014">Name a place you'd hate to lose your phone.</button></li>
+        <li><button type="button" data-id="seed-015">Name something a dog does that a cat never would.</button></li>
+        <li><button type="button" data-id="seed-016">Name something people overpack for a weekend trip.</button></li>
+        <li><button type="button" data-id="seed-017">Name a reason you'd return a gift.</button></li>
+        <li><button type="button" data-id="seed-018">Name a drink that's way cheaper at the store than at a bar.</button></li>
+        <li><button type="button" data-id="seed-019">Name a bad habit people try to quit every New Year.</button></li>
+        <li><button type="button" data-id="seed-020">Name something you should never microwave.</button></li>
+        <li><button type="button" data-id="seed-021">Name a smell that reminds you of childhood.</button></li>
+        <li><button type="button" data-id="seed-022">Name something people do while stopped at a red light.</button></li>
+        <li><button type="button" data-id="seed-023">Name a movie snack you can't live without.</button></li>
+        <li><button type="button" data-id="seed-024">Name something that ruins a good camping trip.</button></li>
+        <li><button type="button" data-id="seed-025">Name a reason people give for leaving a party early.</button></li>
+        <li><button type="button" data-id="seed-026">Name something you'd find in a teenager's bedroom.</button></li>
+        <li><button type="button" data-id="seed-027">Name a job that takes a lot of patience.</button></li>
+        <li><button type="button" data-id="seed-028">Name something people are afraid to admit they've never done.</button></li>
+        <li><button type="button" data-id="seed-029">Name a food that's surprisingly hard to eat neatly.</button></li>
+        <li><button type="button" data-id="seed-030">Name something you'd grab first if the house was on fire.</button></li>
+        <li><button type="button" data-id="seed-031">Name a reason a first date might go badly.</button></li>
+        <li><button type="button" data-id="seed-032">Name something people collect that others think is junk.</button></li>
+        <li><button type="button" data-id="seed-033">Name a household item that always goes missing.</button></li>
+        <li><button type="button" data-id="seed-034">Name something you do to avoid small talk.</button></li>
+        <li><button type="button" data-id="seed-035">Name a drink people order to look sophisticated.</button></li>
+        <li><button type="button" data-id="seed-036">Name something that's better homemade than store-bought.</button></li>
+        <li><button type="button" data-id="seed-037">Name a reason someone might get kicked out of a bar.</button></li>
+        <li><button type="button" data-id="seed-038">Name something people fake being sick to get out of.</button></li>
+        <li><button type="button" data-id="seed-039">Name a body part people injure doing something silly.</button></li>
+        <li><button type="button" data-id="seed-040">Name something you'd never buy used.</button></li>
+        <li><button type="button" data-id="seed-041">Name a food that's a total guilty pleasure.</button></li>
+        <li><button type="button" data-id="seed-042">Name something people do way too much on social media.</button></li>
+        <li><button type="button" data-id="seed-043">Name a reason your Wi-Fi might suddenly stop working.</button></li>
+        <li><button type="button" data-id="seed-044">Name a song that always ends up on a road trip playlist.</button></li>
+        <li><button type="button" data-id="seed-045">Name a task people put off until the last minute.</button></li>
+        <li><button type="button" data-id="seed-046">Name something a bad tipper does.</button></li>
+        <li><button type="button" data-id="seed-047">Name a place that's way too loud.</button></li>
+        <li><button type="button" data-id="seed-048">Name something people say when they're clearly lying.</button></li>
+        <li><button type="button" data-id="seed-049">Name a thing you'd find at every backyard barbecue.</button></li>
+        <li><button type="button" data-id="seed-050">Name something you should never say to your boss.</button></li>
+        <li><button type="button" data-id="seed-051">Name a reason people keep the receipt.</button></li>
+        <li><button type="button" data-id="seed-052">Name something that's impossible to fold neatly.</button></li>
+        <li><button type="button" data-id="seed-053">Name a snack you eat straight out of the bag.</button></li>
+        <li><button type="button" data-id="seed-054">Name something people do when they're bored at work.</button></li>
+        <li><button type="button" data-id="seed-055">Name a reason someone might cry at a wedding.</button></li>
+        <li><button type="button" data-id="seed-056">Name something you'd always find in a hotel room.</button></li>
+        <li><button type="button" data-id="seed-057">Name a food that's better at 2am than any other time.</button></li>
+        <li><button type="button" data-id="seed-058">Name something people are weirdly competitive about.</button></li>
+        <li><button type="button" data-id="seed-059">Name a thing you always lose at the beach.</button></li>
+        <li><button type="button" data-id="seed-060">Name something people swear they'll do “tomorrow.”</button></li>
+        <li><button type="button" data-id="seed-061">Name a reason a road trip gets delayed.</button></li>
+        <li><button type="button" data-id="seed-062">Name something you'd find in a grandma's purse.</button></li>
+        <li><button type="button" data-id="seed-063">Name a phrase that's overused in job interviews.</button></li>
+        <li><button type="button" data-id="seed-064">Name something people secretly Google.</button></li>
+        <li><button type="button" data-id="seed-065">Name a food you'd never share, even with family.</button></li>
+        <li><button type="button" data-id="seed-066">Name something that's louder than it needs to be.</button></li>
+        <li><button type="button" data-id="seed-067">Name a reason people avoid answering the phone.</button></li>
+        <li><button type="button" data-id="seed-068">Name something you'd find at the bottom of a backpack.</button></li>
+        <li><button type="button" data-id="seed-069">Name a thing that's always broken at the gym.</button></li>
+        <li><button type="button" data-id="seed-070">Name something people do to look busy.</button></li>
+        <li><button type="button" data-id="seed-071">Name a reason someone might get pulled over.</button></li>
+        <li><button type="button" data-id="seed-072">Name something people regret buying at 3am online.</button></li>
+        <li><button type="button" data-id="seed-073">Name a topping that's a dealbreaker on a pizza.</button></li>
+        <li><button type="button" data-id="seed-074">Name something people bring to a potluck when they didn't cook.</button></li>
+        <li><button type="button" data-id="seed-075">Name a thing that's harder than it looks.</button></li>
+        <li><button type="button" data-id="seed-076">Name something you'd find in a “man cave.”</button></li>
+        <li><button type="button" data-id="seed-077">Name a reason people leave a bad review.</button></li>
+        <li><button type="button" data-id="seed-078">Name something that's always sticky at a movie theater.</button></li>
+        <li><button type="button" data-id="seed-079">Name a chore kids try to get out of.</button></li>
+        <li><button type="button" data-id="seed-080">Name something people brag about that isn't actually impressive.</button></li>
+        <li><button type="button" data-id="seed-081">Name a drink that's a bad idea before noon.</button></li>
+        <li><button type="button" data-id="seed-082">Name something in a first-aid kit that people use for something else.</button></li>
+        <li><button type="button" data-id="seed-083">Name a reason someone might fake a phone call.</button></li>
+        <li><button type="button" data-id="seed-084">Name something that ruins a nice photo.</button></li>
+        <li><button type="button" data-id="seed-085">Name a food people eat way too fast.</button></li>
+        <li><button type="button" data-id="seed-086">Name something you'd never microwave at the office.</button></li>
+        <li><button type="button" data-id="seed-087">Name a reason people leave the group chat.</button></li>
+        <li><button type="button" data-id="seed-088">Name something that's always warm when it shouldn't be.</button></li>
+        <li><button type="button" data-id="seed-089">Name a book people say they've read but haven't.</button></li>
+        <li><button type="button" data-id="seed-090">Name something you'd find in a dive bar bathroom.</button></li>
+        <li><button type="button" data-id="seed-091">Name a reason someone might miss their flight.</button></li>
+        <li><button type="button" data-id="seed-092">Name something people keep way past its expiration date.</button></li>
+        <li><button type="button" data-id="seed-093">Name a hobby that sounds relaxing but isn't.</button></li>
+        <li><button type="button" data-id="seed-094">Name something you'd find in a college dorm.</button></li>
+        <li><button type="button" data-id="seed-095">Name a thing that always spills inside your bag.</button></li>
+        <li><button type="button" data-id="seed-096">Name something people do to avoid going to the gym.</button></li>
+        <li><button type="button" data-id="seed-097">Name a reason a night out gets cut short.</button></li>
+        <li><button type="button" data-id="seed-098">Name something you'd find at a gas station at midnight.</button></li>
+        <li><button type="button" data-id="seed-099">Name a food that's better on a stick.</button></li>
+        <li><button type="button" data-id="seed-100">Name something everyone pretends to understand but doesn't.</button></li>
+      </ol>
+    </section>
+
+    <section class="more">
+      <div class="box">
+        <h2>Want to vote and chat?</h2>
+        <p>The full survey stream lets you upvote answers, add new ones and comment on every question.</p>
+        <a class="btn btn-ghost btn-small" href="https://triv101-api.dustinramsbottom.workers.dev/" rel="noopener">Open the survey stream</a>
+      </div>
+      <div class="box">
+        <h2>Then play it</h2>
+        <p>Triv 101 is survey trivia meets a darts countdown. Every team starts at 101 and races to exactly zero. Free, one screen, no sign-up.</p>
+        <a class="btn btn-go btn-small" href="/triv101/">Play Triv 101 free</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>Triv 101 is made by <a href="https://www.fatcityentertainment.com/">Fat City Entertainment</a>. Answers are moderated before they go into the game.</footer>
+
+  <script>
+  (function(){
+    "use strict";
+    var API = "https://triv101-api.dustinramsbottom.workers.dev";
+    var KEY = "triv101_answered_v1";
+    var ASKED = "triv101_asked_v1";
+    var lastMine = "";
+    var $ = function(id){ return document.getElementById(id); };
+    var quota = 100, prompts = [], current = null, live = false;
+
+    var answered = {};
+    try { answered = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    function save(){ try { localStorage.setItem(KEY, JSON.stringify(answered)); } catch (e) {} }
+    function count(){ $("count").textContent = Object.keys(answered).length; }
+    function norm(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+    function track(name, data){ try { if (window.gtag) gtag("event", name, data || {}); } catch (e) {} }
+
+    // The baked list doubles as the offline fallback.
+    var baked = Array.prototype.map.call(document.querySelectorAll("#allList button"), function(b){
+      return { id: b.getAttribute("data-id"), q: b.textContent, answers: [], total: 0 };
+    });
+
+    function markList(){
+      Array.prototype.forEach.call(document.querySelectorAll("#allList li"), function(li){
+        var id = li.firstElementChild.getAttribute("data-id");
+        li.classList.toggle("done", !!answered[id]);
+      });
+    }
+
+    function pick(){
+      var open = prompts.filter(function(p){ return !answered[p.id] && (!current || p.id !== current.id); });
+      if (!open.length) open = prompts.filter(function(p){ return !answered[p.id]; });
+      if (!open.length) return null;
+      // Favour questions that are close to full, so they graduate into the game sooner.
+      open.sort(function(a, b){ return b.total - a.total; });
+      var top = open.slice(0, Math.max(3, Math.ceil(open.length / 4)));
+      return top[Math.floor(Math.random() * top.length)];
+    }
+
+    function show(p){
+      current = p;
+      $("reveal").classList.remove("on");
+      $("answerForm").style.display = "";
+      $("preActions").style.display = "";
+      $("msg").textContent = ""; $("msg").className = "msg";
+      $("nextBtn").textContent = "Next question";
+      if (!p) {
+        $("q").textContent = "You've answered every open question. Legend.";
+        $("hint").textContent = "New questions get added as the old ones fill up. Come back soon, or go play the game.";
+        $("answerForm").style.display = "none"; $("preActions").style.display = "none";
+        return;
+      }
+      $("q").textContent = p.q;
+      $("hint").textContent = "No wrong answers. Go with your gut, it takes ten seconds.";
+      $("answerInput").value = "";
+    }
+
+    function reveal(p, mine){
+      var list = (p.answers || []).slice(0, 6);
+      var max = list.reduce(function(m, a){ return Math.max(m, a.votes); }, 1);
+      var ol = $("tally"); ol.innerHTML = "";
+      list.forEach(function(a){
+        var li = document.createElement("li");
+        if (norm(a.text) === norm(mine)) li.className = "you";
+        var fill = document.createElement("span"); fill.className = "fill";
+        var t = document.createElement("span"); t.className = "t"; t.textContent = a.text;
+        var c = document.createElement("span"); c.className = "c"; c.textContent = a.votes + (a.votes === 1 ? " answer" : " answers");
+        li.appendChild(fill); li.appendChild(t); li.appendChild(c); ol.appendChild(li);
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width = Math.round(a.votes / max * 100) + "%"; }); });
+      });
+      if (!list.length) {
+        var li = document.createElement("li"); li.className = "you";
+        var t = document.createElement("span"); t.className = "t"; t.textContent = mine;
+        li.appendChild(t); ol.appendChild(li);
+      }
+      var pct = Math.min(100, Math.round(p.total / quota * 100));
+      $("qtext").textContent = p.total + " of " + quota + " answers";
+      requestAnimationFrame(function(){ $("qbar").style.width = pct + "%"; });
+      $("answerForm").style.display = "none"; $("preActions").style.display = "none";
+      $("reveal").classList.add("on");
+      $("nextBtn").focus({ preventScroll: true });
+    }
+
+    function load(){
+      return fetch(API + "/api/feed").then(function(r){ return r.json(); }).then(function(d){
+        if (!d || !d.prompts) throw new Error("bad feed");
+        quota = d.quota || 100; prompts = d.prompts; live = true;
+      }).catch(function(){ prompts = baked; live = false; });
+    }
+
+    $("answerForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var text = $("answerInput").value.trim();
+      if (!text || !current) return;
+      var p = current;
+      $("submitBtn").disabled = true; $("msg").textContent = "";
+      fetch(API + "/api/answer", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ prompt_id: p.id, text: text })
+      }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(res){
+        if (!res.ok) {
+          var full = res.d && /not open/.test(res.d.error || "");
+          if (res.d && /friendlier/.test(res.d.error || "")) throw new Error(res.d.error);
+          throw new Error(full ? "This one just filled up and is heading into the game. Try the next question." : "That didn't go through. Give it another try.");
+        }
+        answered[p.id] = 1; save(); count(); markList(); lastMine = text;
+        if (res.d && res.d.graduated) { $("msg").textContent = "Your answer was number 100. This question just went into the game!"; $("msg").className = "msg"; }
+        track("triv101_survey_answer", { prompt_id: p.id });
+        // Pull fresh totals so the reveal includes this answer.
+        return load().then(function(){
+          var fresh = prompts.filter(function(x){ return x.id === p.id; })[0];
+          if (!fresh) { fresh = p; fresh.total = (p.total || 0) + 1; }
+          reveal(fresh, text);
+        });
+      })
+      .catch(function(err){ $("msg").textContent = err.message || "That didn't go through. Give it another try."; $("msg").className = "msg err"; })
+      .then(function(){ $("submitBtn").disabled = false; });
+    });
+
+    $("skipBtn").addEventListener("click", function(){ show(pick()); track("triv101_survey_skip"); });
+    $("nextBtn").addEventListener("click", function(){ show(pick()); $("answerInput").focus({ preventScroll: true }); });
+
+    $("shareBtn").addEventListener("click", function(){
+      if (!current) return;
+      var url = "https://www.fatcityentertainment.com/triv101/surveys.html?q=" + encodeURIComponent(current.id);
+      var shown = $("reveal").classList.contains("on") && lastMine;
+      var text = shown ? "I said \"" + lastMine + "\" to \"" + current.q + "\" What would you say?" : current.q + " What's the first thing that comes to mind?";
+      track("triv101_survey_share", { prompt_id: current.id });
+      if (navigator.share) { navigator.share({ title: "Triv 101 survey", text: text, url: url }).catch(function(){}); return; }
+      var done = function(){ $("msg").textContent = "Link copied. Send it to a friend."; $("msg").className = "msg"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function(){ prompt("Copy this link:", url); });
+      else prompt("Copy this link:", url);
+    });
+
+    $("allList").addEventListener("click", function(e){
+      var b = e.target.closest("button[data-id]"); if (!b) return;
+      var id = b.getAttribute("data-id");
+      var p = prompts.filter(function(x){ return x.id === id; })[0];
+      $("play").scrollIntoView();
+      if (!p && live) {
+        show(null);
+        $("q").textContent = b.textContent;
+        $("hint").textContent = "This question has filled up and is already in the game.";
+        return;
+      }
+      show(p || { id: id, q: b.textContent, answers: [], total: 0 });
+      $("answerInput").focus({ preventScroll: true });
+    });
+
+    // ---- Ask the crowd
+    var asked = [];
+    try { asked = JSON.parse(localStorage.getItem(ASKED)) || []; } catch (e) {}
+    function saveAsked(){ try { localStorage.setItem(ASKED, JSON.stringify(asked.slice(-20))); } catch (e) {} }
+    function shareLink(id, q){
+      var url = "https://www.fatcityentertainment.com/triv101/surveys.html?q=" + encodeURIComponent(id);
+      var text = "I asked the crowd: \"" + q + "\" What would you say?";
+      track("triv101_question_share", { prompt_id: id });
+      if (navigator.share) { navigator.share({ title: "Triv 101 survey", text: text, url: url }).catch(function(){}); return; }
+      var done = function(){ $("askMsg").textContent = "Link copied. Send it to a friend."; $("askMsg").className = "msg"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function(){ prompt("Copy this link:", url); });
+      else prompt("Copy this link:", url);
+    }
+    var STATUS = { pending: "Waiting for a quick check", surveying: "Open for answers", confirmed: "In the game!" };
+    function drawMine(){
+      var ul = $("mine"); ul.innerHTML = ""; ul.hidden = !asked.length;
+      asked.slice().reverse().forEach(function(a){
+        var li = document.createElement("li");
+        var t = document.createElement("span"); t.textContent = a.q;
+        var st = document.createElement("span"); st.className = "st";
+        st.textContent = (STATUS[a.status] || "Sent") + (a.status === "surveying" && a.total ? ", " + a.total + " of " + quota + " answers" : "");
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-ghost btn-small"; b.textContent = "Share it";
+        b.addEventListener("click", function(){ shareLink(a.id, a.q); });
+        li.appendChild(t); li.appendChild(st); li.appendChild(b); ul.appendChild(li);
+      });
+    }
+    function refreshMine(){
+      asked.forEach(function(a){
+        fetch(API + "/api/prompt?id=" + encodeURIComponent(a.id)).then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(d){ if (d) { a.status = d.status; a.total = d.total; saveAsked(); drawMine(); } }).catch(function(){});
+      });
+    }
+    $("askForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var q = $("askInput").value.trim();
+      if (q.length < 8) return;
+      $("askBtn").disabled = true; $("askMsg").textContent = "";
+      fetch(API + "/api/suggest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: q }) })
+        .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+        .then(function(res){
+          if (!res.ok || !res.d.id) throw new Error((res.d && res.d.error) || "That didn't go through. Give it another try.");
+          if (!asked.some(function(a){ return a.id === res.d.id; })) asked.push({ id: res.d.id, q: q, status: res.d.pending ? "pending" : "surveying" });
+          saveAsked(); drawMine(); refreshMine();
+          $("askInput").value = "";
+          $("askMsg").textContent = res.d.duplicate ? "Someone already asked that one, so it's on your list too. Share it to get answers rolling." : "Got it. It opens to everyone once we check it. Share it so your friends answer first.";
+          $("askMsg").className = "msg";
+          track("triv101_question_ask", { duplicate: !!res.d.duplicate });
+        })
+        .catch(function(err){ $("askMsg").textContent = err.message; $("askMsg").className = "msg err"; })
+        .then(function(){ $("askBtn").disabled = false; });
+    });
+
+    // A shared link to a question that isn't open right now: say where it stands.
+    function showShared(id){
+      return fetch(API + "/api/prompt?id=" + encodeURIComponent(id)).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+        if (!d) return false;
+        if (d.status === "surveying") { show({ id: d.id, q: d.q, answers: d.answers, total: d.total }); return true; }
+        show(null); current = { id: d.id, q: d.q };
+        $("q").textContent = d.q;
+        if (d.status === "pending") { $("hint").textContent = "This question is waiting for a quick check. It opens soon, so try another one for now."; return true; }
+        $("hint").textContent = "This one is full and already in the game. Here's what the crowd said.";
+        reveal({ answers: d.answers, total: d.total }, "");
+        $("nextBtn").textContent = "Answer a different one";
+        return true;
+      }).catch(function(){ return false; });
+    }
+
+    count(); markList(); drawMine();
+    load().then(function(){
+      refreshMine();
+      var want = new URLSearchParams(location.search).get("q");
+      var p = want && prompts.filter(function(x){ return x.id === want; })[0];
+      if (p || !want || !live) return show(p || pick());
+      return showShared(want).then(function(ok){ if (!ok) show(pick()); });
+    });
+  })();
+  </script>
+
+  <!-- 3D touch: a survey answer board whose tiles flip over one by one.
+       Three.js from a CDN; if WebGL is missing the canvas just stays empty. -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <script type="module">
+    import * as THREE from "three";
+    const canvas = document.getElementById("board3d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let renderer = null;
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) {}
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+      camera.position.set(0, 0, 11);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+      const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3, 4, 6); scene.add(key);
+      const warm = new THREE.PointLight(0xffb703, 18, 30); warm.position.set(-4, -2, 4); scene.add(warm);
+
+      // Canvas textures for the tile faces.
+      function face(draw) {
+        const c = document.createElement("canvas"); c.width = 512; c.height = 150;
+        const g = c.getContext("2d"); draw(g, c.width, c.height);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+      }
+      function front(n) {
+        return face((g, w, h) => {
+          const grad = g.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, "#2f55e6"); grad.addColorStop(1, "#1a2f8f");
+          g.fillStyle = grad; g.fillRect(0, 0, w, h);
+          g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12);
+          g.fillStyle = "#0b1440"; g.beginPath(); g.ellipse(w / 2, h / 2, 62, 46, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#ffffff"; g.font = "800 64px Montserrat, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+          g.fillText(String(n), w / 2, h / 2 + 3);
+        });
+      }
+      function back() {
+        const t = face((g, w, h) => {
+          const grad = g.createLinearGradient(0, 0, w, 0); grad.addColorStop(0, "#ffb703"); grad.addColorStop(1, "#ff4d6d");
+          g.fillStyle = grad; g.fillRect(0, 0, w, h);
+          g.fillStyle = "#1b0d12"; g.font = "800 50px Montserrat, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+          g.fillText("YOUR ANSWER?", w / 2, h / 2 + 2);
+        });
+        // The back face is seen after a flip over the X axis, so turn its picture upright.
+        t.center.set(0.5, 0.5); t.rotation = Math.PI;
+        return t;
+      }
+      const edge = new THREE.MeshStandardMaterial({ color: 0x0e1640, metalness: 0.5, roughness: 0.4 });
+
+      const board = new THREE.Group(); scene.add(board);
+      const tiles = [];
+      const geo = new THREE.BoxGeometry(2.6, 0.76, 0.2);
+      for (let i = 0; i < 6; i++) {
+        // BoxGeometry material order: +x, -x, +y, -y, +z (front), -z (back).
+        const mats = [edge, edge, edge, edge,
+          new THREE.MeshStandardMaterial({ map: front(i + 1), roughness: 0.35, metalness: 0.1 }),
+          new THREE.MeshStandardMaterial({ map: back(), roughness: 0.35, metalness: 0.1, emissive: 0x331100, emissiveIntensity: 0.3 })];
+        const m = new THREE.Mesh(geo, mats);
+        const col = i < 3 ? 0 : 1, row = i % 3;
+        m.position.set(col ? 1.42 : -1.42, 0.95 - row * 0.95, 0);
+        board.add(m); tiles.push({ m, target: 0 });
+      }
+      board.rotation.set(-0.12, -0.32, 0.02);
+
+      function resize() {
+        const r = canvas.getBoundingClientRect();
+        renderer.setSize(r.width, r.height, false);
+        camera.aspect = r.width / Math.max(1, r.height);
+        camera.position.z = camera.aspect < 1.2 ? 12.5 : 10;
+        camera.updateProjectionMatrix();
+      }
+      addEventListener("resize", resize); resize();
+
+      let mx = 0, my = 0;
+      addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+
+      // Flip tiles one at a time in game-show order, then flip them all back.
+      const order = [0, 3, 1, 4, 2, 5];
+      let step = 0, last = 0, visible = true;
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(canvas);
+
+      const clock = new THREE.Clock();
+      function frame(t) {
+        requestAnimationFrame(frame);
+        if (!visible) return;
+        const dt = Math.min(clock.getDelta(), 0.05);
+        if (t - last > 900) {
+          last = t;
+          tiles[order[step % 6]].target = Math.floor(step / 6) % 2 === 0 ? Math.PI : 0;
+          step++;
+        }
+        for (const tile of tiles) tile.m.rotation.x += (tile.target - tile.m.rotation.x) * Math.min(1, dt * 6);
+        board.rotation.y += ((-0.32 + mx * 0.35) - board.rotation.y) * 0.05;
+        board.rotation.x += ((-0.12 + my * 0.2) - board.rotation.x) * 0.05;
+        board.position.y = Math.sin(t / 1400) * 0.08;
+        renderer.render(scene, camera);
+      }
+      if (reduce) { tiles.forEach((tl, i) => { tl.m.rotation.x = i % 2 ? Math.PI : 0; }); renderer.render(scene, camera); }
+      else requestAnimationFrame(frame);
+    }
+  </script>
 </body>
 </html>

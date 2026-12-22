@@ -127,16 +127,10 @@
         "Tonight Tonight",
         "Closing Time"
       ],
-      "theme": "custom",
-      "colours": [
-        "#0E0E1A",
-        "#F5E6B8",
-        "#D4AF37",
-        "#FFFFFF",
-        "#D4AF37"
-      ],
+      "theme": "elite",
       "utm_content": "nye-free-night",
-      "note": "Free NYE Music Bingo and Trivia Night (Dec 2026), song list in _content/nye-night/songs.json."
+      "note": "New Year's Eve Music Bingo (p191). Same settings as the 250-card PDF: elite theme, font size 10.",
+      "fontSize": 10
     }
   ]
 }
