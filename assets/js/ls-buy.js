@@ -342,6 +342,40 @@
     try { stickyBar(); } catch (e) { /* never let the bar break a buy button */ }
   }
 
+  // PARTYTHIRD sale bar (Dec 2026): a thin bar at the top of store pages, through
+  // the end of January 7 on the visitor's own calendar. The code is NOT
+  // prefilled: the owner set its product scope in Lemon Squeezy, and
+  // Christmas Party Music Bingo (p103) is left out, so the bar says "most
+  // games" and stays off the p103 page. Closing it hides it for the visit.
+  // Preview any day with ?party-third-preview. Remove after 8 Jan 2027.
+  var PARTY_BAR = { code: "PARTYTHIRD", ends: new Date(2027, 0, 8).getTime() };
+  function partyBar() {
+    try {
+      var preview = /[?&]party-third-preview\b/.test(location.search);
+      if (!preview && Date.now() >= PARTY_BAR.ends) return;
+      if (/\/store\/p103\//.test(location.pathname)) return;
+      if (!preview && sessionStorage.getItem("fce_partythird_closed") === "1") return;
+      if (document.getElementById("fce-party-bar")) return;
+      var bar = document.createElement("div");
+      bar.id = "fce-party-bar";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "Sale");
+      bar.style.cssText = "position:relative;z-index:1000;background:#0e0e1a;color:#fff;text-align:center;" +
+        "font:15px/1.4 Arial,sans-serif;padding:9px 40px";
+      bar.innerHTML = '<strong style="color:#d4af37">Party sale:</strong> a third off most games with code ' +
+        '<strong style="color:#d4af37;letter-spacing:.5px">' + PARTY_BAR.code + '</strong>, through January 7.' +
+        '<button type="button" aria-label="Close" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);' +
+        'background:none;border:0;color:#fff;font-size:20px;cursor:pointer">&times;</button>';
+      bar.querySelector("button").onclick = function () {
+        try { sessionStorage.setItem("fce_partythird_closed", "1"); } catch (e) {}
+        bar.remove();
+      };
+      document.body.insertBefore(bar, document.body.firstChild);
+    } catch (err) { /* a sale bar must never break a buy button */ }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", partyBar);
+  else setTimeout(partyBar, 0);
+
   // Free NYE Music Bingo gift (Dec 2026): after any overlay checkout, up to the end
   // of New Year's Eve (Toronto), offer New Year's Eve Music Bingo (p191) free:
   // its Lemon Squeezy checkout with the 100%-off code NYEGIFT filled in. Until
