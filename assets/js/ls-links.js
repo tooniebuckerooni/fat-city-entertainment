@@ -7,7 +7,7 @@
 //   3. Flip that line's  [ ]  to  [x].  The buy button activates automatically;
 //      products left empty show a "contact us to order" note instead.
 //
-// STATUS: 80 of 99 wired — 18 to go (1 sells on Amazon, not LS).  Search "[ ]" to find them.
+// STATUS: 81 of 100 wired — 18 to go (1 sells on Amazon, not LS).  Search "[ ]" to find them.
 //
 // PRICES ARE NOW USD. The "CA$" amounts in the comments below are the OLD
 // Weebly prices, kept as reference while you re-price each product in USD.
@@ -116,7 +116,7 @@ window.LS_LINKS = {
   "p188": "", // [ ] Pop Culture Trivia Shows — 5-Pack — $44.99 USD — /store/p188/triviashowpopculture5pack.html
   "p189": "https://bingocardgenerator.lemonsqueezy.com/checkout/buy/43a558b5-33e1-49d0-baa7-1570fac9c2c3", // [x] Halloween Complete Pack - Music Bingo & 2 Trivia Shows — $35.97 USD — /store/p189/halloweencompletepack.html
   "p190": "", // [ ] Christmas Complete Pack - 3 Christmas Games & a Print and Play Trivia Show — $54.99 USD — /store/p190/christmascompletepack.html
-  "p191": "", // [ ] New Year's Eve - 250 Music Bingo Cards — $11.99 USD — /store/p191/newyearseve.html
+  "p191": "https://bingocardgenerator.lemonsqueezy.com/checkout/buy/4866c23f-ebed-4e26-bd20-de50092a2467", // [x] New Year's Eve - 250 Music Bingo Cards — $11.99 USD — /store/p191/newyearseve.html
 }
 
 // USD display prices for NEW pages that use <span class="ls-price" data-product="...">
