@@ -123,9 +123,9 @@ for (const [rel, info] of Object.entries(data)) {
     `<span class="fce-tl-cta-note">250 randomized cards` +
     // A pack can opt out of claims it doesn't ship: "callsheet": false and
     // "apple": false in its tracklists.json entry (New Year's Eve, p191).
-    (info.callsheet === false ? " and a " : ", the full callsheet, and ") +
+    (info.callsheet === false ? " and " : ", the full callsheet, and ") +
     (info.apple === false
-      ? `ready-made Spotify playlist.`
+      ? `a ready-made Spotify playlist.`
       : `ready-made Spotify &amp; Apple Music playlists.`) +
     `</span></p>\n`;
 
