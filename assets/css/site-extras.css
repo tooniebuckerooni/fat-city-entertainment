@@ -2741,3 +2741,34 @@ p.fce-reviews-kicker {
   font-weight: 700;
 }
 .fce-promo-xs { color: #b0122b; font-weight: 600; }
+
+/* Handbook + seasonal offer box on the music bingo pages that rank
+   (_tools/add-bingo-offer-box.js, 15 Dec 2026). Sits outside .paragraph, so
+   the plain a.fce-cta button styles apply. */
+.fce-bingo-offer {
+  margin: 32px 0 8px;
+  padding: 22px 24px;
+  border: 2px solid #d4a017;
+  border-radius: 12px;
+  background: #faf6ee;
+  color: #241f1a;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+.fce-bingo-offer p { margin: 0 0 10px; }
+.fce-bingo-offer__book { display: flex; gap: 20px; align-items: flex-start; }
+.fce-bingo-offer__cover { flex: 0 0 120px; }
+.fce-bingo-offer__cover img { display: block; width: 120px; height: auto; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.fce-bingo-offer__kicker { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #99790a; margin-bottom: 2px !important; }
+.fce-bingo-offer__title { font-size: 22px; font-weight: 700; line-height: 1.25; }
+.fce-bingo-offer__buttons a { margin: 4px 8px 4px 0; }
+.fce-bingo-offer__more a, .fce-bingo-offer__deals a { color: #99790a !important; font-weight: 700; }
+.fce-bingo-offer__deals { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid #e6ddcc; }
+.fce-bingo-offer__deals li { margin: 0 0 8px; padding: 0; }
+.fce-bingo-offer__deals li[hidden], .fce-bingo-offer__deals[hidden] { display: none; }
+.fce-bingo-offer code { background: #241f1a; color: #faf6ee; padding: 1px 6px; border-radius: 4px; font-weight: 700; letter-spacing: .04em; }
+@media (max-width: 560px) {
+  .fce-bingo-offer__book { flex-direction: column; }
+  .fce-bingo-offer__cover { flex-basis: auto; }
+}

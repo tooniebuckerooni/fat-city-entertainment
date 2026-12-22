@@ -492,6 +492,13 @@ figure" cell for the Gold Club. That is a table null marker, not prose; it stays
   `.kdp-pending` fallback text is the only thing a crawler sees; keep it true.
   The Trivia Host Handbook is `p18` (`/store/p18/fbthandbook.html`), the Music
   Bingo Handbook is `/musicbingohandbook.html`.
+- **Handbook + offer box on the four pages that rank for music bingo searches**
+  (`_tools/add-bingo-offer-box.js`, 15 Dec 2026; pages from Ahrefs' 2 Dec
+  new-keywords email). Unlike the handbook page, its two Amazon links are plain
+  hrefs (crawlable, no JS); keep them in step with `KDP_LINKS.handbook`. Offer
+  lines carry `data-fce-until` (visitor-local date, exclusive) and ship
+  `hidden`, so an expired offer shows nothing. To change an offer, edit `BOX`
+  in the tool and re-run `--write`; `--remove` takes the box off.
 - **A tile boundary is found by counting div depth, never by a string match.**
   `add-store-tile.js` used to close the last tile in a grid at
   `indexOf("\n\t</div>")` when the page had no `<div class="clear">` after it.
