@@ -101,7 +101,9 @@ for (const [rel, info] of Object.entries(data)) {
   const sub =
     `${info.shown} of the ${info.total} songs in ` +
     `<strong>${esc(info.pack)}</strong>. ` +
-    (lib
+    (info.callsheet === false
+      ? ""
+      : lib
       ? `<a href="${LIB_ROOT}/${lib.slug}/">See all ${lib.total} songs</a>, or get the ` +
         `full callsheet (every song in play order, with the answers) ` +
         `with your download.`
@@ -118,8 +120,14 @@ for (const [rel, info] of Object.entries(data)) {
   const cta =
     `    <p class="fce-tl-cta">` +
     `<a class="fce-cta" href="#wsite-com-product-add-to-cart">Get ${esc(info.pack)}</a>` +
-    `<span class="fce-tl-cta-note">250 randomized cards, the full callsheet, ` +
-    `and ready-made Spotify &amp; Apple Music playlists.</span></p>\n`;
+    `<span class="fce-tl-cta-note">250 randomized cards` +
+    // A pack can opt out of claims it doesn't ship: "callsheet": false and
+    // "apple": false in its tracklists.json entry (New Year's Eve, p191).
+    (info.callsheet === false ? " and " : ", the full callsheet, and ") +
+    (info.apple === false
+      ? `a ready-made Spotify playlist.`
+      : `ready-made Spotify &amp; Apple Music playlists.`) +
+    `</span></p>\n`;
 
   const block =
     `${OPEN}\n<section class="fce-tracklist">\n  <div class="fce-tracklist-inner">\n` +

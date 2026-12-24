@@ -1,0 +1,387 @@
+{
+  "game": {
+    "title": "New Year's Eve Trivia Night",
+    "subtitle": "Made with Trivia Show Maker",
+    "date": "",
+    "host": ""
+  },
+  "branding": {
+    "org": "Fat City Entertainment",
+    "tagline": "Games • Trivia • Music Bingo",
+    "website": "www.fatcityentertainment.com",
+    "accent": "#d94f4f",
+    "font": "helvetica",
+    "logo": null,
+    "logoW": 0,
+    "logoH": 0,
+    "credit": false
+  },
+  "options": {
+    "pageSize": "letter",
+    "showPoints": true,
+    "halfSheets": false,
+    "teams": 12,
+    "tiebreaker": true
+  },
+  "tiebreaker": {
+    "q": "In what year did Robert Burns send “Auld Lang Syne” to the Scots Musical Museum?",
+    "a": "1788"
+  },
+  "rounds": [
+    {
+      "name": "Countdown to Midnight",
+      "type": "standard",
+      "format": "open",
+      "ageRange": "family",
+      "difficulty": "balanced",
+      "points": 1,
+      "open": true,
+      "questions": [
+        {
+          "q": "In New York City's Times Square, what drops at midnight on New Year's Eve?",
+          "a": "A ball (the Times Square Ball)",
+          "choices": null
+        },
+        {
+          "q": "The New Year's song \"Auld Lang Syne\" comes from which country?",
+          "a": "Scotland (words by Robert Burns)",
+          "choices": null
+        },
+        {
+          "q": "In Spain, how many grapes do people eat at the stroke of midnight?",
+          "a": "Twelve, one for each chime",
+          "choices": null
+        },
+        {
+          "q": "What is Scotland's name for its New Year's Eve celebration?",
+          "a": "Hogmanay",
+          "choices": null
+        },
+        {
+          "q": "Sydney's famous midnight fireworks light up which harbour bridge?",
+          "a": "The Sydney Harbour Bridge",
+          "choices": null
+        },
+        {
+          "q": "\"Auld lang syne\" is Scots for roughly which English phrase?",
+          "a": "\"Old long since\" (for old times' sake)",
+          "choices": null
+        },
+        {
+          "q": "Which bandleader's orchestra played \"Auld Lang Syne\" on New Year's Eve broadcasts for decades, making it the holiday's anthem?",
+          "a": "Guy Lombardo",
+          "choices": null
+        },
+        {
+          "q": "January is named after which two-faced Roman god of beginnings?",
+          "a": "Janus",
+          "choices": null
+        },
+        {
+          "q": "In Scotland, what do you call the first person to cross your doorstep after midnight?",
+          "a": "The first-footer (the first-foot)",
+          "choices": null
+        },
+        {
+          "q": "Which sparkling wine, named after a region of France, is the classic midnight toast?",
+          "a": "Champagne",
+          "choices": null
+        }
+      ]
+    },
+    {
+      "name": "New Year's Around the World",
+      "type": "standard",
+      "format": "open",
+      "ageRange": "family",
+      "difficulty": "balanced",
+      "points": 1,
+      "open": true,
+      "questions": [
+        {
+          "q": "Which Pacific island nation is the first country to ring in the new year?",
+          "a": "Kiribati",
+          "choices": null
+        },
+        {
+          "q": "In Japan, temple bells ring how many times on New Year's Eve?",
+          "a": "108",
+          "choices": null
+        },
+        {
+          "q": "In Denmark, what do people traditionally smash against friends' front doors on New Year's Eve?",
+          "a": "Old plates and dishes",
+          "choices": null
+        },
+        {
+          "q": "On Rio de Janeiro's Copacabana Beach, what colour do most New Year's Eve partygoers wear for luck?",
+          "a": "White",
+          "choices": null
+        },
+        {
+          "q": "In the Philippines, what round pattern do people wear on New Year's Eve for prosperity?",
+          "a": "Polka dots",
+          "choices": null
+        },
+        {
+          "q": "In Italy, what colour underwear is said to bring luck in the new year?",
+          "a": "Red",
+          "choices": null
+        },
+        {
+          "q": "In Russia, which gift-bringer arrives at New Year rather than Christmas?",
+          "a": "Ded Moroz (Grandfather Frost)",
+          "choices": null
+        },
+        {
+          "q": "In Greece, the New Year's cake vasilopita is named after which saint, whose feast day is January 1?",
+          "a": "Saint Basil",
+          "choices": null
+        },
+        {
+          "q": "In Moscow, crowds gather in which square to hear the Kremlin clock strike midnight?",
+          "a": "Red Square",
+          "choices": null
+        },
+        {
+          "q": "What is China's Lunar New Year also called?",
+          "a": "Spring Festival",
+          "choices": null
+        }
+      ]
+    },
+    {
+      "name": "New Year's on Screen",
+      "type": "standard",
+      "format": "mc",
+      "ageRange": "family",
+      "difficulty": "balanced",
+      "points": 1,
+      "open": true,
+      "questions": [
+        {
+          "q": "In “When Harry Met Sally...”, Harry runs to a New Year's Eve party to find Sally in which city?",
+          "a": "New York City",
+          "choices": [
+            "Chicago",
+            "Los Angeles",
+            "New York City",
+            "Boston"
+          ]
+        },
+        {
+          "q": "Which 1972 disaster film begins when a giant wave flips an ocean liner on New Year's Eve?",
+          "a": "The Poseidon Adventure",
+          "choices": [
+            "The Poseidon Adventure",
+            "Airport",
+            "Titanic",
+            "Jaws"
+          ]
+        },
+        {
+          "q": "In Garry Marshall's 2011 film about December 31 in New York, who plays the official in charge of the Times Square ball drop?",
+          "a": "Hilary Swank",
+          "choices": [
+            "Halle Berry",
+            "Sarah Jessica Parker",
+            "Michelle Pfeiffer",
+            "Hilary Swank"
+          ]
+        },
+        {
+          "q": "Which TV host created “New Year's Rockin' Eve” in 1972?",
+          "a": "Dick Clark",
+          "choices": [
+            "Johnny Carson",
+            "Dick Clark",
+            "Ryan Seacrest",
+            "Regis Philbin"
+          ]
+        },
+        {
+          "q": "In “The Godfather Part II”, Michael confronts Fredo at a New Year's Eve party in which city?",
+          "a": "Havana",
+          "choices": [
+            "Las Vegas",
+            "Miami",
+            "Havana",
+            "New York"
+          ]
+        },
+        {
+          "q": "In “Ghostbusters II”, which landmark do the Ghostbusters bring to life on New Year's Eve?",
+          "a": "The Statue of Liberty",
+          "choices": [
+            "The Statue of Liberty",
+            "The Empire State Building",
+            "The Brooklyn Bridge",
+            "Times Square"
+          ]
+        },
+        {
+          "q": "In “Trading Places”, after a New Year's Eve train caper, the heroes win big trading which commodity?",
+          "a": "Frozen orange juice",
+          "choices": [
+            "Pork bellies",
+            "Frozen orange juice",
+            "Coffee",
+            "Wheat"
+          ]
+        },
+        {
+          "q": "In “Friends”, Monica and Ross perform “The Routine” hoping to be seen on which show?",
+          "a": "Dick Clark's New Year's Rockin' Eve",
+          "choices": [
+            "Saturday Night Live",
+            "The Tonight Show",
+            "American Bandstand",
+            "Dick Clark's New Year's Rockin' Eve"
+          ]
+        },
+        {
+          "q": "In “Bridget Jones's Diary”, who wears the reindeer jumper at the New Year's Day buffet?",
+          "a": "Mark Darcy",
+          "choices": [
+            "Mark Darcy",
+            "Daniel Cleaver",
+            "Bridget's dad",
+            "Tom"
+          ]
+        },
+        {
+          "q": "In the 1960 Rat Pack film “Ocean's 11”, the gang robs five casinos at midnight on New Year's Eve in which city?",
+          "a": "Las Vegas",
+          "choices": [
+            "Atlantic City",
+            "Reno",
+            "Las Vegas",
+            "Monte Carlo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Party Songs",
+      "type": "double",
+      "format": "open",
+      "ageRange": "family",
+      "difficulty": "balanced",
+      "points": 1,
+      "open": true,
+      "questions": [
+        {
+          "q": "In his 1982 hit, Prince wants to party like it's which year?",
+          "a": "1999",
+          "choices": null
+        },
+        {
+          "q": "Which band had a 1986 hit with \"The Final Countdown\"?",
+          "a": "Europe",
+          "choices": null
+        },
+        {
+          "q": "Kool & the Gang's 1980 party hit invites everyone to \"come on\" and do what?",
+          "a": "Celebrate (\"Celebration\")",
+          "choices": null
+        },
+        {
+          "q": "Which Irish band released the song \"New Year's Day\" in 1983?",
+          "a": "U2",
+          "choices": null
+        },
+        {
+          "q": "Which Black Eyed Peas song says \"tonight's gonna be a good night\"?",
+          "a": "\"I Gotta Feeling\"",
+          "choices": null
+        },
+        {
+          "q": "Which ABBA hit says \"you can dance, you can jive, having the time of your life\"?",
+          "a": "\"Dancing Queen\"",
+          "choices": null
+        },
+        {
+          "q": "Mark Ronson and Bruno Mars sang \"don't believe me, just watch\" in which hit?",
+          "a": "\"Uptown Funk\"",
+          "choices": null
+        },
+        {
+          "q": "Which jazz singer recorded a much-loved version of “What Are You Doing New Year's Eve?”",
+          "a": "Ella Fitzgerald",
+          "choices": null
+        },
+        {
+          "q": "Which Semisonic last-call anthem says \"you don't have to go home, but you can't stay here\"?",
+          "a": "\"Closing Time\"",
+          "choices": null
+        },
+        {
+          "q": "In which Queen song does Freddie Mercury sing \"I'm having such a good time, I'm having a ball\"?",
+          "a": "\"Don't Stop Me Now\"",
+          "choices": null
+        }
+      ]
+    },
+    {
+      "name": "True or False",
+      "type": "standard",
+      "format": "tf",
+      "ageRange": "family",
+      "difficulty": "balanced",
+      "points": 1,
+      "open": true,
+      "questions": [
+        {
+          "q": "The ball first dropped in Times Square to welcome 1908.",
+          "a": "True",
+          "choices": null
+        },
+        {
+          "q": "“Auld Lang Syne” was written by William Shakespeare.",
+          "a": "False",
+          "choices": null
+        },
+        {
+          "q": "The early Roman calendar started the year in March.",
+          "a": "True",
+          "choices": null
+        },
+        {
+          "q": "The Times Square ball is made of solid gold.",
+          "a": "False",
+          "choices": null
+        },
+        {
+          "q": "Fireworks were invented in China.",
+          "a": "True",
+          "choices": null
+        },
+        {
+          "q": "New Year's Day is a public holiday in every country in the world.",
+          "a": "False",
+          "choices": null
+        },
+        {
+          "q": "Under EU rules, sparkling wine called Champagne must come from the Champagne region of France.",
+          "a": "True",
+          "choices": null
+        },
+        {
+          "q": "January has 30 days.",
+          "a": "False",
+          "choices": null
+        },
+        {
+          "q": "Lunar New Year falls on the same date every year.",
+          "a": "False",
+          "choices": null
+        },
+        {
+          "q": "In London, Big Ben chimes in the new year at midnight.",
+          "a": "True",
+          "choices": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "New Year's Eve Countdown Trivia",
+  "status": "live",
+  "round": {
+    "name": "Countdown to Midnight",
+    "format": "open",
+    "ageRange": "family",
+    "points": 10,
+    "questions": [
+      {
+        "q": "In New York City's Times Square, what drops at midnight on New Year's Eve?",
+        "a": "A ball (the Times Square Ball)"
+      },
+      {
+        "q": "The New Year's song \"Auld Lang Syne\" comes from which country?",
+        "a": "Scotland (words by Robert Burns)"
+      },
+      {
+        "q": "In Spain, how many grapes do people eat at the stroke of midnight?",
+        "a": "Twelve, one for each chime"
+      },
+      {
+        "q": "What is Scotland's name for its New Year's Eve celebration?",
+        "a": "Hogmanay"
+      },
+      {
+        "q": "Sydney's famous midnight fireworks light up which harbour bridge?",
+        "a": "The Sydney Harbour Bridge"
+      },
+      {
+        "q": "\"Auld lang syne\" is Scots for roughly which English phrase?",
+        "a": "\"Old long since\" (for old times' sake)"
+      },
+      {
+        "q": "Which bandleader's orchestra played \"Auld Lang Syne\" on New Year's Eve broadcasts for decades, making it the holiday's anthem?",
+        "a": "Guy Lombardo"
+      },
+      {
+        "q": "January is named after which two-faced Roman god of beginnings?",
+        "a": "Janus"
+      },
+      {
+        "q": "In Scotland, what do you call the first person to cross your doorstep after midnight?",
+        "a": "The first-footer (the first-foot)"
+      },
+      {
+        "q": "Which sparkling wine, named after a region of France, is the classic midnight toast?",
+        "a": "Champagne"
+      }
+    ]
+  }
+}
