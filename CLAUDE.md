@@ -3,6 +3,20 @@
 Durable facts so nobody has to re-ask. Keep this current; **never put secrets
 here** — the repo is served publicly by GitHub Pages.
 
+## How Dusty works (read first)
+Dusty's standing rules for every session in this repo (Dec 2026, his words):
+- Short answers. One recommendation, not a menu.
+- One task at a time; "next" moves to the next one.
+- Details and plans go to Dusty's Gmail as separate emails, each with its own PDF.
+- Before a task, check what it depends on and do that first.
+- Show every game or web page to Dusty on his phone before it goes live.
+- Deploy through GitHub. Never hand Dusty Cloudflare dashboard paste steps.
+- Menial steps are Claude's to do or delegate, not Dusty's.
+- Every new web page includes a 3D idea (Three.js).
+- Every search is a dynamic search: the ask, parallel angles, competitors,
+  where they came from and where they're going.
+- Say "walk and talk" or type /walk-and-talk for walking voice sessions.
+
 ## What this is / how it's hosted
 - Static, **Weebly-exported** marketing site. **GitHub Pages** serves the
   `main` branch; custom domain **www.fatcityentertainment.com** via `CNAME`
