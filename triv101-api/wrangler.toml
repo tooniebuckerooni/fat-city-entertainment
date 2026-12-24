@@ -4,7 +4,7 @@ compatibility_date = "2025-01-01"
 
 # Public, non-secret config. Secrets (ABLY_API_KEY, ADMIN_PASS, RESEND_API_KEY)
 # are set with `wrangler secret put NAME` and never live in this file or the repo.
-# Deployed by .github/workflows/deploy-triv101-worker.yml on every push to main
+# Deployed by Cloudflare Workers Builds (Git connection) on every merge to main
 # that touches triv101-api/. keep_vars stops a deploy from wiping vars that
 # were set in the Cloudflare dashboard (RESEND_*, FORMSPREE_ENDPOINT, etc.).
 # Only list a var here if the repo should own its value: anything listed here

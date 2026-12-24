@@ -1187,14 +1187,15 @@ write the `.html`.
   any question's status and tally, for share links.
 - Test the whole pipeline with no installs: `node triv101-api/test/pipeline.test.mjs`
   (Node's built-in SQLite stands in for D1).
-- **Deploys: GitHub Action** `.github/workflows/deploy-triv101-worker.yml`
-  runs the pipeline test, then `wrangler deploy`, on every push to `main` that
-  touches `triv101-api/` (also runnable by hand from the Actions tab). Needs the
-  repo secret `CLOUDFLARE_API_TOKEN` ("Edit Cloudflare Workers" template).
-  `wrangler.toml` has `keep_vars = true` and lists only `QUOTA` and
-  `ADMIN_USER`, so dashboard vars and Worker secrets survive deploys; never add
-  a blank var there, it would overwrite the dashboard value. Before the secret
-  exists, the Worker was a dashboard paste.
+- **Deploys: Cloudflare Workers Builds** (Git connection set up in the CF
+  dashboard: Worker triv101-api > Settings > Build, repo root dir
+  `triv101-api`, build command `node test/pipeline.test.mjs`, deploy command
+  `npx wrangler deploy`, branch `main`). Every merge to `main` that touches
+  `triv101-api/` deploys it. No API token lives in GitHub. `wrangler.toml` has
+  `keep_vars = true` and lists only `QUOTA` and `ADMIN_USER`, so dashboard vars
+  and Worker secrets survive deploys; never add a blank var there, it would
+  overwrite the dashboard value. Until that connection exists, the Worker was a
+  dashboard paste.
 
 ## The Green Room (comment layer)
 - **Live and taking real comments**: `green-room` thread on **`/features.html`**
