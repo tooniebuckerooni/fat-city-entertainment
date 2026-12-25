@@ -235,14 +235,17 @@
           var c0 = Math.round(p.price * 100);
           paid = (c0 - Math.round(c0 * promo.pct / 100)) / 100;
         }
-        send("begin_checkout", {
+        var bc = {
           currency: "USD",
           value: paid,
           coupon: coupon,
           items: [{ item_id: pid, item_name: p.item_name, price: paid, coupon: coupon }],
           origin: originOf(a),
           vendor: a.classList.contains("kdp-buy") ? "amazon" : "lemonsqueezy",
-        });
+        };
+        send("begin_checkout", bc);
+        // Remembered for fceCheckoutSuccess below (25 Dec 2026).
+        if (bc.vendor === "lemonsqueezy") window.fceLastCheckout = bc;
         return;
       }
 
@@ -260,6 +263,34 @@
       }
     }, true);
   }
+
+  // ---- a finished sale, in the site's own product names ------------------
+  // WHY (25 Dec 2026 traffic cleanup): LemonSqueezy's GA integration sends
+  // `purchase` with LemonSqueezy's product ids and names ("1221062", "Christmas
+  // Party Music Bingo — 250 Cards") while every event above uses the site's
+  // ("p103", "Christmas Party - 250 Music Bingo Cards"). GA4 can't join the two,
+  // so the item report showed Christmas Party at 561 views and 0 sold. This sends
+  // a second, differently named event on the overlay's Checkout.Success, in the
+  // site's ids, so views -> checkouts -> sales line up per product. It is NOT
+  // named `purchase`, on purpose: that would double-count revenue alongside
+  // LemonSqueezy's own event. ls-buy.js calls this from its one eventHandler.
+  window.fceCheckoutSuccess = function (e) {
+    try {
+      var c = window.fceLastCheckout;
+      if (!c) return;
+      var params = { currency: c.currency, value: c.value, coupon: c.coupon,
+                     items: c.items, origin: c.origin };
+      try {
+        var d = e && e.data && (e.data.order || e.data);
+        var attrs = d && d.data && d.data.attributes;
+        if (attrs && typeof attrs.total === "number") params.value = attrs.total / 100;
+        if (attrs && attrs.first_order_item && attrs.first_order_item.product_name)
+          params.ls_product = attrs.first_order_item.product_name;
+      } catch (e3) {}
+      send("checkout_complete", params);
+      window.fceLastCheckout = null;
+    } catch (e4) { /* never surface to a buyer */ }
+  };
 
   // Belt and braces. send() is already wrapped, but everything around it —
   // reading the DOM, parsing a price — can throw on a page shaped differently
