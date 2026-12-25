@@ -1189,9 +1189,10 @@ write the `.html`.
   (Node's built-in SQLite stands in for D1).
 - **Deploys: Cloudflare Workers Builds** (Git connection set up in the CF
   dashboard: Worker triv101-api > Settings > Build, repo root dir
-  `triv101-api`, build command `node test/pipeline.test.mjs`, deploy command
-  `npx wrangler deploy`, branch `main`). Every merge to `main` that touches
-  `triv101-api/` deploys it. No API token lives in GitHub. `wrangler.toml` has
+  `triv101-api`, no build command (Builds' Node version may lack
+  `node:sqlite`, so run the pipeline test locally before merging), deploy
+  command `npx wrangler deploy`, branch `main`, preview builds off, connected
+  Dec 25 2026). Every push to `main` redeploys it (watch paths are `*`). No API token lives in GitHub. `wrangler.toml` has
   `keep_vars = true` and lists only `QUOTA` and `ADMIN_USER`, so dashboard vars
   and Worker secrets survive deploys; never add a blank var there, it would
   overwrite the dashboard value. Until that connection exists, the Worker was a
