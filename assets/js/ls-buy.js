@@ -340,6 +340,17 @@
       document.body.appendChild(s);
     }
     try { stickyBar(); } catch (e) { /* never let the bar break a buy button */ }
+    // PayPal checkout under the main button (25 Dec 2026). The file stays off for
+    // visitors until its own LIVE flag is flipped; ?paypal-preview shows it early.
+    try {
+      if (anyActive && !document.getElementById("fce-paypal-js")) {
+        var pps = document.createElement("script");
+        pps.id = "fce-paypal-js";
+        pps.src = "/assets/js/paypal-buy.js";
+        pps.async = true;
+        document.body.appendChild(pps);
+      }
+    } catch (e) { /* PayPal must never break the card button */ }
   }
 
   // PARTYTHIRD sale bar (Dec 2026): a thin bar at the top of store pages, through

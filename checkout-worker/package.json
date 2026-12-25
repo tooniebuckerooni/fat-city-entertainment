@@ -1,0 +1,12 @@
+{
+  "name": "fce-checkout",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node test/checkout.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.116.0"
+  }
+}

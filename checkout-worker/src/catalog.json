@@ -1,0 +1,505 @@
+{
+  "currency": "USD",
+  "products": {
+    "bcg-day": {
+      "name": "Bingo Card Generator Pro Day Pass",
+      "price": "6.99",
+      "page": "https://bingocardgenerator.online/#pricing",
+      "ls_slug": "57e0d1f5-52cc-4ba7-820e-383b7393eacf",
+      "license": {
+        "hours": 24,
+        "activation_limit": 3
+      }
+    },
+    "p9": {
+      "name": "The Wild West",
+      "price": "23.49",
+      "page": "/store/p9/thewildwest.html",
+      "ls_slug": "b55753e0-7506-40f3-a71d-7cf310995455"
+    },
+    "p13": {
+      "name": "Sports Pub Night - 'The Olympics'",
+      "price": "23.49",
+      "page": "/store/p13/spn11.html",
+      "ls_slug": "7f0f7864-82ce-4098-aef2-f2884f0d03b8"
+    },
+    "p24": {
+      "name": "10,000+ Q&A Pack 1",
+      "price": "15.00",
+      "page": "/store/p24/questionsandanswerspack1.html",
+      "ls_slug": "5b29383e-3b4e-4990-89bf-fd987490dfd6"
+    },
+    "p25": {
+      "name": "10,000+ Q&A Pack 2",
+      "price": "15.00",
+      "page": "/store/p25/10,000__Q&A_Pack_2.html",
+      "ls_slug": "4fd1d1b0-181e-47af-8830-522cf7f9f782"
+    },
+    "p26": {
+      "name": "13,000+ Q&A Pack 4",
+      "price": "15.00",
+      "page": "/store/p26/13,000__Q&A_Pack_4.html",
+      "ls_slug": "c98a7947-0563-4e5c-a55c-f96d4b7c3cf3"
+    },
+    "p27": {
+      "name": "10,000+ Q&A Pack 3",
+      "price": "15.00",
+      "page": "/store/p27/10,000__Q&A_Pack_3.html",
+      "ls_slug": "f55c00b5-7139-41fe-935a-77bf0131bfb9"
+    },
+    "p28": {
+      "name": "Touchdown Trivia (4-Pack)",
+      "price": "72.99",
+      "page": "/store/p28/touchdowntriviapack.html",
+      "ls_slug": "b483369a-a045-4e71-aaf5-f6b8300a87bf"
+    },
+    "p33": {
+      "name": "Halloween Party Trivia 2-Pack",
+      "price": "16.99",
+      "page": "/store/p33/fatbottomtrivia15.html",
+      "ls_slug": "be117494-8134-4d41-a031-133901ee478b"
+    },
+    "p42": {
+      "name": "Christmas Party Trivia 3-Pack",
+      "price": "53.99",
+      "page": "/store/p42/Christmaspartypack.html",
+      "ls_slug": "a28b7e57-be5d-4b5d-a14f-3ec9a6baa683"
+    },
+    "p49": {
+      "name": "Game Show Trivia - 5 Pack",
+      "price": "87.99",
+      "page": "/store/p49/FBTgk5pack1.html",
+      "ls_slug": "10e8a04c-a720-48d6-9ee0-bd7c44755190"
+    },
+    "p53": {
+      "name": "St. Patrick's Day Trivia 2-Pack",
+      "price": "32.99",
+      "page": "/store/p53/stpatricksday.html",
+      "ls_slug": "90825928-76b6-418b-a293-5bdf5af64756"
+    },
+    "p62": {
+      "name": "Golden Oldies - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p62/goldenoldies.html",
+      "ls_slug": "7bdea84a-857c-48d4-8835-8645ac06ba72"
+    },
+    "p63": {
+      "name": "Hair Bands - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p63/hairbands.html",
+      "ls_slug": "507a3fa6-f5fc-4152-a3ea-fadf740d4d9f"
+    },
+    "p65": {
+      "name": "Bingo Card Generator Pro *Lifetime Access*",
+      "price": "74.50",
+      "page": "/store/p65/bingocardgeneratorpro.html",
+      "ls_slug": "9f5766a5-d2c8-490e-b98c-50495012057e",
+      "license": {
+        "hours": null,
+        "activation_limit": 5
+      }
+    },
+    "p71": {
+      "name": "Zoo Rock - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p71/zoorock.html",
+      "ls_slug": "0f76b455-eabb-40c4-8ef2-70a879dbadb7"
+    },
+    "p72": {
+      "name": "Rocker Moms - (Great For Mother's Day Too!)",
+      "price": "11.99",
+      "page": "/store/p72/rockermoms.html",
+      "ls_slug": "8a401811-28e7-405a-befe-786fb9a59e65"
+    },
+    "p81": {
+      "name": "One Hit Wonders - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p81/onehitwonders.html",
+      "ls_slug": "70d9e978-42f1-4fd3-882e-c9eb6818d57a"
+    },
+    "p92": {
+      "name": "Food Fight - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p92/foodfight.html",
+      "ls_slug": "77384b06-e917-4a34-8a1d-a9f0be7e6d03"
+    },
+    "p95": {
+      "name": "Video Games - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p95/videogames.html",
+      "ls_slug": "75865fb7-7abe-42d4-adc4-87eee0ad1ca9"
+    },
+    "p97": {
+      "name": "Halloween Party - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p97/halloweenparty.html",
+      "ls_slug": "669361de-d488-48de-8d54-fbf27ca6151f"
+    },
+    "p100": {
+      "name": "Countries - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p100/Countries.html",
+      "ls_slug": "ce1e537e-d804-4132-bf7f-a2bd76751f4b"
+    },
+    "p101": {
+      "name": "'The Year Was...' Music Bingo 5-Pack",
+      "price": "41.99",
+      "page": "/store/p101/theyearwas4pack.html",
+      "ls_slug": "72357641-1bff-4494-9b1e-7000cd1ad6e9"
+    },
+    "p102": {
+      "name": "TV Shows 1 - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p102/tvshows.html",
+      "ls_slug": "7db5c34d-c10e-4265-82de-4c97f89ccfc3"
+    },
+    "p103": {
+      "name": "Christmas Party - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p103/christmasparty.html",
+      "ls_slug": "2d99e2d4-8845-4b54-834f-5f0a4a7026f1"
+    },
+    "p106": {
+      "name": "Movie Soundtracks 1 - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p106/moviesoundtracks.html",
+      "ls_slug": "770a5a32-9909-4de9-ab5a-83a4404d54fe"
+    },
+    "p108": {
+      "name": "'Entertainers' Music Bingo 3-Pack",
+      "price": "25.99",
+      "page": "/store/p108/entertainerspack.html",
+      "ls_slug": "333e40b4-b1fd-4b91-a81e-ade465b3a601"
+    },
+    "p109": {
+      "name": "Body Parts - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p109/bodyparts.html",
+      "ls_slug": "6a13d7d1-647f-40cb-9107-a70c47f52f3b"
+    },
+    "p110": {
+      "name": "Out Of This World - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p110/outofthisworld.html",
+      "ls_slug": "877e3537-426c-4eac-af48-bf35a0403ca8"
+    },
+    "p111": {
+      "name": "Girls Vs Boys",
+      "price": "11.99",
+      "page": "/store/p111/girlsvsboys.html",
+      "ls_slug": "ffd8f661-8551-4e58-aaaf-4a77753d709b"
+    },
+    "p112": {
+      "name": "Music Bingo Gold Club",
+      "price": "386.49",
+      "page": "/store/p112/GoldClub.html",
+      "ls_slug": "81c3fbf2-d1e9-451d-9e7e-18b74eb37a9b"
+    },
+    "p113": {
+      "name": "The 90s - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p113/the90s.html",
+      "ls_slug": "f3c90249-36e1-41f5-ac59-a8544858f59b"
+    },
+    "p114": {
+      "name": "Antonyms - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p114/antonyms.html",
+      "ls_slug": "18bbeb2f-69bd-4180-b7bd-9d26becb9233"
+    },
+    "p115": {
+      "name": "The 70s - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p115/the1970s.html",
+      "ls_slug": "337af8d7-2a69-4a93-a9d6-df79cc689b45"
+    },
+    "p116": {
+      "name": "Anagrams - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p116/anagrams.html",
+      "ls_slug": "c47d859e-f545-4d90-8d08-4a0ff40233e6"
+    },
+    "p117": {
+      "name": "Nicknames - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p117/nicknames.html",
+      "ls_slug": "061d0519-e1b0-471c-ad2a-371f82f6625d"
+    },
+    "p121": {
+      "name": "Life's A Beach - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p121/lifesabeach.html",
+      "ls_slug": "7be9a955-1a63-4b0f-9e49-88df7b1900db"
+    },
+    "p122": {
+      "name": "Cities - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p122/cities.html",
+      "ls_slug": "8b9ba3e3-05f2-423a-8199-1ad8bc04e257"
+    },
+    "p123": {
+      "name": "'Music Trivia Party' Game Show - 3 Pack",
+      "price": "46.99",
+      "page": "/store/p123/MTPpack1.html",
+      "ls_slug": "291bfdbb-897d-43da-9c2c-0cbc8a1e332c"
+    },
+    "p124": {
+      "name": "Stadium Songs - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p124/stadiumsongs.html",
+      "ls_slug": "e8094d8b-2de5-4e8d-8ec8-4cb8a1258e63"
+    },
+    "p126": {
+      "name": "'Video Games' Trivia - 3 Pack",
+      "price": "63.99",
+      "page": "/store/p126/videogametrivia.html",
+      "ls_slug": "a30d9c73-ba07-493a-b6da-3b87dca2f7f9"
+    },
+    "p127": {
+      "name": "Movie Soundtracks - 3 Pack",
+      "price": "25.99",
+      "page": "/store/p127/moviesoundtracks3pack.html",
+      "ls_slug": "274a06f1-c018-4259-944c-f0a4f112bfc5"
+    },
+    "p128": {
+      "name": "One Hit Wonders 2-Pack",
+      "price": "17.99",
+      "page": "/store/p128/onehitwonders2pack.html",
+      "ls_slug": "de58d22b-4ddb-4d90-9d0c-a93a6eb69a90"
+    },
+    "p129": {
+      "name": "Cover Tunes - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p129/covertunes.html",
+      "ls_slug": "63c7d3fb-45b4-48ea-b0e9-913aca4dcb56"
+    },
+    "p130": {
+      "name": "Music Bingo Silver Club",
+      "price": "193.75",
+      "page": "/store/p130/SilverClub.html",
+      "ls_slug": "b4f4670c-3a7f-4503-8cd8-ad4efd5e2220"
+    },
+    "p131": {
+      "name": "Music Bingo Bronze - Top 10 Pack",
+      "price": "79.00",
+      "page": "/store/p131/BronzeClub.html",
+      "ls_slug": "028a1234-44ee-434f-b015-3f2bd6c4cbe1"
+    },
+    "p132": {
+      "name": "Road Trip! - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p132/roadtrip.html",
+      "ls_slug": "35e35d4f-390a-47be-888a-8bc13914c8a5"
+    },
+    "p133": {
+      "name": "Cartoons - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p133/cartoons.html",
+      "ls_slug": "57441f4e-5bba-4394-8e50-dc88c4e3000c"
+    },
+    "p135": {
+      "name": "Valentine's Day Trivia 2-Pack",
+      "price": "32.99",
+      "page": "/store/p135/valentinestriviapack.html",
+      "ls_slug": "9623a506-8943-4cfe-9cad-5c162a720eb6"
+    },
+    "p136": {
+      "name": "St. Patrick's Day - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p136/stpaddysbingo.html",
+      "ls_slug": "aad03863-e34e-4f37-897d-1c0ca35c3ccb"
+    },
+    "p137": {
+      "name": "Consult Hour",
+      "price": "65.00",
+      "page": "/store/p137/eventpayment.html",
+      "ls_slug": "f85a7f7b-b391-44da-8421-7bc344122753"
+    },
+    "p138": {
+      "name": "A Bunch of 'Babies' - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p138/abunchofbabies.html",
+      "ls_slug": "50150a8f-c9ee-4e92-9ae5-dd606e4940f5"
+    },
+    "p140": {
+      "name": "Zoom Party - Music Bingo, Trivia, Comedy",
+      "price": "295.00",
+      "page": "/store/p140/virtualeventpayment.html",
+      "ls_slug": "e4559e54-ed4a-454d-8829-913826b70df8"
+    },
+    "p141": {
+      "name": "Rowdy Country - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p141/rowdycountry.html",
+      "ls_slug": "b618b3fc-b10e-4498-aa31-2f6a9a191a7c"
+    },
+    "p143": {
+      "name": "Motown - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p143/motown.html",
+      "ls_slug": "5f276932-2485-48c1-ba1a-113f65677545"
+    },
+    "p144": {
+      "name": "The 80s - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p144/the80s.html",
+      "ls_slug": "11dcbdb3-bb30-46ad-a602-20c986a813a7"
+    },
+    "p145": {
+      "name": "Colors - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p145/colors.html",
+      "ls_slug": "92e17f57-8db9-4b0a-8417-821c42fef549"
+    },
+    "p146": {
+      "name": "The 2000s - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p146/the2000s.html",
+      "ls_slug": "e61ec31f-5e28-4e10-8614-90fed8556d28"
+    },
+    "p147": {
+      "name": "'Decades' Music Bingo 5-Pack",
+      "price": "41.99",
+      "page": "/store/p147/decades.html",
+      "ls_slug": "88eccd0a-0fd9-4cca-b941-76a833f3192a"
+    },
+    "p148": {
+      "name": "Guitar Gods - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p148/guitargods.html",
+      "ls_slug": "aecab422-61c9-4b39-bcda-5612b2a55699"
+    },
+    "p149": {
+      "name": "April Fools (Soundalikes) - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p149/aprilsfoolsday.html",
+      "ls_slug": "e8cad9f0-3e86-42d7-9e0f-dae62cc907b9"
+    },
+    "p153": {
+      "name": "The 60s - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p153/the60s.html",
+      "ls_slug": "1fe18c3a-5567-4558-a873-222bd36cc43b"
+    },
+    "p155": {
+      "name": "'Holidays' Music Bingo 6-Pack",
+      "price": "57.56",
+      "page": "/store/p155/holidays.html",
+      "ls_slug": "5cf46eea-20ac-4292-981b-0c7954334ab8"
+    },
+    "p156": {
+      "name": "Numbers - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p156/numbers.html",
+      "ls_slug": "8537c4bb-5de5-470c-aa19-1b8f46602b48"
+    },
+    "p158": {
+      "name": "Acronyms - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p158/acronyms.html",
+      "ls_slug": "d322bd9f-1b3c-4da6-8286-00d7611ac0de"
+    },
+    "p159": {
+      "name": "Disco - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p159/Disco.html",
+      "ls_slug": "aee876f7-7267-4c45-a03d-c95a4375b54e"
+    },
+    "p160": {
+      "name": "90s R&B - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p160/90sRnB.html",
+      "ls_slug": "f1eac68d-e487-4613-8ed2-40f386bf5375"
+    },
+    "p162": {
+      "name": "Word Games - 3 Pack",
+      "price": "25.99",
+      "page": "/store/p162/Word_Games_-_3_Pack.html",
+      "ls_slug": "57c2c76f-a157-4fd9-977d-370c3a7bd7cd"
+    },
+    "p163": {
+      "name": "TV Shows 2 - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p163/tvthemes2.html",
+      "ls_slug": "b6ff3a61-b96c-4149-9ce6-7e2771736807"
+    },
+    "p165": {
+      "name": "Around The World... And Beyond! - Music Bingo 4-Pack",
+      "price": "33.99",
+      "page": "/store/p165/aroundtheworldpack.html",
+      "ls_slug": "bfb2d0c4-1778-42e5-ba18-a0f62f8eccb8"
+    },
+    "p166": {
+      "name": "Party Starter - Music Bingo 4-Pack",
+      "price": "33.99",
+      "page": "/store/p166/partystarterpack.html",
+      "ls_slug": "f901a338-a453-41cf-a48a-b2d5bad8a855"
+    },
+    "p167": {
+      "name": "Punk Rock - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p167/punkrock.html",
+      "ls_slug": "e9d05bc0-7848-4fc5-8749-642e543970ff"
+    },
+    "p168": {
+      "name": "\"Things In Songs\" Music Bingo 5-Pack",
+      "price": "41.99",
+      "page": "/store/p168/thingsinsongs.html",
+      "ls_slug": "a5ab2036-1f6a-4269-a69e-6d6e38eaeb52"
+    },
+    "p169": {
+      "name": "General Knowledge Night One — Print and Play Trivia Show",
+      "price": "11.99",
+      "page": "/store/p169/triviashowgkone.html",
+      "ls_slug": "eb509fc7-4adb-4287-8412-0be48260e5f9"
+    },
+    "p170": {
+      "name": "General Knowledge Night Two — Print and Play Trivia Show",
+      "price": "11.99",
+      "page": "/store/p170/triviashowgktwo.html",
+      "ls_slug": "439d8621-664a-4932-8e49-c838d747ff8e"
+    },
+    "p171": {
+      "name": "General Knowledge Night Three — Print and Play Trivia Show",
+      "price": "11.99",
+      "page": "/store/p171/triviashowgkthree.html",
+      "ls_slug": "cc28e4c8-4d4f-4af7-8509-aa86c6868308"
+    },
+    "p172": {
+      "name": "General Knowledge Night Four — Print and Play Trivia Show",
+      "price": "11.99",
+      "page": "/store/p172/triviashowgkfour.html",
+      "ls_slug": "4d220aa4-1e49-4b98-b182-6725c52b009b"
+    },
+    "p173": {
+      "name": "General Knowledge Night Five — Print and Play Trivia Show",
+      "price": "11.99",
+      "page": "/store/p173/triviashowgkfive.html",
+      "ls_slug": "95419519-2a45-4270-bdcd-6f6cf236581a"
+    },
+    "p174": {
+      "name": "Halloween Trivia Night — Print and Play Trivia Show",
+      "price": "11.99",
+      "page": "/store/p174/triviashowhalloween.html",
+      "ls_slug": "ef2bf715-0e66-48de-990d-e97dc03de553"
+    },
+    "p176": {
+      "name": "General Knowledge Trivia Shows — 5-Pack",
+      "price": "44.99",
+      "page": "/store/p176/triviashowgk5pack.html",
+      "ls_slug": "9896b9b4-aa5d-4f33-8ea1-bb503d8d6c98"
+    },
+    "p189": {
+      "name": "Halloween Complete Pack - Music Bingo & 2 Trivia Shows",
+      "price": "35.97",
+      "page": "/store/p189/halloweencompletepack.html",
+      "ls_slug": "43a558b5-33e1-49d0-baa7-1570fac9c2c3"
+    },
+    "p191": {
+      "name": "New Year's Eve - 250 Music Bingo Cards",
+      "price": "11.99",
+      "page": "/store/p191/newyearseve.html",
+      "ls_slug": "4866c23f-ebed-4e26-bd20-de50092a2467"
+    }
+  }
+}

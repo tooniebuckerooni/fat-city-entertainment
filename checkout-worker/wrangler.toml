@@ -1,0 +1,48 @@
+name = "fce-checkout"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# PayPal checkout + download delivery for fatcityentertainment.com and
+# bingocardgenerator.online. Deploys from GitHub (Cloudflare Workers Builds,
+# root directory "checkout-worker"), so nobody pastes code into the dashboard.
+#
+# SECRETS are typed by the owner in Cloudflare > fce-checkout > Settings >
+# Variables and Secrets, never in this file (the repo is public):
+#   PAYPAL_CLIENT_SECRET   PayPal Developer > Apps & Credentials > the Live app
+#   ADMIN_TOKEN            any long random string, for /admin/copy-ls-files
+#   LS_API_KEY             optional: Lemon Squeezy > Settings > API (same kind of
+#                          key bcg-license-verify already uses), for the nightly
+#                          file copy out of Lemon Squeezy
+#   RESEND_API_KEY         optional: receipt email with the download link
+
+[vars]
+PAYPAL_ENV = "sandbox"           # flip to "live" only after a sandbox test sale
+PAYPAL_CLIENT_ID = ""            # public; the same id goes in assets/js/paypal-buy.js
+PAYPAL_WEBHOOK_ID = ""           # PayPal app > Webhooks > the id of the webhook for /api/paypal/webhook
+ALLOWED_ORIGINS = "https://www.fatcityentertainment.com,https://bingocardgenerator.online"
+DOWNLOAD_DAYS = "90"             # matches the "90-day expiry" in the product pages' small print
+MAX_DOWNLOADS = "50"
+RECEIPT_FROM = ""                # e.g. "Fat City Entertainment <orders@fatcityentertainment.com>", domain verified in Resend
+RECEIPT_REPLY_TO = ""
+# Codes the PayPal checkout honours. Mirror the Lemon Squeezy codes so PayPal is
+# never dearer than card. JSON list; `end` is exclusive.
+PROMOS = "[]"
+# BLOCKED_COUNTRIES defaults (in code) to the EU and the UK, where VAT is due from
+# the first sale. Set it to "" to allow everyone.
+
+# Created by Claude on 25 Dec 2026 through the Cloudflare connector.
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "97dba1761bb044a1ad9450927df301dc"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "fce-downloads"
+
+# Nightly at 08:17 UTC: copy any product's files that are not yet in R2 out of
+# Lemon Squeezy. Does nothing until LS_API_KEY is set.
+[triggers]
+crons = ["17 8 * * *"]
+
+[observability]
+enabled = true

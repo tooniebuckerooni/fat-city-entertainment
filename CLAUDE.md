@@ -1421,6 +1421,20 @@ no sandbox. It closes the issue automatically when things are clean again.
   ever needs a true zero-inversion baseline again, that's a repricing decision,
   not a health-check bug.
 
+## PayPal checkout Worker (fce-checkout, Dec 2026)
+- Source `checkout-worker/`, see its README for the whole flow and go-live order.
+  Lemon Squeezy shuts down 31 March 2027; card sales move to Stripe Managed
+  Payments, PayPal comes back through this Worker. Neither delivers files or keys,
+  so this Worker is the delivery for both.
+- **Prices come from `checkout-worker/src/catalog.json`, generated** by
+  `node _tools/build-checkout-catalog.js --write` from `ls-links.js` and each page's
+  `itemprop="price"`. Re-run it after any price change, same as the other bakers.
+- `assets/js/paypal-buy.js` is loaded by `ls-buy.js` and stays invisible until its
+  `LIVE` flag is true; `?paypal-preview` shows it. The button appears only for a
+  product whose files are in the R2 bucket `fce-downloads` under `products/<pid>/`.
+- Meant to deploy through Cloudflare Workers Builds from this repo (root
+  `checkout-worker`), not dashboard pastes (owner, Dec 2026: done pasting).
+
 ## Sandbox gotcha (important for coding agents)
 - This environment's egress proxy **blocks `api.cloudflare.com` and
   `*.workers.dev`** (403). So an agent here **cannot deploy to or fetch the
