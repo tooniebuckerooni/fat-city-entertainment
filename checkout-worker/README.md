@@ -46,9 +46,12 @@ the same `fulfil()` later.
 
 The owner's own steps are marked (owner). Everything else Claude can do.
 
-1. (owner) PayPal Developer (developer.paypal.com), signed in as the Fat City business
-   account: Apps & Credentials, create a REST app, Sandbox first. Client id is public;
-   the secret is typed only into Cloudflare.
+1. (owner) PayPal Developer (developer.paypal.com), signed in as the **same Fat City
+   PayPal business account** that took PayPal sales before July 2026 (owner, 25 Dec 2026:
+   "make sure it goes to the same spot"). Apps & Credentials, create a REST app, Sandbox
+   first. An app made under any other PayPal login would pay that login instead. Client
+   id is public; the secret is typed only into Cloudflare. Lemon Squeezy's own PayPal
+   option is separate: that money goes to Lemon Squeezy first, as merchant of record.
 2. (owner, Claude can drive it in Chrome with a yes) Cloudflare > Workers > Create >
    Import a repository > `fat-city-entertainment`, root directory `checkout-worker`.
    Every push to `main` then deploys. No dashboard pastes.
