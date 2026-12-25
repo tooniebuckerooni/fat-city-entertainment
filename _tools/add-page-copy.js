@@ -41,6 +41,12 @@ const PAGES = {
   // the biggest search the site is in reach of). Four question-shaped sections
   // answering what a searcher asks next. Facts are from the product pages.
   "musicdoboffbingocards": "musicdoboffbingocards.html",
+  // 25 Dec 2026: traffic cleanup. Semrush has this page at 4 to 12 for a
+  // ~3,600/month cluster ("what is music bingo", "how to play music bingo",
+  // "what is music bingo at a bar"); the rival at #3 is a how-to-play page. Adds
+  // the step-by-step and bar answers. Answers sit in div.paragraph so
+  // add-jsonld.js picks them up into the page's FAQ schema.
+  "what-is-music-bingo": "what-is-music-bingo.html",
 };
 
 const OPEN = "<!-- fce:copy -->";
