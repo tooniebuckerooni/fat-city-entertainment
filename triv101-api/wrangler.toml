@@ -6,7 +6,7 @@ compatibility_date = "2025-01-01"
 # are set with `wrangler secret put NAME` and never live in this file or the repo.
 # Deployed by Cloudflare Workers Builds (Git connection, set up Dec 25 2026:
 # root directory triv101-api, deploy command `npx wrangler deploy`, branch main)
-# on every push to main. keep_vars stops a deploy from wiping vars that
+# on every push to main (GitHub app access added Dec 25 2026). keep_vars stops a deploy from wiping vars that
 # were set in the Cloudflare dashboard (RESEND_*, FORMSPREE_ENDPOINT, etc.).
 # Only list a var here if the repo should own its value: anything listed here
 # OVERWRITES the dashboard value on every deploy, so never list a blank one.
