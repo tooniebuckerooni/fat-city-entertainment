@@ -70,31 +70,41 @@
     .crumbs{font-size:.82rem;color:var(--dim);padding:16px 0 0}
     .crumbs a{color:var(--dim)}
 
-    /* Hero: copy on the left, 3D survey board on the right */
-    .hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;padding:28px 0 12px;min-height:420px}
-    .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.08;font-weight:800;letter-spacing:-.5px}
-    .hero h1 .n{background:linear-gradient(120deg,var(--amber),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero p.lead{color:#cfd2ee;font-size:1.08rem;margin:16px 0 22px;max-width:520px}
-    .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-    .board-wrap{position:relative;height:400px}
+    /* The question comes first: heading and card on the left, 3D board on the
+       right. On a phone the board sits between them, short enough that the
+       answer box is on the first screen. */
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"copy board" "play board";grid-template-rows:auto 1fr;column-gap:28px;padding:22px 0 12px}
+    .hero-copy{grid-area:copy}
+    .hero h1{font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+    .hero h1 .n{color:var(--amber)}
+    .hero p.lead{color:#cfd2ee;font-size:1.05rem;margin:8px 0 0;max-width:520px}
+    .board-wrap{grid-area:board;position:relative;height:440px;align-self:center}
     #board3d{position:absolute;inset:0;width:100%;height:100%;display:block}
-    .board-glow{position:absolute;inset:10% 8%;background:radial-gradient(closest-side,rgba(255,183,3,.22),transparent);filter:blur(10px);pointer-events:none}
+    .hero #play{grid-area:play;margin:18px 0 24px;align-self:start}
 
     .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:none;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:700;font-size:1rem;text-decoration:none;transition:transform .15s ease,filter .15s ease}
     .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
     .btn:disabled{opacity:.5;cursor:default;transform:none}
     .btn-go{background:var(--go);color:#08210a}
     .btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25)}
-    .btn-small{padding:9px 14px;font-size:.9rem}
+    .btn-small{padding:11px 14px;font-size:.9rem;min-height:44px}
+    .btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
     /* The survey card */
     #play{scroll-margin-top:20px}
     .card{background:linear-gradient(180deg,var(--stage-3),var(--stage-2));border:1px solid var(--line);border-radius:18px;padding:26px;margin:18px 0 36px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
     .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
     .tag{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--amber);font-weight:700}
-    .streak{font-size:.85rem;color:var(--dim)}
-    .streak b{color:var(--ink)}
-    #q{font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:700;line-height:1.25;min-height:2.5em}
+    .pips{display:flex;gap:6px}
+    .pips i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.16)}
+    .pips i.on{background:var(--go)}
+    .pips i.now{background:var(--amber)}
+    .recap{list-style:none;margin:14px 0 6px}
+    .recap li{padding:10px 0;border-top:1px solid var(--line)}
+    .recap .rq{display:block;color:var(--dim);font-size:.9rem}
+    .recap .ra{font-weight:700;overflow-wrap:anywhere}
+    .recap .rs{color:var(--amber);font-size:.88rem;margin-left:8px}
+    #q{font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:700;line-height:1.25;text-wrap:balance}
     .hint{color:var(--dim);font-size:.9rem;margin:8px 0 16px}
     form.answer{display:flex;gap:10px;flex-wrap:wrap}
     form.answer input{flex:1 1 240px;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink);font-family:inherit;font-size:1.05rem}
@@ -151,8 +161,12 @@
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
     @media (max-width:820px){
-      .hero{grid-template-columns:1fr;min-height:0;padding-top:16px}
-      .board-wrap{height:240px;order:-1;margin:0 -10px}
+      .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "board" "play";grid-template-rows:auto;padding-top:10px}
+      .hero p.lead{font-size:.98rem}
+      .board-wrap{height:165px;margin:4px -10px 0;width:auto}
+      .hero #play{margin:4px 0 28px;padding:18px}
+      .crumbs{padding-top:12px}
+      form.answer .btn{flex:1 1 100%;justify-content:center}
       .steps,.more{grid-template-columns:1fr}
       .allq ol{columns:1}
     }
@@ -163,49 +177,51 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Fat City Entertainment</a> / <a href="/triv101/">Triv 101</a> / Surveys</nav>
 
-    <header class="hero">
-      <div>
+    <main>
+    <div class="hero">
+      <header class="hero-copy">
         <h1>Survey says... <span class="n">you.</span></h1>
-        <p class="lead">Triv 101 is a free survey trivia game, and its answers come from people like you. Type the first thing that comes to mind, then see what everyone else said. The top answers go straight into the game.</p>
-        <div class="ctas">
-          <a class="btn btn-go" href="#play">Answer a question</a>
-          <a class="btn btn-ghost" href="/triv101/">Play Triv 101</a>
+        <p class="lead">Five quick questions. The top answers go into Triv 101, our free survey trivia game.</p>
+      </header>
+      <div class="board-wrap" aria-hidden="true"><canvas id="board3d"></canvas></div>
+
+      <section id="play" class="card" aria-labelledby="q">
+        <div class="card-top">
+          <span class="tag" id="step">Your five</span>
+          <span class="pips" id="pips" aria-hidden="true"></span>
         </div>
-      </div>
-      <div class="board-wrap" aria-hidden="true">
-        <div class="board-glow"></div>
-        <canvas id="board3d"></canvas>
-      </div>
-    </header>
+        <h2 id="q">Loading a question...</h2>
+        <p class="hint" id="hint">No wrong answers. Type the first thing you think of.</p>
 
-    <section id="play" class="card" aria-live="polite">
-      <div class="card-top">
-        <span class="tag">Quick survey</span>
-        <span class="streak">You've answered <b id="count">0</b></span>
-      </div>
-      <h2 id="q">Loading a question...</h2>
-      <p class="hint" id="hint">No wrong answers. Go with your gut, it takes ten seconds.</p>
-
-      <form class="answer" id="answerForm" autocomplete="off">
-        <label class="sr" for="answerInput">Your answer</label>
-        <input id="answerInput" maxlength="80" placeholder="First thing that comes to mind..." required>
-        <button class="btn btn-go" id="submitBtn" type="submit">Lock it in</button>
-      </form>
-      <div class="row-actions" id="preActions">
-        <button class="btn btn-ghost btn-small" id="skipBtn" type="button">Skip this one</button>
-      </div>
-
-      <div class="reveal" id="reveal">
-        <div class="says">Survey says...</div>
-        <ol class="tally" id="tally"></ol>
-        <div class="progress"><div class="bar"><span id="qbar"></span></div><span id="qtext"></span></div>
-        <div class="row-actions">
-          <button class="btn btn-go" id="nextBtn" type="button">Next question</button>
-          <button class="btn btn-ghost btn-small" id="shareBtn" type="button">Ask a friend</button>
+        <form class="answer" id="answerForm" autocomplete="off">
+          <input id="answerInput" aria-labelledby="q" maxlength="80" placeholder="First thing that comes to mind" enterkeyhint="done" required>
+          <button class="btn btn-go" id="submitBtn" type="submit">Lock it in</button>
+        </form>
+        <div class="row-actions" id="preActions">
+          <button class="btn btn-ghost btn-small" id="skipBtn" type="button">Skip this one</button>
         </div>
-      </div>
-      <p class="msg" id="msg"></p>
-    </section>
+
+        <div class="reveal" id="reveal">
+          <div class="says">Survey says...</div>
+          <ol class="tally" id="tally"></ol>
+          <div class="progress"><div class="bar"><span id="qbar"></span></div><span id="qtext"></span></div>
+          <div class="row-actions">
+            <button class="btn btn-go" id="nextBtn" type="button">Next question</button>
+            <button class="btn btn-ghost btn-small" id="shareBtn" type="button">Ask a friend</button>
+          </div>
+        </div>
+
+        <div class="reveal" id="finish">
+          <ol class="recap" id="recap"></ol>
+          <div class="row-actions">
+            <button class="btn btn-go" id="shareFive" type="button">Challenge a friend</button>
+            <button class="btn btn-ghost" id="moreBtn" type="button">Five more</button>
+            <a class="btn btn-ghost" href="/triv101/">Play Triv 101</a>
+          </div>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+      </section>
+    </div>
 
     <section class="card ask" aria-labelledby="askh">
       <span class="tag">Ask the crowd</span>
@@ -350,6 +366,7 @@
         <a class="btn btn-go btn-small" href="/triv101/">Play Triv 101 free</a>
       </div>
     </section>
+    </main>
   </div>
 
   <footer>Triv 101 is made by <a href="https://www.fatcityentertainment.com/">Fat City Entertainment</a>. Answers are moderated before they go into the game.<br>More free games: <a href="https://wordjab.io/" target="_blank" rel="noopener">play today's WordJab</a> · <a href="https://bingocardgenerator.online/" target="_blank" rel="noopener">make bingo cards</a> · <a href="https://www.fatcityentertainment.com/trivia-store.html">run trivia at your bar</a></footer>
@@ -360,6 +377,16 @@
     var API = "https://triv101-api.dustinramsbottom.workers.dev";
     var KEY = "triv101_answered_v1";
     var ASKED = "triv101_asked_v1";
+    var ROUND = 5;
+    // A random tag for this browser, so each player counts once per question.
+    var VOTER = "";
+    try { VOTER = localStorage.getItem("triv101_player_v1") || ""; } catch (e) {}
+    if (!VOTER) {
+      VOTER = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+      try { localStorage.setItem("triv101_player_v1", VOTER); } catch (e) {}
+    }
+    var round = [], skipped = {};
+    function board(){ return window.T101Board || { show: function(){}, reset: function(){} }; }
     var lastMine = "";
     var $ = function(id){ return document.getElementById(id); };
     var quota = 100, prompts = [], current = null, live = false;
@@ -367,7 +394,6 @@
     var answered = {};
     try { answered = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
     function save(){ try { localStorage.setItem(KEY, JSON.stringify(answered)); } catch (e) {} }
-    function count(){ $("count").textContent = Object.keys(answered).length; }
     function norm(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
     function track(name, data){ try { if (window.gtag) gtag("event", name, data || {}); } catch (e) {} }
 
@@ -383,58 +409,108 @@
       });
     }
 
+    // Everyone gets the same few questions, the fullest first, so answers pile up
+    // on five questions instead of one each on a hundred. The third slot goes to
+    // a question a player asked, so asking one gets it answered.
+    function lineup(){
+      var open = prompts.filter(function(p){ return !answered[p.id] && !skipped[p.id]; });
+      var byFull = function(a, b){ return b.total - a.total || (a.id < b.id ? -1 : 1); };
+      var ours = open.filter(function(p){ return /^seed-/.test(p.id); }).sort(byFull);
+      var asked = open.filter(function(p){ return !/^seed-/.test(p.id); }).sort(function(a, b){ return b.total - a.total; });
+      return { ours: ours, asked: asked };
+    }
     function pick(){
-      var open = prompts.filter(function(p){ return !answered[p.id] && (!current || p.id !== current.id); });
-      if (!open.length) open = prompts.filter(function(p){ return !answered[p.id]; });
-      if (!open.length) return null;
-      // Favour questions that are close to full, so they graduate into the game sooner.
-      open.sort(function(a, b){ return b.total - a.total; });
-      var top = open.slice(0, Math.max(3, Math.ceil(open.length / 4)));
-      return top[Math.floor(Math.random() * top.length)];
+      var l = lineup();
+      var useAsked = l.asked.length && (!l.ours.length || (round.length % ROUND === 2));
+      return useAsked ? l.asked[0] : (l.ours[0] || null);
+    }
+    function pips(revealed){
+      var n = round.length, h = "";
+      for (var i = 0; i < ROUND; i++) h += '<i class="' + (i < n ? "on" : i === n && !revealed ? "now" : "") + '"></i>';
+      $("pips").innerHTML = h;
+      $("step").textContent = revealed ? "Question " + n + " of " + ROUND : n >= ROUND ? "Your five" : "Question " + (n + 1) + " of " + ROUND;
     }
 
     function show(p){
-      current = p;
-      $("reveal").classList.remove("on");
+      current = p; lastMine = "";
+      $("reveal").classList.remove("on"); $("finish").classList.remove("on");
       $("answerForm").style.display = "";
       $("preActions").style.display = "";
       $("msg").textContent = ""; $("msg").className = "msg";
-      $("nextBtn").textContent = "Next question";
+      $("nextBtn").textContent = round.length === ROUND - 1 ? "Finish" : "Next question";
+      board().reset(); pips();
       if (!p) {
         $("q").textContent = "You've answered every open question. Legend.";
-        $("hint").textContent = "New questions get added as the old ones fill up. Come back soon, or go play the game.";
+        $("hint").textContent = "New questions get added as the old ones fill up. Ask one of your own below, or go play the game.";
         $("answerForm").style.display = "none"; $("preActions").style.display = "none";
         return;
       }
       $("q").textContent = p.q;
-      $("hint").textContent = "No wrong answers. Go with your gut, it takes ten seconds.";
+      $("hint").textContent = "No wrong answers. Type the first thing you think of.";
       $("answerInput").value = "";
+    }
+
+    // How one answer did, in plain words. "others" leaves out the player's own.
+    function verdict(p, mine){
+      var list = p.answers || [], i = list.findIndex(function(a){ return norm(a.text) === norm(mine); });
+      if (p.total <= 1) return "First answer in";
+      var others = i < 0 ? 0 : list[i].votes - 1;
+      if (!others) return "Only you, so far";
+      return (i === 0 ? "Top answer, " : "") + others + (others === 1 ? " other said it" : " others said it");
     }
 
     function reveal(p, mine){
       var list = (p.answers || []).slice(0, 6);
+      var at = (p.answers || []).findIndex(function(a){ return norm(a.text) === norm(mine); });
+      if (at > 5) list[5] = p.answers[at];   // never leave the player's own answer off
       var max = list.reduce(function(m, a){ return Math.max(m, a.votes); }, 1);
       var ol = $("tally"); ol.innerHTML = "";
+      if (!list.length && mine) list = [{ text: mine, votes: 1 }];
       list.forEach(function(a){
         var li = document.createElement("li");
-        if (norm(a.text) === norm(mine)) li.className = "you";
+        if (mine && norm(a.text) === norm(mine)) li.className = "you";
         var fill = document.createElement("span"); fill.className = "fill";
         var t = document.createElement("span"); t.className = "t"; t.textContent = a.text;
         var c = document.createElement("span"); c.className = "c"; c.textContent = a.votes + (a.votes === 1 ? " answer" : " answers");
         li.appendChild(fill); li.appendChild(t); li.appendChild(c); ol.appendChild(li);
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.width = Math.round(a.votes / max * 100) + "%"; }); });
       });
-      if (!list.length) {
-        var li = document.createElement("li"); li.className = "you";
-        var t = document.createElement("span"); t.className = "t"; t.textContent = mine;
-        li.appendChild(t); ol.appendChild(li);
-      }
       var pct = Math.min(100, Math.round(p.total / quota * 100));
-      $("qtext").textContent = p.total + " of " + quota + " answers";
-      requestAnimationFrame(function(){ $("qbar").style.width = pct + "%"; });
+      $("qtext").textContent = p.total >= quota ? "In the game" : p.total <= 1 ? "You're first in" : p.total + " of " + quota + " answers";
+      requestAnimationFrame(function(){ $("qbar").style.width = Math.max(3, pct) + "%"; });
+      $("hint").textContent = "";
       $("answerForm").style.display = "none"; $("preActions").style.display = "none";
       $("reveal").classList.add("on");
+      board().show(list.map(function(a){ return { text: a.text, you: !!mine && norm(a.text) === norm(mine) }; }));
       $("nextBtn").focus({ preventScroll: true });
+      // Bring the board and the result into view together on a phone.
+      if (innerWidth <= 820) document.querySelector(".board-wrap").scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+
+    function finish(){
+      $("reveal").classList.remove("on"); pips();
+      $("answerForm").style.display = "none"; $("preActions").style.display = "none";
+      $("q").textContent = "That's your five. Nice work.";
+      $("hint").textContent = "Each one gets those questions closer to the game.";
+      $("msg").textContent = "";
+      var ol = $("recap"); ol.innerHTML = "";
+      round.forEach(function(x){
+        var li = document.createElement("li");
+        [["rq", x.q], ["ra", x.mine], ["rs", x.verdict]].forEach(function(y){
+          var e = document.createElement("span"); e.className = y[0]; e.textContent = y[1]; li.appendChild(e);
+        });
+        ol.appendChild(li);
+      });
+      $("finish").classList.add("on");
+      $("shareFive").focus({ preventScroll: true });
+      track("triv101_five_done");
+    }
+
+    function share(text, url, okEl){
+      if (navigator.share) { navigator.share({ title: "Triv 101 survey", text: text, url: url }).catch(function(){}); return; }
+      var done = function(){ okEl.textContent = "Link copied. Send it to a friend."; okEl.className = "msg"; };
+      var fail = function(){ okEl.textContent = "Copy this link: " + url; okEl.className = "msg"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, fail); else fail();
     }
 
     function load(){
@@ -452,41 +528,54 @@
       $("submitBtn").disabled = true; $("msg").textContent = "";
       fetch(API + "/api/answer", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ prompt_id: p.id, text: text })
-      }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+        body: JSON.stringify({ prompt_id: p.id, text: text, voter: VOTER })
+      }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, s: r.status, d: d }; }); })
       .then(function(res){
         if (!res.ok) {
           var full = res.d && /not open/.test(res.d.error || "");
-          if (res.d && /friendlier/.test(res.d.error || "")) throw new Error(res.d.error);
+          if (full) skipped[p.id] = 1;
+          if (res.d && res.d.error && (res.s === 422 || res.s === 429)) throw new Error(res.d.error);
           throw new Error(full ? "This one just filled up and is heading into the game. Try the next question." : "That didn't go through. Give it another try.");
         }
-        answered[p.id] = 1; save(); count(); markList(); lastMine = text;
-        if (res.d && res.d.graduated) { $("msg").textContent = "Your answer was number 100. This question just went into the game!"; $("msg").className = "msg"; }
-        track("triv101_survey_answer", { prompt_id: p.id });
-        // Pull fresh totals so the reveal includes this answer.
-        return load().then(function(){
-          var fresh = prompts.filter(function(x){ return x.id === p.id; })[0];
-          if (!fresh) { fresh = p; fresh.total = (p.total || 0) + 1; }
-          reveal(fresh, text);
+        answered[p.id] = 1; save(); markList();
+        var mine = (res.d && res.d.counted_as) || text;
+        if (!(res.d && res.d.already)) track("triv101_survey_answer", { prompt_id: p.id });
+        var fresh = res.d && res.d.prompt;
+        var got = fresh ? Promise.resolve(fresh) : load().then(function(){
+          return prompts.filter(function(x){ return x.id === p.id; })[0] || { id: p.id, q: p.q, answers: p.answers, total: (p.total || 0) + 1 };
+        });
+        return got.then(function(f){
+          var dup = res.d && res.d.already;
+          lastMine = dup ? "" : mine;
+          round.push({ q: p.q, mine: dup ? "Answered before" : mine, verdict: dup ? "" : verdict(f, mine), id: p.id });
+          reveal(f, lastMine); pips(true);
+          if (dup) $("msg").textContent = "You answered this one before, so it only counts once. Here's what the crowd says.";
+          else if (res.d && res.d.graduated) $("msg").textContent = "Your answer sent this question into the game!";
+          else if (norm(mine) !== norm(text)) $("msg").textContent = "Counted with \"" + mine + "\".";
         });
       })
       .catch(function(err){ $("msg").textContent = err.message || "That didn't go through. Give it another try."; $("msg").className = "msg err"; })
       .then(function(){ $("submitBtn").disabled = false; });
     });
 
-    $("skipBtn").addEventListener("click", function(){ show(pick()); track("triv101_survey_skip"); });
-    $("nextBtn").addEventListener("click", function(){ show(pick()); $("answerInput").focus({ preventScroll: true }); });
+    $("skipBtn").addEventListener("click", function(){ if (current) skipped[current.id] = 1; show(pick()); track("triv101_survey_skip"); });
+    $("nextBtn").addEventListener("click", function(){
+      if (round.length >= ROUND) return finish();
+      show(pick()); $("answerInput").focus({ preventScroll: true });
+    });
+    $("moreBtn").addEventListener("click", function(){ round = []; show(pick()); $("answerInput").focus({ preventScroll: true }); });
 
+    var PAGE = "https://www.fatcityentertainment.com/triv101/surveys.html";
     $("shareBtn").addEventListener("click", function(){
       if (!current) return;
-      var url = "https://www.fatcityentertainment.com/triv101/surveys.html?q=" + encodeURIComponent(current.id);
-      var shown = $("reveal").classList.contains("on") && lastMine;
-      var text = shown ? "I said \"" + lastMine + "\" to \"" + current.q + "\" What would you say?" : current.q + " What's the first thing that comes to mind?";
       track("triv101_survey_share", { prompt_id: current.id });
-      if (navigator.share) { navigator.share({ title: "Triv 101 survey", text: text, url: url }).catch(function(){}); return; }
-      var done = function(){ $("msg").textContent = "Link copied. Send it to a friend."; $("msg").className = "msg"; };
-      if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function(){ prompt("Copy this link:", url); });
-      else prompt("Copy this link:", url);
+      share(lastMine ? "\"" + current.q + "\" I said \"" + lastMine + "\". What would you say?" : current.q + " What's the first thing that comes to mind?",
+        PAGE + "?q=" + encodeURIComponent(current.id), $("msg"));
+    });
+    $("shareFive").addEventListener("click", function(){
+      var x = round.filter(function(y){ return y.verdict; })[0] || round[0]; if (!x) return;
+      track("triv101_survey_share", { prompt_id: x.id, five: 1 });
+      share("I just did my Triv 101 five. \"" + x.q + "\" I said \"" + x.mine + "\". What would you say?", PAGE + "?q=" + encodeURIComponent(x.id), $("msg"));
     });
 
     $("allList").addEventListener("click", function(e){
@@ -510,12 +599,8 @@
     function saveAsked(){ try { localStorage.setItem(ASKED, JSON.stringify(asked.slice(-20))); } catch (e) {} }
     function shareLink(id, q){
       var url = "https://www.fatcityentertainment.com/triv101/surveys.html?q=" + encodeURIComponent(id);
-      var text = "I asked the crowd: \"" + q + "\" What would you say?";
       track("triv101_question_share", { prompt_id: id });
-      if (navigator.share) { navigator.share({ title: "Triv 101 survey", text: text, url: url }).catch(function(){}); return; }
-      var done = function(){ $("askMsg").textContent = "Link copied. Send it to a friend."; $("askMsg").className = "msg"; };
-      if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(done, function(){ prompt("Copy this link:", url); });
-      else prompt("Copy this link:", url);
+      share("I asked the crowd: \"" + q + "\" What would you say?", url, $("askMsg"));
     }
     var STATUS = { pending: "Waiting for a quick check", surveying: "Open for answers", confirmed: "In the game!" };
     function drawMine(){
@@ -571,7 +656,7 @@
       }).catch(function(){ return false; });
     }
 
-    count(); markList(); drawMine();
+    markList(); drawMine(); pips();
     load().then(function(){
       refreshMine();
       var want = new URLSearchParams(location.search).get("q");
@@ -584,7 +669,7 @@
 
   <!-- 3D touch: a survey answer board whose tiles flip over one by one.
        Three.js from a CDN; if WebGL is missing the canvas just stays empty. -->
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
   <script type="module">
     import * as THREE from "three";
     const canvas = document.getElementById("board3d");
@@ -617,12 +702,12 @@
           g.fillText(String(n), w / 2, h / 2 + 3);
         });
       }
-      function back() {
+      function back(text, you) {
         const t = face((g, w, h) => {
-          const grad = g.createLinearGradient(0, 0, w, 0); grad.addColorStop(0, "#ffb703"); grad.addColorStop(1, "#ff4d6d");
+          const grad = g.createLinearGradient(0, 0, w, 0); grad.addColorStop(0, you ? "#46c93a" : "#ffb703"); grad.addColorStop(1, you ? "#8be36f" : "#ff8a3d");
           g.fillStyle = grad; g.fillRect(0, 0, w, h);
-          g.fillStyle = "#1b0d12"; g.font = "800 50px Montserrat, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
-          g.fillText("YOUR ANSWER?", w / 2, h / 2 + 2);
+          g.fillStyle = "#1b0d12"; let px = 62; do { g.font = "800 " + px + "px Montserrat, Arial"; px -= 2; } while (px > 26 && g.measureText(text).width > w - 40); g.textAlign = "center"; g.textBaseline = "middle";
+          g.fillText(text, w / 2, h / 2 + 2, w - 40);
         });
         // The back face is seen after a flip over the X axis, so turn its picture upright.
         t.center.set(0.5, 0.5); t.rotation = Math.PI;
@@ -637,7 +722,7 @@
         // BoxGeometry material order: +x, -x, +y, -y, +z (front), -z (back).
         const mats = [edge, edge, edge, edge,
           new THREE.MeshStandardMaterial({ map: front(i + 1), roughness: 0.35, metalness: 0.1 }),
-          new THREE.MeshStandardMaterial({ map: back(), roughness: 0.35, metalness: 0.1, emissive: 0x331100, emissiveIntensity: 0.3 })];
+          new THREE.MeshStandardMaterial({ map: back("YOUR ANSWER?"), roughness: 0.35, metalness: 0.1, emissive: 0x331100, emissiveIntensity: 0.3 })];
         const m = new THREE.Mesh(geo, mats);
         const col = i < 3 ? 0 : 1, row = i % 3;
         m.position.set(col ? 1.42 : -1.42, 0.95 - row * 0.95, 0);
@@ -649,7 +734,9 @@
         const r = canvas.getBoundingClientRect();
         renderer.setSize(r.width, r.height, false);
         camera.aspect = r.width / Math.max(1, r.height);
-        camera.position.z = camera.aspect < 1.2 ? 12.5 : 10;
+        // Fit the whole board: 6 wide by 3.2 tall, plus room for the tilt.
+        const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        camera.position.z = Math.max(1.75 / half, 3.15 / (half * camera.aspect)) + 0.4;
         camera.updateProjectionMatrix();
       }
       addEventListener("resize", resize); resize();
@@ -659,7 +746,7 @@
 
       // Flip tiles one at a time in game-show order, then flip them all back.
       const order = [0, 3, 1, 4, 2, 5];
-      let step = 0, last = 0, visible = true;
+      let step = 0, last = 0, visible = true, idle = true;
       new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(canvas);
 
       const clock = new THREE.Clock();
@@ -667,7 +754,7 @@
         requestAnimationFrame(frame);
         if (!visible) return;
         const dt = Math.min(clock.getDelta(), 0.05);
-        if (t - last > 900) {
+        if (idle && t - last > 900) {
           last = t;
           tiles[order[step % 6]].target = Math.floor(step / 6) % 2 === 0 ? Math.PI : 0;
           step++;
@@ -678,6 +765,20 @@
         board.position.y = Math.sin(t / 1400) * 0.08;
         renderer.render(scene, camera);
       }
+      // The survey card drives the board: real answers flip up one at a time.
+      let timers = [];
+      const settle = () => { if (reduce) { for (const x of tiles) x.m.rotation.x = x.target; renderer.render(scene, camera); } };
+      window.T101Board = {
+        show(list) {
+          idle = false; timers.forEach(clearTimeout); timers = [];
+          tiles.forEach((x) => { x.target = 0; });
+          list.slice(0, 6).forEach((a, i) => timers.push(setTimeout(() => {
+            const mat = tiles[i].m.material[5]; mat.map.dispose(); mat.map = back(a.text, a.you); mat.needsUpdate = true;
+            tiles[i].target = Math.PI; settle();
+          }, reduce ? 0 : 250 + i * 260)));
+        },
+        reset() { if (idle) return; timers.forEach(clearTimeout); tiles.forEach((x) => { x.target = 0; }); settle(); }
+      };
       if (reduce) { tiles.forEach((tl, i) => { tl.m.rotation.x = i % 2 ? Math.PI : 0; }); renderer.render(scene, camera); }
       else requestAnimationFrame(frame);
     }

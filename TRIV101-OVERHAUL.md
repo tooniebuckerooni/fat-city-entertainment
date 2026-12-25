@@ -42,3 +42,26 @@ Borrow what works in WordJab (`tooniebuckerooni/wordstrike`, `worker/wordjab-api
 - Rate limiting on asks and answers, and an admin alert when questions wait.
 - Auto-deploy the Worker from Git like WordJab's `deploy-worker.yml` (needs the
   D1 `database_id` in `wrangler.toml` and a Cloudflare API token secret).
+
+## Full pass, 25 Dec 2026: what was found, ranked
+Live data that day: 11 answers in total across 107 questions, no question past 3,
+none in the game. All 104 open questions need about 10,400 answers, so visitors
+must be pointed at a few questions, not spread over all of them.
+
+1. [x] **Quick Five + fair counting** (branch `claude/affectionate-dijkstra-njc03l`).
+   Same five questions for everyone (fullest first, third slot for a player's
+   question), question first on phones, 3D board flips up the real answers, a
+   finish card to share. One answer per player per question (`responses` table,
+   created by the Worker itself), 40 per connection, wording variants merged, and
+   a question needs 3 different answers to graduate.
+2. [ ] **Host game fixes**: double-tapping "Take points" also pays the next team;
+   going past zero passes the turn silently; "Wrong" cannot be pressed until
+   answer 1 is revealed; empty team names are accepted; a refresh loses the game.
+   Add undo, on-screen rules and 44px buttons (the board numbers are 35px on a
+   phone and cannot be reached by keyboard).
+3. [ ] **Answer from the bar**: a QR code on the host screen so the room fills
+   that night's five from their phones.
+4. [ ] **Daily Triv 101 + leaderboard** (phase 2). Needs graduated questions first.
+5. [ ] **Moderation**: merge true synonyms ("cell phone" / "phone"), fix wording,
+   undo a rejection, and an alert when a question is waiting.
+6. [ ] **Seed bank clean-up**: typos, one exact duplicate, answers that read oddly.

@@ -4,8 +4,8 @@
  * Routes:
  *   GET  /                 server-rendered survey stream (SEO-friendly)
  *   GET  /api/feed         surveying prompts (+ answers, comments) as JSON
- *   POST /api/answer       { prompt_id, text }         add/boost an answer
- *   POST /api/vote         { answer_id }               one vote per anon voter
+ *   POST /api/answer       { prompt_id, text, voter }  one answer per player per question
+ *   POST /api/vote         { answer_id }               counts as that player's one answer
  *   POST /api/comment      { prompt_id, name?, text }  visible immediately
  *   POST /api/suggest      { text }                    -> pending prompt (returns id)
  *   GET  /api/prompt?id=    one prompt's status and live tally (share links)
@@ -32,6 +32,71 @@ const enc = (s) => String(s == null ? "" : s)
 const uid = () => "id" + crypto.randomUUID().replace(/-/g, "").slice(0, 12);
 const norm = (s) => String(s).trim().toLowerCase().replace(/\s+/g, " ");
 const now = () => Date.now();
+
+// ---- Matching answers that are the same thing typed differently -----------
+// "My phone", "phones" and "the phone!" are one answer. Drops punctuation,
+// little lead-in words and simple plurals. Real synonyms ("cell phone",
+// "mobile") are left alone: guessing at those merges answers that differ.
+const LEAD = new Set(["a", "an", "the", "my", "your", "their", "his", "her", "our", "some", "its", "it"]);
+function singular(w) {
+  if (w === "glasses") return w; // not more than one glass
+  if (w.length < 4 || /(ss|us|is)$/.test(w)) return w;
+  if (/[^aeiou]ies$/.test(w) && w.length > 4) return w.slice(0, -3) + "y";
+  if (/(ch|sh|x|ss|zz)es$/.test(w)) return w.slice(0, -2);
+  return w.endsWith("s") ? w.slice(0, -1) : w;
+}
+function answerKey(text) {
+  const words = String(text).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f'\u2018\u2019]/g, "")
+    .replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").trim().split(" ").filter(Boolean);
+  while (words.length > 1 && LEAD.has(words[0])) words.shift();
+  return words.map(singular).join(" ");
+}
+// One missing or extra letter ("sunscren" / "sunscreen"). Long answers only and
+// never a swapped letter, because "cooking" / "cooling" and "streaming" /
+// "screaming" are different answers.
+function oneTypo(a, b) {
+  if (a.length > b.length) [a, b] = [b, a];
+  if (a.length < 8 || b.length !== a.length + 1 || a[0] !== b[0] || /\d/.test(b)) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i) === b.slice(i + 1);
+}
+
+// ---- One answer per player ------------------------------------------------
+// A shared connection is normal (a whole bar on one wifi), so it is capped,
+// not blocked: no single place can supply more than this many of a question's
+// answers. Clearing a browser gets a new token but not a new connection.
+const NET_CAP = 40;
+let schemaReady = null;
+function ensureSchema(env) {
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS responses (prompt_id TEXT NOT NULL, voter TEXT NOT NULL, net TEXT, created_at INTEGER NOT NULL, PRIMARY KEY (prompt_id, voter))").run();
+      await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_responses_net ON responses (prompt_id, net)").run();
+    })().catch((e) => { schemaReady = null; throw e; });
+  }
+  return schemaReady;
+}
+async function netHash(request, env) {
+  const ip = request.headers.get("cf-connecting-ip");
+  const salt = env.IP_SALT || env.ADMIN_PASS;
+  if (!ip || !salt) return null;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(salt), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(ip)));
+  return Array.from(sig.slice(0, 12), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+// Records this player's one say. "ok", "already" (they had one) or "busy"
+// (this connection has supplied its share of the question).
+async function claimSay(request, env, promptId, voter) {
+  await ensureSchema(env);
+  const net = await netHash(request, env);
+  const r = await env.DB.prepare(
+    "INSERT OR IGNORE INTO responses (prompt_id,voter,net,created_at) " +
+    "SELECT ?1,?2,?3,?4 WHERE ?3 IS NULL OR (SELECT COUNT(*) FROM responses WHERE prompt_id=?1 AND net=?3) < ?5"
+  ).bind(promptId, voter, net, now(), NET_CAP).run();
+  if (r.meta && r.meta.changes) return "ok";
+  const mine = await env.DB.prepare("SELECT 1 x FROM responses WHERE prompt_id=? AND voter=?").bind(promptId, voter).first();
+  return mine ? "already" : "busy";
+}
 
 // ---- Profanity check (copied from WordJab's worker/wordjab-api.js) --------
 // Catches the obvious dodges: l33t digits (sh1t), stretched letters
@@ -214,24 +279,31 @@ async function promptWithChildren(env, p) {
 }
 
 async function feed(env) {
-  const rows = (await env.DB.prepare(
-    "SELECT id,text,status FROM prompts WHERE status='surveying' ORDER BY created_at DESC LIMIT 200"
-  ).all()).results || [];
-  const out = [];
-  for (const p of rows) out.push(await promptWithChildren(env, p));
-  const quota = parseInt(env.QUOTA || "100", 10);
-  return { quota, prompts: out.filter((p) => p.total < quota) };
+  const open = "(SELECT id FROM prompts WHERE status='surveying' ORDER BY created_at DESC LIMIT 200)";
+  // Three queries however many questions are open (it used to be two per question).
+  const all = async (sql) => (await env.DB.prepare(sql).all()).results || [];
+  const [rows, answers, comments] = await Promise.all([
+    all("SELECT id,text,status FROM prompts WHERE status='surveying' ORDER BY created_at DESC LIMIT 200"),
+    all(`SELECT id,prompt_id,text,votes FROM answers WHERE status='visible' AND prompt_id IN ${open} ORDER BY votes DESC, created_at ASC`),
+    all(`SELECT id,prompt_id,name,text,created_at FROM comments WHERE status='visible' AND prompt_id IN ${open} ORDER BY created_at ASC`)
+  ]);
+  const byId = new Map(rows.map((p) => [p.id, { id: p.id, q: p.text, status: p.status, total: 0, answers: [], comments: [] }]));
+  for (const { prompt_id, ...a } of answers) { const p = byId.get(prompt_id); if (p) { p.answers.push(a); p.total += a.votes; } }
+  for (const { prompt_id, ...c } of comments) { const p = byId.get(prompt_id); if (p) p.comments.push(c); }
+  return { quota: parseInt(env.QUOTA || "100", 10), prompts: [...byId.values()] };
 }
 
 // Auto-graduation: once an open (approved) prompt's visible answers reach
 // QUOTA, it becomes 'confirmed' and its top 3 join the game. The status guard
 // makes this a no-op if it already graduated or was pulled by a moderator.
+// It also needs 3 different answers: the game shows a top 3, so a question that
+// closed with only 2 would leave the survey and never appear in the game.
 async function maybeGraduate(env, promptId) {
   const quota = parseInt(env.QUOTA || "100", 10);
   const t = await env.DB.prepare(
-    "SELECT COALESCE(SUM(votes),0) v FROM answers WHERE prompt_id=? AND status='visible'"
+    "SELECT COALESCE(SUM(votes),0) v, COUNT(*) n FROM answers WHERE prompt_id=? AND status='visible'"
   ).bind(promptId).first();
-  if ((t && t.v || 0) < quota) return false;
+  if (!t || (t.v || 0) < quota || t.n < 3) return false;
   const r = await env.DB.prepare(
     "UPDATE prompts SET status='confirmed', confirmed_at=? WHERE id=? AND status='surveying'"
   ).bind(now(), promptId).run();
@@ -308,16 +380,18 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
   <p>Vote on the answers, add your own, and jump into the comments. The most popular answers become the answers we all play with.</p>
   <p style="margin-top:12px"><a href="/triv101/">← Back to the game</a></p>
 </div></header>
+<p id="note" role="status" hidden style="position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:auto;padding:12px 16px;border-radius:10px;background:#ffb703;color:#1a1200;font-weight:bold;text-align:center;z-index:5"></p>
 <main class="wrap" id="stream">${cards || '<p style="color:#9aa0c3">No open surveys right now — check back soon.</p>'}</main>
 <footer>Triv 101 is made by <a href="https://www.fatcityentertainment.com/">Fat City Entertainment</a>. Answers and comments are moderated.</footer>
 <script>
+const say=(r)=>{const m=r&&(r.already?'You already answered that one. One answer each keeps it fair.':r.busy||r.error?(r.error||'Lots of answers from this connection already.'):'');const n=document.getElementById('note');n.textContent=m||'';n.hidden=!m;};
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
 // Re-render the feed in place from server truth (no full reload).
 async function refresh(){try{const h=await fetch('/').then(r=>r.text());const d=new DOMParser().parseFromString(h,'text/html');const s=d.getElementById('stream');if(s)document.getElementById('stream').innerHTML=s.innerHTML;}catch(e){}}
 document.addEventListener('click',async e=>{
   const card=e.target.closest('[data-q]'); if(!card)return; const id=card.dataset.q;
-  if(e.target.matches('[data-vote]')){await post('/api/vote',{answer_id:e.target.dataset.vote});refresh();}
-  else if(e.target.matches('[data-answer]')){await post('/api/answer',{prompt_id:id,text:card.querySelector('.ans').value});refresh();}
+  if(e.target.matches('[data-vote]')){say(await post('/api/vote',{answer_id:e.target.dataset.vote}));refresh();}
+  else if(e.target.matches('[data-answer]')){say(await post('/api/answer',{prompt_id:id,text:card.querySelector('.ans').value}));refresh();}
   else if(e.target.matches('[data-comment]')){await post('/api/comment',{prompt_id:id,name:card.querySelector('.cname').value,text:card.querySelector('.ctext').value});refresh();}
 });
 // Live updates via Ably (no-op until ABLY_API_KEY is set on the Worker).
@@ -416,18 +490,18 @@ export default {
         const b = await readBody(request);
         if (!b.answer_id) return bad("answer_id required");
         const voter = getVoter(request, setCookies);
-        const a = await env.DB.prepare("SELECT prompt_id FROM answers WHERE id=?").bind(b.answer_id).first();
+        const head = { headers: setCookies.length ? { "set-cookie": setCookies[0] } : {} };
+        const a = await env.DB.prepare(
+          "SELECT a.prompt_id FROM answers a JOIN prompts p ON p.id=a.prompt_id WHERE a.id=? AND a.status='visible' AND p.status='surveying'"
+        ).bind(b.answer_id).first();
         if (!a) return bad("no such answer", 404);
-        // one vote per voter per answer
-        const r = await env.DB.prepare(
-          "INSERT OR IGNORE INTO votes (id,answer_id,voter,created_at) VALUES (?,?,?,?)"
-        ).bind(uid(), b.answer_id, voter, now()).run();
-        if (r.meta && r.meta.changes) {
-          await env.DB.prepare("UPDATE answers SET votes=votes+1 WHERE id=?").bind(b.answer_id).run();
-          await ablyPublish(env, "triv101:stream", "vote", { prompt_id: a.prompt_id, answer_id: b.answer_id });
-          await maybeGraduate(env, a.prompt_id);
-        }
-        return json({ ok: true }, { headers: setCookies.length ? { "set-cookie": setCookies[0] } : {} });
+        // An upvote is that player's one say on the question, same as typing it.
+        const said = await claimSay(request, env, a.prompt_id, voter);
+        if (said !== "ok") return json({ ok: true, already: said === "already", busy: said === "busy" }, head);
+        await env.DB.prepare("UPDATE answers SET votes=votes+1 WHERE id=?").bind(b.answer_id).run();
+        await ablyPublish(env, "triv101:stream", "vote", { prompt_id: a.prompt_id, answer_id: b.answer_id });
+        await maybeGraduate(env, a.prompt_id);
+        return json({ ok: true }, head);
       }
       if (request.method === "POST" && path === "/api/answer") {
         const b = await readBody(request);
@@ -437,18 +511,32 @@ export default {
         if (isProfane(text)) return bad("Try a friendlier answer.", 422);
         const p = await env.DB.prepare("SELECT id FROM prompts WHERE id=? AND status='surveying'").bind(b.prompt_id).first();
         if (!p) return bad("prompt not open", 404);
-        const n = norm(text);
-        const existing = await env.DB.prepare("SELECT id FROM answers WHERE prompt_id=? AND norm=?").bind(b.prompt_id, n).first();
-        if (existing) {
-          await env.DB.prepare("UPDATE answers SET votes=votes+1 WHERE id=?").bind(existing.id).run();
+        const key = answerKey(text);
+        if (!key) return bad("Try a real answer.", 422);
+        // The survey page lives on another domain, where browsers drop our
+        // cookie, so it sends its own token. The stream page uses the cookie.
+        const voter = /^[A-Za-z0-9-]{16,64}$/.test(b.voter || "") ? b.voter : getVoter(request, setCookies);
+        const head = { headers: setCookies.length ? { "set-cookie": setCookies[0] } : {} };
+        const tally = async () => {
+          const f = await promptWithChildren(env, await env.DB.prepare("SELECT id,text,status FROM prompts WHERE id=?").bind(b.prompt_id).first());
+          return { id: f.id, q: f.q, total: f.total, answers: f.answers };
+        };
+        const said = await claimSay(request, env, b.prompt_id, voter);
+        if (said === "busy") return bad("Lots of answers from this connection already. Try the next question.", 429);
+        if (said === "already") return json({ ok: true, already: true, graduated: false, prompt: await tally() }, head);
+        const have = (await env.DB.prepare("SELECT id,text FROM answers WHERE prompt_id=?").bind(b.prompt_id).all()).results || [];
+        const same = have.find((a) => answerKey(a.text) === key) || have.find((a) => oneTypo(answerKey(a.text), key));
+        if (same) {
+          await env.DB.prepare("UPDATE answers SET votes=votes+1 WHERE id=?").bind(same.id).run();
         } else {
           await env.DB.prepare(
-            "INSERT INTO answers (id,prompt_id,text,norm,votes,status,created_at) VALUES (?,?,?,?,?, 'visible', ?)"
-          ).bind(uid(), b.prompt_id, text, n, 1, now()).run();
+            "INSERT INTO answers (id,prompt_id,text,norm,votes,status,created_at) VALUES (?,?,?,?,1,'visible',?) " +
+            "ON CONFLICT(prompt_id,norm) DO UPDATE SET votes=votes+1"
+          ).bind(uid(), b.prompt_id, text, key, now()).run();
         }
         await ablyPublish(env, "triv101:stream", "answer", { prompt_id: b.prompt_id });
         const graduated = await maybeGraduate(env, b.prompt_id);
-        return json({ ok: true, graduated });
+        return json({ ok: true, graduated, counted_as: same ? same.text : text, prompt: await tally() }, head);
       }
       if (request.method === "POST" && path === "/api/comment") {
         const b = await readBody(request);

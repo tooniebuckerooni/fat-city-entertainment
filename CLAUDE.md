@@ -1185,6 +1185,14 @@ write the `.html`.
   top 3 live, so hiding a bad answer later also swaps it out of the game.
   `/admin/confirm` is now only a manual override. `GET /api/prompt?id=` gives
   any question's status and tally, for share links.
+- **One answer per player per question** (`claimSay` in the Worker): the survey
+  page sends a random per-browser `voter` token, the stream page uses its cookie,
+  and an upvote counts as that player's answer. A connection is capped at 40
+  answers per question (salted hash, never a raw IP) because a whole bar shares
+  one wifi. The `responses` table is created by the Worker (`ensureSchema`), since
+  a Workers Builds deploy does not run migrations. `answerKey` merges wording
+  variants, never synonyms. Graduating needs `QUOTA` answers **and** 3 different ones.
+- `/triv101/surveys.html` deals everyone the same five questions, fullest first.
 - Test the whole pipeline with no installs: `node triv101-api/test/pipeline.test.mjs`
   (Node's built-in SQLite stands in for D1).
 - **Deploys: Cloudflare Workers Builds** (Git connection set up in the CF
