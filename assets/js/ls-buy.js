@@ -389,14 +389,18 @@
     return link + (link.indexOf("?") === -1 ? "?" : "&") +
       "checkout[discount_code]=" + encodeURIComponent(NYE_GIFT.code);
   }
+  // The overlay's one eventHandler (LemonSqueezy.Setup keeps only the last one
+  // registered, so everything that reacts to a finished checkout hangs off this):
+  // the site-named sale event in track.js (25 Dec 2026), then the NYE gift while
+  // it runs.
   function nyeGiftSetup() {
     try {
-      if (Date.now() >= NYE_GIFT.endsUtc) return;
       if (window.createLemonSqueezy) window.createLemonSqueezy();
       if (!window.LemonSqueezy || !window.LemonSqueezy.Setup) return;
       window.LemonSqueezy.Setup({ eventHandler: function (e) {
         if (!e || e.event !== "Checkout.Success") return;
-        nyeGiftShow();
+        try { if (window.fceCheckoutSuccess) window.fceCheckoutSuccess(e); } catch (e1) {}
+        if (Date.now() < NYE_GIFT.endsUtc) nyeGiftShow();
       } });
     } catch (err) { /* the gift must never break checkout */ }
   }
