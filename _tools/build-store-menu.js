@@ -56,7 +56,7 @@ const MENU = [
       ["Free Song Lists", "/music-bingo-song-lists/"],
     ] },
   { id: "trivia", label: "Trivia", href: "/store/c6/triviagameshows/",
-    section: ["/trivia-nights/"],
+    section: ["/trivia-nights/", "/store/c41/"],
     items: [
       ["Pre-made Trivia Shows", "/store/c6/triviagameshows/"],
       ["Game Show Packs", "/fatbottomtrivia.html", [
@@ -67,7 +67,8 @@ const MENU = [
       ["Trivia Show Maker", "/trivia-show-maker/"],
       ["Triv 101", "/triv101/"],
       ["Trivia Nights by City", "/trivia-nights/"],
-      ["Virtual Trivia", "/store/c41/virtualevents/"],
+      // Not /store/c41/: that category holds one product, the $295 Zoom Party.
+      ["Virtual Trivia", "/virtualevents.html"],
     ] },
   { id: "occasions", label: "Occasions", href: "/features.html", star: true,
     section: ["/store/c40/"],
