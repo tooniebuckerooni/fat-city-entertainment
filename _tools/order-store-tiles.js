@@ -46,7 +46,10 @@ const WRITE = process.argv.includes("--write");
 // and p189/p174 Halloween tiles taken off: owner, "pull the Halloween stuff now").
 // After Christmas, drop "42" and "103" here and take their tiles off with
 // add-store-tile.js --remove --pages storefront,store-root.
-const STOREFRONT = ["42", "103", "112", "130", "131", "155", "147", "101", "168", "166", "165",
+// New Year's Eve (p191) leads from 26 Dec 2026, until the night. After Dec 31,
+// drop "191" here and take its tile off storefront,store-root the same way; it
+// stays on c11 and c40.
+const STOREFRONT = ["191", "42", "103", "112", "130", "131", "155", "147", "101", "168", "166", "165",
                     "127", "162", "108", "128", "49", "123", "176"];
 
 // Smallest to largest, for the foot of the music bingo category.
@@ -79,7 +82,9 @@ const PAGES = [
     // Halloween's three move to sit with p97 in calendar order, not removed.
     // Add "190" and "175" at the front when those launch.
     // History: Halloween-first 10 Sept to 26 Oct 2026.
-    order: ["42", "103", "155", "111", "136", "149", "72", "97", "174", "33", "189"],
+    // New Year's Eve (p191) first from 26 Dec 2026; in calendar order it goes
+    // after "103".
+    order: ["191", "42", "103", "155", "111", "136", "149", "72", "97", "174", "33", "189"],
     last: ["135", "53"] },
 
   // Bundles: largest basket first. Question packs and the two ebooks are not
