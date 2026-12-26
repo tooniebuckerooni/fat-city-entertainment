@@ -55,9 +55,7 @@ figure" cell for the Gold Club. That is a table null marker, not prose; it stays
 - The nav is **duplicated on 484 live pages** (a desktop + a mobile copy each;
   verified 11 Sept 2026).
   **Never hand-edit nav across pages** — use/extend the idempotent Node scripts
-  in `_tools/` (e.g. `add-app-nav.js`, `restyle-featured-nav.js`). Match the
-  "Trivia Store" item by its link, not its `<li>` id (Weebly rewrites the id to
-  `active` on the current page).
+  in `_tools/`: `build-store-menu.js` owns the menu (below).
 - `assets/css/site-extras.css` is linked on all pages — put global CSS there.
 - **Long-form copy on a Weebly page** goes in `_content/copy/<name>.html` as plain
   semantic HTML, and `node _tools/add-page-copy.js --write` injects it before the
@@ -98,40 +96,24 @@ figure" cell for the Gold Club. That is a table null marker, not prose; it stays
   em-dashes; it is the HOW/WHAT rewrite chunk, not a hand fix.
 - New content pages are cloned from a live page's shell (see
   `_tools/new-content-page.js` / `make-*-page.js`) so they inherit nav/footer.
-- Top-level nav: **Trivia Store (dropdown) · ★ Featured! (dropdown) · Our
-  Games (dropdown) · Bingo Card Maker (dropdown) · Blog · Contact**. **Trivia
-  Store** dropdown (added Aug 13 2026, via `_tools/add-trivia-store-nav.js`)
-  holds **Halloween** (SEASONAL, added 11 Sept 2026 via
-  `_tools/add-halloween-nav.js`, first in the dropdown, pointing at the hub
-  `/halloween-trivia-and-music-bingo.html` which until then was linked from
-  exactly ONE page despite being in the sitemap — **TAKEN DOWN 31 Oct 2026**
-  by `ACTIVE = false` in the tool, so every run strips it; `true` restores it),
-  **Christmas** (SEASONAL, added 9 Oct 2026 via `_tools/add-christmas-nav.js`,
-  directly after Halloween and so first once Halloween comes off, pointing at
-  the hub `/christmas-trivia-and-music-bingo.html`; **take it down after 26 Dec
-  with `--remove --write`**, proved byte for byte across 516 pages before it
-  went on),
-  Music Bingo Card Downloads, **Free Song Lists** (added Aug 27 2026 via
-  `_tools/add-song-lists-nav.js` — a separate insert-into-existing-dropdown
-  script, because `add-trivia-store-nav.js` only builds the dropdown whole and
-  skips any page that already has one), Eras, Pre-made Trivia Shows, Bundles,
-  Virtual Events. **Trivia Nights by City** (added 23 Sept 2026 via `_tools/add-city-nav.js`, directly under Free Song Lists, links the `/trivia-nights/` hub never a single city; `--remove --write` restores all 505 pages byte for byte, verified). **Featured!** dropdown holds Triv 101, **Trivia Show Maker**
-  (`/trivia-show-maker/`, live; this line said "Trivia Generator (coming soon)"
-  until 23 Sept 2026), and BingoCardGenerator.Online (external link to
-  https://bingocardgenerator.online/, UTM-tagged, and **`rel="nofollow"` since
-  10 Nov 2026** via `_tools/nofollow-bcg-nav.js`: the sister site took a site-wide
-  Google demotion inside the September 2026 spam update, and ~1,000 identical
-  template links from one domain was the likeliest cause on this side. Insurance,
-  not proven. Only the nav item is nofollowed; **editorial links to the sister
-  site in page copy stay followed on purpose**. `--remove --write` restores the
-  old rel byte for byte, and the tool is in the Monday loop). Hub page: `/features.html`. **Bingo
-  Card Maker** dropdown (added Aug 13 2026, via
-  `_tools/add-bingocardmaker-nav.js`) holds Free Generator, Generator Pro
-  (Lifetime Access), All-Purpose Generator (renamed from "Generator 2" Aug 18
-  2026 via `_tools/rename-generator2-nav.js`; still links to
-  `/bingocardgenerator2.html`), Music Bingo Rules. **Blog** was reverted to
-  a flat link — its dropdown held one stale 2024 post, dropped via
-  `_tools/drop-blog-nav-dropdown.js`.
+- **Top menu (26 Dec 2026): `_tools/build-store-menu.js` owns ALL of it.** Edit
+  `MENU` in that file, run `--write`; it replaces both copies whole on every page
+  that carries the menu (524) and works out the current-page highlight itself.
+  Order: **Music Bingo · Trivia · ★ Occasions · Bingo Tools · Host Help ·
+  Contact**. The sixteen older single-item nav tools (`add-*-nav`, `rename-*-nav`,
+  `*-bcg-nav-*`, `drop-blog-nav-dropdown`, `restyle-featured-nav`) are inert
+  against the new markup and out of the Monday loop; don't extend or run them.
+  Christmas and Halloween are permanent Occasions items now, **not** seasonal
+  takedowns. "Any Night" is the storefront's only menu link. A "Book a live host"
+  placeholder comment sits at the end of Host Help until questlinq.com is live.
+  Our Games (`/partyentertainment.html`) and `/gameshowhosts.html` left the menu;
+  both pages stay live. The BingoCardGenerator.online item stays
+  `rel="nofollow"` (the sister site's Sept 2026 demotion); **editorial links to it
+  in page copy stay followed on purpose**.
+- **`/features.html` is the Occasions page** and the Green Room moved off it to
+  **`/green-room.html`** (same day). `_tools/build-occasions-page.js` builds both
+  from `_content/copy/occasions.html` and `green-room.html`, carrying the baked
+  comments forward. The copy has no prices, so no re-run after repricing.
 - **Promo discounts auto-apply at checkout**: while a promo is live,
   `promo-bar.js` exposes `window.FCE_PROMO` and `ls-buy.js` appends
   LemonSqueezy's `checkout[discount_code]` prefill param to every buy-button
@@ -1207,8 +1189,8 @@ write the `.html`.
   dashboard paste.
 
 ## The Green Room (comment layer)
-- **Live and taking real comments**: `green-room` thread on **`/features.html`**
-  (above the tool entrances). Embed is `<div data-fc-thread="KEY">` + a script
+- **Live and taking real comments**: `green-room` thread on **`/green-room.html`**
+  (on `/features.html` until 26 Dec 2026). Embed is `<div data-fc-thread="KEY">` + a script
   tag; place it with `_tools/add-green-room.js` (idempotent), never by hand.
 - `hosting` (foot of `/gameshowhosts.html`) has its embed div in place but the
   thread itself isn't launched yet — see `GREENROOM-PLAN.md` §8a.
@@ -1390,7 +1372,8 @@ no sandbox. It closes the issue automatically when things are clean again.
   unconditionally, so they report `(N would change)` against what's on disk
   rather than a write count. The library comparison strips the `fce:jsonld`
   block, because `add-jsonld.js` runs after it by design.
-- **The ten nav tools are in the loop** (added 7 Sept 2026), because nothing was
+- **`build-store-menu` replaced the nav tools in the loop on 26 Dec 2026**; the
+  history of why the nav is watched at all: **the ten nav tools went in** (7 Sept 2026), because nothing was
   watching the nav and a page cloned from an old shell silently keeps an old
   menu. Two live cases: post #4 sat three weeks with a pre-rename "Generator 2"
   item after being merged from a stale branch, and the two new pillar pages

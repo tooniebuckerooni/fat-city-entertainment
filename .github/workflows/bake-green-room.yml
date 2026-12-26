@@ -1,6 +1,6 @@
 name: Bake the Green Room
 
-# Writes the live comment threads into features.html / gameshowhosts.html as
+# Writes the live comment threads into green-room.html / gameshowhosts.html as
 # static HTML, so search engines (and anyone with JavaScript off) can read the
 # discussion. The widget hydrates over the baked copy for everyone else.
 #

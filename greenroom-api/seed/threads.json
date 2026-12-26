@@ -20,7 +20,7 @@
     {
       "key": "green-room",
       "launch": true,
-      "surface": "/features.html",
+      "surface": "/green-room.html",
       "title": "The Green Room",
       "tagline": "Hosts talking shop",
       "norm": "Share your own numbers. Don't tell anyone else what to charge.",

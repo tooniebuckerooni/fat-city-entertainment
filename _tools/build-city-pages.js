@@ -37,6 +37,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { applyMenu } = require("./build-store-menu.js");
 
 const REPO = path.resolve(__dirname, "..");
 const WRITE = process.argv.includes("--write");
@@ -145,7 +146,7 @@ function carry(fresh, onDisk) {
 function stage(rel, html) {
   const file = path.join(REPO, rel);
   const onDisk = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
-  const next = carry(html, onDisk);
+  const next = applyMenu(carry(html, onDisk), rel).html;
   if (next !== onDisk) changes.push([file, next, onDisk === null ? "create" : "update"]);
   return next;
 }

@@ -317,6 +317,10 @@ function collection(html, url) {
   // no ItemList was ever emitted (found by the 31 Oct 2026 state-of-site audit).
   const items = [];
   const re = /<a[^>]+href="(\/store\/p\d+\/[^"]+)"[^>]*>[\s\S]*?<div class="wsite-com-category-product-name(?: [^"]*)?"[^>]*>([\s\S]*?)<\/div>/gi;
+  // Start at the content. The menu links products too, and the lazy match above
+  // ran from the first of those to the first tile's name, so every category
+  // said its first product lived at Generator Pro's address (fixed 26 Dec 2026).
+  re.lastIndex = Math.max(0, html.indexOf('id="wsite-content"'));
   let m;
   while ((m = re.exec(html))) {
     const nm = clean(m[2]);

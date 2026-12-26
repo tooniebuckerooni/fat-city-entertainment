@@ -27,7 +27,7 @@ const write = process.argv.includes("--write");
    a fix can sit invisible behind a stale copy for anyone who has already
    loaded the page. Re-running this script rewrites the version in place. */
 const WIDGET_PATH = "/assets/js/greenroom-widget.js";
-const WIDGET_VERSION = "2";
+const WIDGET_VERSION = "3";
 const WIDGET = `${WIDGET_PATH}?v=${WIDGET_VERSION}`;
 
 /* Each surface names the exact markup the embed goes BEFORE. Anchors are
@@ -36,11 +36,11 @@ const WIDGET = `${WIDGET_PATH}?v=${WIDGET_VERSION}`;
    loudly and we look at it. */
 const SURFACES = [
   {
-    file: "features.html",
+    // On features.html until 26 Dec 2026, when that became the Occasions page.
+    // build-occasions-page.js owns this page and carries the block forward.
+    file: "green-room.html",
     thread: "green-room",
-    // Above the three tool entrances: you pass through the green room, then
-    // you pick a stage. The owner asked for it here specifically.
-    before: '<h2 class="wsite-content-title">Triv 101</h2>',
+    before: '<h2 class="wsite-content-title">More for hosts</h2>',
   },
   {
     file: "gameshowhosts.html",
