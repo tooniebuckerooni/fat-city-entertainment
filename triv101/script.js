@@ -43,18 +43,17 @@ var tap = function (fn) {
 };
 
 /* ---- Sound -------------------------------------------------------------
- * The owner's original sounds, played where the first version of the game
- * played them: the theme on START, a dart on every number, then points, wrong
- * or win. takepoints.mp3 is a stand-in, the original file is lost: replace
- * that one file to swap it. */
+ * The theme is the owner's own song. The rest are free (public domain) effects,
+ * listed in assets/audio/SOURCES.md. Theme on START, a dart on every number,
+ * then points, buzzer or win. */
 var MUTE_KEY = "triv101_muted_v1";
 var muted = store.get(MUTE_KEY) === true;
 var sounds = {
   theme: new Audio("assets/audio/themesong.mp3"),
-  dart: new Audio("assets/audio/throwdart.mp3"),
-  points: new Audio("assets/audio/takepoints.mp3"),
-  wrong: new Audio("assets/audio/wrong.mp3"),
-  win: new Audio("assets/audio/win.wav")
+  dart: new Audio("assets/audio/dart.mp3"),
+  points: new Audio("assets/audio/points.mp3"),
+  wrong: new Audio("assets/audio/buzzer.mp3"),
+  win: new Audio("assets/audio/win.mp3")
 };
 Object.keys(sounds).forEach(function (k) { sounds[k].preload = "auto"; });
 
