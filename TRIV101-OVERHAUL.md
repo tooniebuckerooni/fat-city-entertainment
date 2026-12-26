@@ -54,7 +54,7 @@ must be pointed at a few questions, not spread over all of them.
    finish card to share. One answer per player per question (`responses` table,
    created by the Worker itself), 40 per connection, wording variants merged, and
    a question needs 3 different answers to graduate.
-2. [x] (built 26 Dec 2026, on a branch until the owner says yes) **Host game fixes**: double-tapping "Take points" also pays the next team;
+2. [x] (live 26 Dec 2026) **Host game fixes**: double-tapping "Take points" also pays the next team;
    going past zero passes the turn silently; "Wrong" cannot be pressed until
    answer 1 is revealed; empty team names are accepted; a refresh loses the game.
    Add undo, on-screen rules and 44px buttons (the board numbers are 35px on a
