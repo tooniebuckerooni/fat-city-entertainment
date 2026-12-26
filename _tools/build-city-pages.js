@@ -235,13 +235,15 @@ ${more}
 <div class="paragraph">Every city runs its quiz a little differently. London calls it a pub quiz, Dublin a table quiz, Montréal a soirée quiz, and most of North America a trivia night. What they share is a room of people who came out on a weeknight to argue about the answers, and a host who kept them there.</div>
 <div class="paragraph">Each page below carries a free round of ten questions about that city, written to be read aloud. Use it as it is, or load it into <a href="/trivia-show-maker/">Trivia Show Maker</a> with one click and build the rest of the night around it. The games on this site were all tested on live crowds, starting in Calgary in 1999.</div>
 ${groups || `<div class="paragraph">The first cities are on their way.</div>`}
+<h2 class="wsite-content-title">Where we hosted in person</h2>
+<div class="paragraph">Fat City grew up running live nights in <a href="/yycevents.html">Calgary</a> and <a href="/charlotte-events.html">Charlotte, NC</a>.</div>
 <div class="paragraph fce-city-ctas"><a class="fce-cta" href="/trivia-show-maker/">Build a night in Trivia Show Maker</a> <a class="fce-cta-secondary" href="${TRIVIA_SHOWS}">Browse pre-made trivia shows</a></div>
 </div>`;
 
   stage(`${ROOT}/index.html`, shellPage({
     url: `${SITE}/${ROOT}/`,
     title: "Trivia and Quiz Nights by City: Free Local Rounds",
-    description: "Free 10-question local trivia rounds for cities across the US, Canada, the UK, Ireland, Australia and New Zealand. Read them aloud or load them into Trivia Show Maker.",
+    description: "Free 10-question local trivia rounds for cities across the US, Canada, the UK, Ireland, Australia and New Zealand.",
     lang: "en", ogLocale: "en_US", indexable: hubLive, body,
   }));
 }

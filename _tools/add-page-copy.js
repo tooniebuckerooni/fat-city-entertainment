@@ -47,6 +47,9 @@ const PAGES = {
   // the step-by-step and bar answers. Answers sit in div.paragraph so
   // add-jsonld.js picks them up into the page's FAQ schema.
   "what-is-music-bingo": "what-is-music-bingo.html",
+  // 26 Dec 2026: the only routes to vrtriviaparty.html and crypto.html.
+  "virtualevents": "store/c41/virtualevents/index.html",
+  "faqs": "faqs.html",
 };
 
 const OPEN = "<!-- fce:copy -->";
@@ -85,7 +88,9 @@ for (const [name, page] of Object.entries(PAGES)) {
     }
     updated = html.slice(0, start) + block + html.slice(end + CLOSE.length + 1);
   } else {
-    const at = html.indexOf(ANCHOR);
+    // Above the family strip where the page has one, so copy is not stranded below it.
+    const strip = html.indexOf("<!-- fce:family -->");
+    const at = strip !== -1 ? strip : html.indexOf(ANCHOR);
     if (at === -1) {
       problems.push(`${page}: no <div class="footer-wrap"> anchor found`);
       continue;
