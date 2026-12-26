@@ -370,7 +370,25 @@
         try { sessionStorage.setItem("fce_partythird_closed", "1"); } catch (e) {}
         bar.remove();
       };
-      document.body.insertBefore(bar, document.body.firstChild);
+      // Just below the header, never over it: the header is position:fixed, so a
+      // bar at the top of <body> covered the phone menu button (26 Dec 2026).
+      var wrap = document.querySelector(".birdseye-header") && document.querySelector(".main-wrap");
+      if (wrap) {
+        bar.style.zIndex = "1";
+        wrap.insertBefore(bar, wrap.firstChild);
+        // The header is two rows tall at some widths, more than .main-wrap allows for.
+        var clearHeader = function () {
+          bar.style.marginTop = "0px";
+          var over = document.querySelector(".birdseye-header").offsetHeight -
+            (bar.getBoundingClientRect().top + window.pageYOffset);
+          if (over > 0) bar.style.marginTop = Math.ceil(over) + "px";
+        };
+        clearHeader();
+        window.addEventListener("load", clearHeader);
+        window.addEventListener("resize", clearHeader);
+      } else {
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
     } catch (err) { /* a sale bar must never break a buy button */ }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", partyBar);
