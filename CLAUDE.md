@@ -1144,6 +1144,12 @@ write the `.html`.
   **survey** prompts (what users get surveyed on — separate from the game bank).
   `survey.js` = engine; on load it fetches confirmed questions from the Worker's
   `/api/game-bank` and folds them into play (falls back to seed if offline).
+- **`script.js` (rewritten 26 Dec 2026) keeps the whole game in one `game` object**,
+  saved to `localStorage` after every turn: undo restores the last snapshot, a
+  refresh offers "Resume game". Every game action goes through `tap()`, which drops
+  a second tap inside 450ms (a double tap on "Take points" used to pay the next
+  team too). The host cannot see an answer before revealing it, so "Wrong answer"
+  shows the room all three. Bump `?v=` on `style.css` and `script.js` together.
 - `/triv101/surveys.html` is the **public survey page** (rebuilt Dec 2026): one question at a
   time, posts to the Worker's `/api/answer` (CORS is open), then reveals the live
   tally. The 100 seed questions are baked into the HTML for indexing (from

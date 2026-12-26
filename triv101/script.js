@@ -1,358 +1,406 @@
 "use strict";
 
-var questions = (window.TRIV101 ? window.TRIV101.getQuestions() : []);
-"use strict";
+/*
+ * TRIV101: the host-run game.
+ * Everything that matters lives in one plain object, `game`, so undo is
+ * "put the last copy back" and a refresh is "read the saved copy". Questions
+ * come from window.TRIV101.getQuestions() (survey.js).
+ *
+ * openModal / closeModal stay global: survey.js uses them.
+ */
 
-var buttons = 20;
-var numbers = [3, 17, 2, 15, 10, 6, 13, 4, 18, 1, 20, 5, 12, 9, 14, 11, 8, 16, 7, 19];
-var answered = Array.from({
-  length: buttons
-}, function (v) {
-  return false;
-});
-var mode = "option1";
-var startingScoreNumber = 101;
-var teams = [];
-var turn = 0;
-"use strict";
+var SAVE_KEY = "triv101_game_v1";
+var SEEN_KEY = "triv101_seen_v1";
+var NUMBERS = [3, 17, 2, 15, 10, 6, 13, 4, 18, 1, 20, 5, 12, 9, 14, 11, 8, 16, 7, 19];
+var MAX_TEAMS = 24;
+var MAX_UNDO = 30;
 
-var newTeam = document.querySelector("#new-team");
-var startingScore = document.querySelector("#starting-score");
-var gameOptions = document.querySelector(".game-options");
-var container = document.querySelector(".container");
-var gameContainer = document.querySelector(".game-container");
-var sideContent = document.querySelector(".side-content");
-var teamStatsContainer = document.querySelector(".team-stats-container");
-var teamStats = [];
-var temp = [];
-var infinite = true;
-var exact = false;
+var $ = function (sel) { return document.querySelector(sel); };
+var esc = function (s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+};
+var pts = function (n) { return n + (n === 1 ? " point" : " points"); };
 
-var addTeam = function addTeam() {
-  var teams = document.querySelector(".game-options-teams");
-  var hash = md5(newTeam.value);
+/* ---- Storage: a blocked or full store must never stop the game ------ */
+var store = {
+  get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  drop: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
 
-  if (temp.includes(newTeam.value)) {
-    openModal("\n      <div class=\"default-modal-container\">\n        <p>".concat(newTeam.value, " team already exists! Please chose another name.</p>\n        <button class=\"button error-bg\" style=\"margin: 0\" onclick=\"closeModal()\">Close</button>\n      </div>\n    "));
-  } else {
-    teams.insertAdjacentHTML("beforeend", "\n      <div class=\"team-name\" id=".concat(hash, ">\n        <p>").concat(newTeam.value, "</p>\n        <img class=\"icon-button\" src=\"assets/x.svg\" onclick=\"deleteTeam(event)\" />\n      </div>\n    "));
-    temp.push(newTeam.value);
-    newTeam.value = "";
+/* ---- One tap, one action --------------------------------------------
+ * A double tap on "Take points" used to pay the next team as well. Every
+ * game action goes through here, and a second tap inside 450ms is dropped. */
+var lastTap = 0;
+var tap = function (fn) {
+  return function (event) {
+    var t = Date.now();
+    if (t - lastTap < 450) return;
+    lastTap = t;
+    fn(event);
+  };
+};
+
+/* ---- Modal ----------------------------------------------------------- */
+var modal = $(".modal");
+var modalContent = $(".modal-content");
+var modalTimer = null;
+var focusBack = null;
+
+var openModal = function (html, options) {
+  clearTimeout(modalTimer);
+  if (modal.style.display !== "flex") focusBack = document.activeElement;
+  modal.style.display = "flex";
+  if (html) modalContent.innerHTML = html;
+  modalContent.classList.toggle("full-modal", !!(options && options.full));
+  modalTimer = setTimeout(function () {
+    modalContent.classList.remove("modal-closing");
+    modalContent.classList.add("modal-opening");
+    modal.style.backgroundColor = "rgba(0, 0, 0, 0.6)";
+  }, 20);
+  modalContent.focus();
+};
+
+var closeModal = function () {
+  clearTimeout(modalTimer);
+  modal.style.backgroundColor = "rgba(0, 0, 0, 0)";
+  modalContent.classList.add("modal-closing");
+  modalContent.classList.remove("modal-opening");
+  modalTimer = setTimeout(function () {
+    modal.style.display = "none";
+    modalContent.innerHTML = "";
+    if (focusBack && focusBack.focus) focusBack.focus({ preventScroll: true });
+  }, 250);
+};
+
+// buttons: [label, colour class, function]
+var card = function (html, buttons, options) {
+  openModal('<div class="default-modal-container">' + html + '<div class="modal-buttons">' +
+    buttons.map(function (b) { return '<button type="button" class="button ' + b[1] + '">' + b[0] + "</button>"; }).join("") +
+    "</div></div>", options);
+  modalContent.querySelectorAll(".modal-buttons button").forEach(function (el, i) {
+    el.addEventListener("click", tap(buttons[i][2]));
+  });
+};
+
+var notice = function (text) {
+  card("<p>" + esc(text) + "</p>", [["OK", "success-bg", closeModal]]);
+};
+
+var showRules = function () {
+  card('<h2 class="modal-title">How to play</h2><ol class="rules">' +
+    "<li>The team that's up picks a number on the board.</li>" +
+    "<li>Read the question. They guess the most popular survey answer, then you reveal it.</li>" +
+    "<li>Got it? Take the number in points, or press your luck: the second answer pays double, the third pays triple.</li>" +
+    "<li>A wrong guess scores nothing, even if they had points waiting.</li>" +
+    "<li>Points come off your score. First team to land on exactly zero wins. Go past zero and it's a bust: the score stays put and the next team is up.</li>" +
+    "</ol>", [["Got it", "success-bg", closeModal]]);
+};
+
+/* ---- Setup screen ---------------------------------------------------- */
+var newTeam = $("#new-team");
+var names = [];
+
+var renderNames = function () {
+  var list = $(".game-options-teams");
+  list.innerHTML = names.map(function (n) {
+    return '<div class="team-name"><p>' + esc(n) + '</p><button type="button" class="icon-button" aria-label="Remove ' +
+      esc(n) + '"><img src="assets/x.svg" alt=""></button></div>';
+  }).join("");
+  list.querySelectorAll("button").forEach(function (b, i) {
+    b.addEventListener("click", function () { names.splice(i, 1); renderNames(); });
+  });
+};
+
+// Returns false only when there was a name and it could not be used.
+var addTeam = function () {
+  var name = newTeam.value.trim().replace(/\s+/g, " ");
+  if (!name) { newTeam.value = ""; newTeam.focus(); return true; }
+  if (names.some(function (n) { return n.toLowerCase() === name.toLowerCase(); })) {
+    notice(name + " is already playing. Pick another name.");
+    return false;
   }
+  if (names.length >= MAX_TEAMS) {
+    notice("That's the limit: " + MAX_TEAMS + " teams.");
+    return false;
+  }
+  names.push(name);
+  newTeam.value = "";
+  renderNames();
+  return true;
 };
 
 newTeam.addEventListener("keydown", function (event) {
-  if (event.keyCode == 13) addTeam();
+  if (event.key === "Enter") addTeam();
 });
 
-var deleteTeam = function deleteTeam(event) {
-  // console.log(event);
-  temp = temp.filter(function (value) {
-    return event.target.parentElement.id != md5(value);
-  });
-  event.target.parentElement.remove();
+var goFullScreen = function () {
+  var body = document.body;
+  if (body.requestFullscreen) body.requestFullscreen().catch(function () {});
+};
+if (!document.body.requestFullscreen) $("#fullscreen").style.display = "none"; // iPhone has none
+
+/* ---- Game state ------------------------------------------------------ */
+var game = null; // { teams:[{name,score}], turn, used:[20 bools], infinite, start, last, undo:[] }
+
+var freshBoard = function () { return NUMBERS.map(function () { return false; }); };
+
+var snapshot = function () {
+  return {
+    scores: game.teams.map(function (t) { return t.score; }),
+    turn: game.turn, used: game.used.slice(), last: game.last
+  };
 };
 
-var genTeams = function genTeams() {
-  teams.forEach(function (team, index) {
-    teamStatsContainer.insertAdjacentHTML("beforeend", "\n      <div class=\"team-stats\" id=\"team-".concat(index, "\">\n        <p>").concat(team.name, "</p>\n        <p id=\"team-").concat(index, "-score\">").concat(team.score, "</p>\n      </div>\n    "));
-  });
+var save = function () { store.set(SAVE_KEY, game); };
+
+var validSave = function (g) {
+  return !!(g && Array.isArray(g.teams) && g.teams.length > 1 && g.teams[g.turn] &&
+    Array.isArray(g.used) && g.used.length === NUMBERS.length && Array.isArray(g.undo) &&
+    (g.infinite || g.used.indexOf(false) >= 0) &&
+    g.teams.every(function (t) { return t && typeof t.name === "string" && t.score > 0; }));
 };
 
-var initTurn = function initTurn() {
-  teamStats = document.querySelectorAll(".team-stats");
-  teamStats[turn].style.color = "#46c93a";
-};
-
-var toggleInfinite = function toggleInfinite() {
-  return infinite = !infinite;
-};
-
-var toggleExact = function toggleExact() {
-  return exact = !exact;
-};
-
-var startGame = function startGame() {
-  if (temp.length < 2) {
-    openModal("\n      <div class=\"default-modal-container\">\n        <p>You need at least 2 teams in order to play.</p>\n        <button class=\"button error-bg\" style=\"margin: 0\" onclick=\"closeModal()\">Close</button>\n      </div>\n    ");
-  } else if (temp.length >= 24) {
-    openModal("\n      <div class=\"default-modal-container\">\n        <p>The game can only have up to 24 teams.</p>\n        <button class=\"button error-bg\" style=\"margin: 0\" onclick=\"closeModal()\">Close</button>\n      </div>\n    ");
-  } else {
-    gameOptions.style.display = "none";
-    sideContent.style.display = "flex";
-    gameContainer.style.display = "flex";
-    container.style.backgroundImage = "url('assets/bg-blurred.jpg')";
-    startingScoreNumber = parseInt(startingScore.value);
-    temp.forEach(function (team) {
-      return teams.push({
-        name: team,
-        score: startingScoreNumber
-      });
-    });
-    genTeams();
-    initTurn();
+var startGame = function () {
+  if (!addTeam()) return; // a name typed but not added still counts
+  var start = Number($("#starting-score").value.trim());
+  if (names.length < 2) return notice("You need at least 2 teams to play.");
+  if (!(start >= 1 && start <= 9999 && start === Math.floor(start))) {
+    return notice("The starting score needs to be a whole number from 1 to 9999.");
   }
-}; // startGame();
-
-
-var goFullScreen = function goFullScreen() {
-  var body = document.querySelector("body");
-  body.requestFullscreen();
-};
-"use strict";
-
-var center = document.querySelector("#center");
-var wrongAudio = new Audio("assets/audio/wrong.mp3");
-var currentIndex = 0;
-var currentNumber = 0;
-
-var nextTurn = function nextTurn() {
-  evaluateWinner();
-  teamStats[turn].style.color = "#fff";
-
-  if (turn >= teams.length - 1) {
-    turn = 0;
-  } else {
-    turn++;
-  }
-
-  teamStats[turn].style.color = "#46c93a";
+  game = {
+    teams: names.map(function (n) { return { name: n, score: start }; }),
+    turn: 0, used: freshBoard(), infinite: $("[name=infinite]").checked, start: start, last: "", undo: []
+  };
+  showBoard();
+  save();
 };
 
-var genWinModal = function genWinModal(index) {
-  return "\n  <div class=\"default-modal-container\">\n    <p style=\"font-size: 2.5em; margin-top: 0\">Team ".concat(teams[index].name, " won!</p>\n    <div>\n      <button class=\"button success-bg\" style=\"margin: 0\" onclick=\"playAgain()\">Play again</button>\n      <button class=\"button success-bg\" style=\"margin: 0\" onclick=\"restartGame()\">Restart game</button>\n    </div>\n  </div>\n");
-};
-
-var evaluateFail = function evaluateFail() {
-  var _totalAnswered = 0;
-
-  for (var i = 0; i < answered.length; i++) {
-    if (answered[i]) {
-      _totalAnswered++;
-    }
-  }
-
-  if (_totalAnswered === buttons && !infinite) {
-    openModal("\n      <div class=\"default-modal-container\">\n        <p style=\"font-size: 2.5em; margin-top: 0\">Fail! There are no questions left!</p>\n        <div>\n          <button class=\"button success-bg\" style=\"margin: 0\" onclick=\"playAgain()\">Play again</button>\n          <button class=\"button success-bg\" style=\"margin: 0\" onclick=\"restartGame()\">Restart game</button>\n        </div>\n      </div>\n    ");
-  }
-};
-
-var evaluateWinner = function evaluateWinner() {
-  var _won = false;
-
-  for (var i = 0; i < teams.length; i++) {
-    if (teams[i].score === 0) {
-      openModal(genWinModal(i));
-      _won = true;
-      break;
-    } // if (teams[i].score < 1) {
-    //   openModal(genWinModal(i));
-    //   _won = true;
-    //   break;
-    // }
-
-  }
-
-  if (!_won) {
-    closeModal();
-  }
-
-  setTimeout(evaluateFail, 1000);
-};
-
-// Positions are a percentage of the smaller viewport dimension (matches the
-// CSS `vmin` unit used for #dart-board/.game-button sizing) rather than raw
-// vh, so the board stays proportional to the dartboard image instead of
-// overflowing a portrait/mobile viewport that's narrower than it is tall.
-var buttonSize = 9;
-
-var positionButtons = function positionButtons() {
-  var base = Math.min(window.innerWidth, window.innerHeight);
-
-  for (var i = 0; i < buttons; i++) {
-    var theta = 360 / buttons / 180 * i * Math.PI;
-    var btn = document.getElementById(i + "-btn");
-    if (!btn) continue;
-    btn.style.top = (39 * Math.cos(theta) - buttonSize / 2) / 100 * base + "px";
-    btn.style.left = (39 * Math.sin(theta) - buttonSize / 2) / 100 * base + "px";
-  }
-};
-
-var genButtons = function genButtons() {
-  for (var i = 0; i < buttons; i++) {
-    center.insertAdjacentHTML("beforeend", "\n      <div class=\"game-button\" id=\"".concat(i, "-btn\" onclick=\"press(").concat(i, ")\">\n        <p>").concat(numbers[i], "</p>\n      </div>\n    "));
-  }
-
+var showBoard = function () {
+  $(".container").classList.add("playing");
+  window.scrollTo(0, 0);
   positionButtons();
+  render();
 };
 
-genButtons();
+var render = function () {
+  var up = game.teams[game.turn];
+  $("#turn-name").textContent = up.name;
+  $("#turn-score").textContent = up.score + " to go";
+  $("#last-play").textContent = game.last;
+  $("#undo").disabled = !game.undo.length;
+  $(".team-stats-container").innerHTML = game.teams.map(function (t, i) {
+    var on = i === game.turn;
+    return '<div class="team-stats' + (on ? " is-up" : "") + '" id="team-' + i + '"' + (on ? ' aria-current="true"' : "") +
+      "><p>" + (on ? "&#9656; " : "") + esc(t.name) + '</p><p id="team-' + i + '-score">' + t.score + "</p></div>";
+  }).join("");
+  document.querySelectorAll(".game-button").forEach(function (b, i) {
+    b.disabled = !game.infinite && game.used[i];
+    b.classList.toggle("used", b.disabled);
+  });
+};
 
-// Reposition (not regenerate) on resize/rotation, so a mid-game orientation
-// change doesn't wipe which buttons are already marked .used.
+// Finish the current team's turn, taking `points` off (0 for wrong or bust).
+var endTurn = function (points, last) {
+  var team = game.teams[game.turn];
+  game.undo.push(snapshot());
+  if (game.undo.length > MAX_UNDO) game.undo.shift();
+  team.score -= points;
+  game.last = last;
+  if (!game.infinite) game.used[question.index] = true;
+  question = null;
+  if (team.score === 0) {
+    render();
+    store.drop(SAVE_KEY);
+    return showWin(team);
+  }
+  game.turn = (game.turn + 1) % game.teams.length;
+  render();
+  save();
+};
+
+// Closes the card, unless that was the last number on the board.
+var backToBoard = function () {
+  if (game.infinite || game.used.indexOf(false) >= 0) return closeModal();
+  var low = Math.min.apply(null, game.teams.map(function (t) { return t.score; }));
+  var close = game.teams.filter(function (t) { return t.score === low; }).map(function (t) { return t.name; });
+  store.drop(SAVE_KEY);
+  card('<p class="big">The board is empty!</p><p>Nobody hit zero. Closest: <strong>' + esc(close.join(" and ")) +
+    "</strong>, with " + low + " to go.</p>", endButtons());
+};
+
+var endButtons = function () {
+  return [["Play again", "success-bg", playAgain], ["Change teams", "warning-bg", restartGame], ["Undo last turn", "plain-bg", undoTurn]];
+};
+
+var showWin = function (team) {
+  card('<p class="big">' + esc(team.name) + " wins!</p><p>Exactly zero.</p>", endButtons());
+};
+
+var undoTurn = function () {
+  var s = game.undo.pop();
+  if (!s) return;
+  game.teams.forEach(function (t, i) { t.score = s.scores[i]; });
+  game.turn = s.turn;
+  game.used = s.used;
+  game.last = "Undone. " + game.teams[s.turn].name + " is up again.";
+  question = null;
+  closeModal();
+  render();
+  save();
+};
+
+var playAgain = function () {
+  game.teams.forEach(function (t) { t.score = game.start; });
+  game.turn = 0;
+  game.used = freshBoard();
+  game.last = "";
+  game.undo = [];
+  closeModal();
+  render();
+  save();
+};
+
+var restartGame = function () {
+  // Back to the setup screen with the same names, ready to edit.
+  store.drop(SAVE_KEY);
+  names = game.teams.map(function (t) { return t.name; });
+  game = null;
+  closeModal();
+  renderNames();
+  $(".container").classList.remove("playing");
+  window.scrollTo(0, 0);
+};
+
+var askNewGame = function () {
+  card("<p>End this game and set up a new one?</p>",
+    [["Keep playing", "success-bg", closeModal], ["End game", "error-bg", restartGame]]);
+};
+
+/* ---- The board -------------------------------------------------------- */
+var center = $("#center");
+NUMBERS.forEach(function (n, i) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "game-button";
+  b.id = i + "-btn";
+  b.innerHTML = "<p>" + n + "</p>";
+  b.addEventListener("click", tap(function () { press(i); }));
+  center.appendChild(b);
+});
+
+// Percentages of the smaller viewport side (vmin), so the ring stays on the
+// dartboard in portrait. The button's own size comes from the CSS.
+var positionButtons = function () {
+  var base = Math.min(window.innerWidth, window.innerHeight);
+  NUMBERS.forEach(function (n, i) {
+    var theta = i / NUMBERS.length * 2 * Math.PI;
+    var btn = document.getElementById(i + "-btn");
+    var half = btn.offsetWidth / 2;
+    btn.style.top = 0.39 * Math.cos(theta) * base - half + "px";
+    btn.style.left = 0.39 * Math.sin(theta) * base - half + "px";
+  });
+};
 var repositionTimer;
 window.addEventListener("resize", function () {
   clearTimeout(repositionTimer);
   repositionTimer = setTimeout(positionButtons, 150);
 });
 
-var playAgain = function playAgain() {
-  answered = Array.from({
-    length: buttons
-  }, function (v) {
-    return false;
-  });
-  turn = 0;
-  teams = teams.map(function (team) {
-    return {
-      name: team.name,
-      score: startingScoreNumber
-    };
-  });
+/* ---- A question -------------------------------------------------------- */
+var wrongAudio = new Audio("assets/audio/wrong.mp3");
+var question = null; // { index, number, text, answers, shown }
 
-  for (var i = 0; i < teams.length; i++) {
-    var _teamStat = document.querySelector("#team-".concat(i, "-score"));
+// No repeats until every question has been asked, across games on this device.
+var drawQuestion = function () {
+  var pool = window.TRIV101.getQuestions();
+  var seen = store.get(SEEN_KEY);
+  if (!Array.isArray(seen)) seen = drawQuestion.seen || [];
+  var left = pool.filter(function (q) { return seen.indexOf(q.question) < 0; });
+  if (!left.length) { left = pool; seen = []; }
+  var q = left[Math.floor(Math.random() * left.length)];
+  seen.push(q.question);
+  drawQuestion.seen = seen;
+  store.set(SEEN_KEY, seen);
+  return q;
+};
 
-    _teamStat.innerHTML = startingScoreNumber;
+var press = function (index) {
+  if (!game || question || (!game.infinite && game.used[index])) return;
+  var q = drawQuestion();
+  question = { index: index, number: NUMBERS[index], text: q.question, answers: q.answers.slice(0, 3), shown: 0 };
+  showQuestion();
+};
+
+var answerRows = function (shown) {
+  return question.answers.map(function (a, i) {
+    return '<div class="answer-container"><p>' + (i + 1) + '.</p><p class="answer">' +
+      (i < shown ? esc(a) : '<span class="covered" role="img" aria-label="Hidden answer"></span>') +
+      '</p><p class="points">' + pts(question.number * (i + 1)) + "</p></div>";
+  }).join("");
+};
+
+var showQuestion = function () {
+  var team = game.teams[game.turn];
+  var worth = question.shown * question.number;
+  var bust = worth > team.score;
+  var buttons = [];
+  if (question.shown < 3 && !bust) {
+    buttons.push(["Reveal " + ["first", "second", "third"][question.shown] + " answer", "success-bg", function () {
+      question.shown++;
+      showQuestion();
+    }]);
   }
-
-  var gameButtons = document.querySelectorAll(".game-button");
-  gameButtons.forEach(function (button) {
-    return button.classList.remove("used");
-  });
-  teamStats.forEach(function (teamStat) {
-    return teamStat.style.color = "#fff";
-  });
-  teamStats[0].style.color = "#46c93a";
-  closeModal();
-};
-
-var restartGame = function restartGame() {
-  location.reload();
-};
-
-var bindAction = function bindAction() {
-  var answers = document.querySelectorAll(".answer");
-  var reveals = document.querySelectorAll(".reveal");
-  var takePoints = document.querySelector("#take-points");
-  var wrongAnswer = document.querySelector("#wrong-answer");
-  var correctAnswers = 0;
-  reveals[0].addEventListener("click", function (event) {
-    answers[0].classList.remove("hidden-answer");
-    reveals[0].classList.add("hidden-option");
-    reveals[1].classList.remove("hidden-option");
-    takePoints.classList.remove("hidden-option");
-    wrongAnswer.classList.remove("hidden-option");
-  });
-  reveals[1].addEventListener("click", function (event) {
-    correctAnswers++;
-    answers[1].classList.remove("hidden-answer");
-    reveals[1].classList.add("hidden-option");
-    reveals[2].classList.remove("hidden-option");
-    takePoints.classList.remove("hidden-option");
-    wrongAnswer.classList.remove("hidden-option");
-  });
-  reveals[2].addEventListener("click", function (event) {
-    correctAnswers++;
-    answers[2].classList.remove("hidden-answer");
-    reveals[2].classList.add("hidden-option");
-    takePoints.classList.remove("hidden-option");
-    wrongAnswer.classList.remove("hidden-option");
-  });
-  takePoints.addEventListener("click", function (event) {
-    var _score = (correctAnswers + 1) * currentNumber;
-
-    var teamScore = document.querySelector("#team-".concat(turn, "-score"));
-
-    if (teams[turn].score - _score >= 0) {
-      teams[turn].score -= _score;
-      teamScore.innerHTML = teams[turn].score;
-    }
-
-    if (!infinite) {
-      var el = document.getElementById("".concat(currentIndex, "-btn"));
-      el.classList.add("used");
-      answered[currentIndex] = true;
-    }
-
-    nextTurn();
-  });
-  wrongAnswer.addEventListener("click", function (event) {
-    wrongAudio.play();
-
-    if (!infinite) {
-      var el = document.getElementById("".concat(currentIndex, "-btn"));
-      el.classList.add("used");
-      answered[currentIndex] = true;
-    }
-
-    nextTurn();
-  });
-};
-
-var press = function press(index) {
-  currentIndex = index;
-  currentNumber = numbers[index];
-
-  if (infinite || !answered[index]) {
-    var pool = (window.TRIV101 ? window.TRIV101.getQuestions() : questions);
-    var question = pool[Math.floor(Math.random() * pool.length)];
-    openModal("\n      <div class=\"default-modal-container\">\n        <p style=\"margin-top: 0; margin-bottom: 8px; font-size: 1.8em\">".concat(question.question, "</p>\n  \n        <div class=\"answer-container\">\n          <p style=\"font-size: 1.3em; margin: 2px\">1. </p>\n          <p class=\"answer hidden-answer\" style=\"margin: 2px; font-size: 1.3em\">").concat(question.answers[0], "</p>\n          <p class=\"points\" style=\"margin: 2px; font-size: 1.3em\">").concat(numbers[index], " points</p>\n        </div>\n        <div class=\"answer-container\">\n          <p style=\"font-size: 1.3em; margin: 2px\">2. </p>\n          <p class=\"answer hidden-answer\" style=\"margin: 2px; font-size: 1.3em\">").concat(question.answers[1], "</p>\n          <p class=\"points\" style=\"margin: 2px; font-size: 1.3em\">").concat(numbers[index] * 2, " points</p>\n        </div>\n        <div class=\"answer-container\" style=\"margin-bottom: 16px\">\n          <p style=\"font-size: 1.3em; margin: 2px\">3. </p>\n          <p class=\"answer hidden-answer\" style=\"margin: 2px; font-size: 1.3em\">").concat(question.answers[2], "</p>\n          <p class=\"points\" style=\"margin: 2px; font-size: 1.3em\">").concat(numbers[index] * 3, " points</p>\n        </div>\n  \n        <div>\n          <button class=\"reveal button success-bg\" style=\"margin: 0\">Reveal first answer</button>\n          <button class=\"reveal button success-bg hidden-option\" style=\"margin: 0\">Reveal second answer</button>\n          <button class=\"reveal button success-bg hidden-option\" style=\"margin: 0\">Reveal third answer</button>\n          <button id=\"take-points\" class=\"button warning-bg hidden-option\" style=\"margin: 0\">Take points</button>\n          <button id=\"wrong-answer\" class=\"button error-bg hidden-option\" style=\"margin: 0\">Wrong answer</button>\n        </div>\n      </div>\n    "), {
-      full: true
-    });
-    bindAction();
-  } // el.classList.add("used");
-  // if (!answered[index]) {
-  //   console.log(el);
-  //   answered[index] = true;
-  // }
-
-
-  console.log(numbers[index]);
-  console.log("Infinite: ".concat(infinite, " | Exact: ").concat(exact));
-};
-"use strict";
-
-var modal = document.querySelector(".modal");
-var modalContent = document.querySelector(".modal-content");
-
-var openModal = function openModal(renderString) {
-  var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {
-    full: false
-  };
-  modal.style.display = "flex";
-  setTimeout(function () {
-    modalContent.classList.remove("modal-closing");
-    modalContent.classList.add("modal-opening");
-    modal.style.backgroundColor = "rgba(0, 0, 0, 0.4)";
-  }, 200);
-
-  if (renderString) {
-    modalContent.innerHTML = renderString;
+  if (question.shown) buttons.push([bust ? "Bust: next team" : "Take " + pts(worth), "warning-bg", takePoints]);
+  buttons.push(["Wrong answer", "error-bg", wrongAnswer]);
+  if (!question.shown) {
+    buttons.push(["Back to the board", "plain-bg", function () { question = null; closeModal(); }]);
   }
+  card('<p class="who">' + esc(team.name) + ", " + team.score + ' to go</p><p class="question">' + esc(question.text) + "</p>" +
+    answerRows(question.shown) +
+    (bust ? '<p class="note">' + pts(worth) + " is past zero. " + esc(team.name) + " needed " + team.score + " or less.</p>" : ""),
+    buttons, { full: true });
+};
 
-  if (options.full) {
-    modalContent.classList.add("full-modal");
+var takePoints = function () {
+  var team = game.teams[game.turn];
+  var worth = question.shown * question.number;
+  if (worth > team.score) {
+    return settle("Bust!", team.name + " went past zero, so the score stays at " + team.score + ".", team.name + " went bust.");
   }
+  endTurn(worth, team.name + " took " + pts(worth) + ".");
+  if (team.score) backToBoard();
 };
 
-var closeModal = function closeModal() {
-  modal.style.backgroundColor = "rgba(0, 0, 0, 0.0)";
-  setTimeout(function () {
-    modal.style.display = "none";
-    modalContent.innerHTML = "\n      <div class=\"default-modal-container\">\n        <p>Hello, this is a modal!</p>\n        <button class=\"button error-bg\" style=\"margin: 0\" onclick=\"closeModal()\">Close</button>\n      </div>\n    ";
-    modalContent.classList.remove(["full-modal"]);
-  }, 500);
-  modalContent.classList.add("modal-closing");
-  modalContent.classList.remove("modal-opening");
-}; // window.onclick = (event) => {
-//   if (event.target == modal) {
-//     closeModal();
-//   }
-// }
-
-
-var changeModal = function changeModal(renderString) {
-  modalContent.innerHTML = renderString;
+var wrongAnswer = function () {
+  var team = game.teams[game.turn];
+  var playing = wrongAudio.play();
+  if (playing && playing.catch) playing.catch(function () {});
+  settle("Not this time", "No points. " + team.name + " stays at " + team.score + ".", team.name + " got it wrong.");
 };
-"use strict";
+
+// Wrong and bust both show the room what the survey said, then move on.
+var settle = function (title, text, last) {
+  var rows = answerRows(3);
+  var q = question.text;
+  endTurn(0, last);
+  card('<p class="big">' + title + "</p><p>" + esc(text) + '</p><p class="question">' + esc(q) + "</p>" + rows,
+    [["Next up: " + esc(game.teams[game.turn].name), "success-bg", backToBoard], ["Undo", "plain-bg", undoTurn]], { full: true });
+};
+
+/* ---- Side panel, and picking up where you left off ---------------------- */
+$("#undo").addEventListener("click", tap(undoTurn));
+$("#new-game").addEventListener("click", tap(askNewGame));
+document.querySelectorAll(".show-rules").forEach(function (b) { b.addEventListener("click", tap(showRules)); });
+
+(function () {
+  var g = store.get(SAVE_KEY);
+  if (!validSave(g)) return;
+  card('<h2 class="modal-title">Pick up where you left off?</h2><p>' + g.teams.map(function (t) {
+    return esc(t.name) + ": " + Number(t.score);
+  }).join("<br>") + "</p>", [
+    ["Resume game", "success-bg", function () { game = g; closeModal(); showBoard(); }],
+    ["Start a new game", "plain-bg", function () { store.drop(SAVE_KEY); closeModal(); }]
+  ]);
+})();
