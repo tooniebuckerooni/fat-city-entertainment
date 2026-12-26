@@ -37,7 +37,13 @@ the same `fulfil()` later.
   (from `ls-links.js` and each product page's own price). Never hand-edit.
 - `test/checkout.test.mjs` `node checkout-worker/test/checkout.test.mjs`, fake PayPal, no network
 
-## Already done (25 Dec 2026, through the Cloudflare connector)
+## Already done
+
+- 26 Dec 2026: the Fat City PayPal account (primary email dustinramsbottom@gmail.com) already has
+  a Live REST app "Default App" (made 28 Apr 2026) and a Sandbox "Default Application". Their
+  client ids are in `wrangler.toml`; no new app was needed. Secrets were not opened.
+
+### 25 Dec 2026, through the Cloudflare connector
 
 - KV namespace `fce-checkout-orders` (id in `wrangler.toml`)
 - R2 bucket `fce-downloads` (empty)
@@ -55,8 +61,9 @@ The owner's own steps are marked (owner). Everything else Claude can do.
 2. (owner, Claude can drive it in Chrome with a yes) Cloudflare > Workers > Create >
    Import a repository > `fat-city-entertainment`, root directory `checkout-worker`.
    Every push to `main` then deploys. No dashboard pastes.
-3. (owner) Worker secrets: `PAYPAL_CLIENT_SECRET`, `ADMIN_TOKEN`, and `LS_API_KEY`
-   (Lemon Squeezy > Settings > API) for the file copy.
+3. (owner) Worker secrets, typed once in Cloudflare: `PAYPAL_CLIENT_SECRET` (copy button beside
+   the app's secret in PayPal) and `LS_API_KEY` (Lemon Squeezy > Settings > API) for the file copy.
+   `ADMIN_TOKEN` is optional.
 4. Client id into `wrangler.toml` `PAYPAL_CLIENT_ID` and `assets/js/paypal-buy.js` `CLIENT_ID`.
 5. PayPal app > Webhooks > add `https://fce-checkout.dustinramsbottom.workers.dev/api/paypal/webhook`
    with CHECKOUT.ORDER.APPROVED, PAYMENT.CAPTURE.COMPLETED, PAYMENT.CAPTURE.REFUNDED,

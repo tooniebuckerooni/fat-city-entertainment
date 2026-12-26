@@ -9,7 +9,7 @@ compatibility_date = "2025-01-01"
 # SECRETS are typed by the owner in Cloudflare > fce-checkout > Settings >
 # Variables and Secrets, never in this file (the repo is public):
 #   PAYPAL_CLIENT_SECRET   PayPal Developer > Apps & Credentials > the Live app
-#   ADMIN_TOKEN            any long random string, for /admin/copy-ls-files
+#   ADMIN_TOKEN            optional: only for running /admin/copy-ls-files by hand
 #   LS_API_KEY             optional: Lemon Squeezy > Settings > API (same kind of
 #                          key bcg-license-verify already uses), for the nightly
 #                          file copy out of Lemon Squeezy
@@ -17,7 +17,7 @@ compatibility_date = "2025-01-01"
 
 [vars]
 PAYPAL_ENV = "sandbox"           # flip to "live" only after a sandbox test sale
-PAYPAL_CLIENT_ID = ""            # public; the same id goes in assets/js/paypal-buy.js
+PAYPAL_CLIENT_ID = "AYL6XR8DInTwSXRTDp7taz1sB-dXs04P3JBfyINnIScMbYiUVHnOjgzxISZWQS1kkZ2VICH0-1Fg7Orl"   # public. Sandbox "Default Application" of the Fat City PayPal account (dustinramsbottom@gmail.com). Live "Default App": BAA1KMfpyf5_pD6iMnZ5VmW-x3ACiEnnmd39QNiMOa1KyIJF9nqtE7ZfAASIHtDfjhOTQDKd2Fb8UhWHUQ
 PAYPAL_WEBHOOK_ID = ""           # PayPal app > Webhooks > the id of the webhook for /api/paypal/webhook
 ALLOWED_ORIGINS = "https://www.fatcityentertainment.com,https://bingocardgenerator.online"
 DOWNLOAD_DAYS = "90"             # matches the "90-day expiry" in the product pages' small print

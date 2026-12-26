@@ -15,7 +15,7 @@
 (function () {
   var LIVE = false;
   var ENV = "sandbox";            // "live" once the Worker is live too
-  var CLIENT_ID = "";             // PayPal Developer > Apps & Credentials > client id
+  var CLIENT_ID = "AYL6XR8DInTwSXRTDp7taz1sB-dXs04P3JBfyINnIScMbYiUVHnOjgzxISZWQS1kkZ2VICH0-1Fg7Orl"; // sandbox; live id is in checkout-worker/wrangler.toml
   var WORKER = "https://fce-checkout.dustinramsbottom.workers.dev";
 
   var preview = /[?&]paypal-preview\b/.test(location.search);
