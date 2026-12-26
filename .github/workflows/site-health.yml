@@ -201,6 +201,11 @@ jobs:
             # report "would update: N page(s)"; proved by deleting the Christmas
             # item from one page and the countdown block from another and
             # watching the matcher fire on each, then go quiet after --write.
+            # build-store-menu replaced the sixteen single-item nav tools here on
+            # 26 Dec 2026: it owns the whole menu, so an old menu on any page
+            # reads as drift. build-occasions-page does the same for features.html
+            # and green-room.html. Both report "would update: N page(s)"; proved
+            # by breaking a page and watching the matcher fire, then go quiet.
             for t in add-cross-sell add-price-ladder add-jsonld add-tracking \
                      add-tracklists canonicalize-trailing-slash normalize-url-encoding \
                      bake-buy-links add-page-copy build-song-library build-campaign-pages \
@@ -209,13 +214,8 @@ jobs:
                      add-pillar-uplinks reorder-product-cta add-playlist-badge \
                      build-store-facets add-store-filters set-cta-labels \
                      tidy-listing-intro set-delivery-boilerplate \
-                     count-subcategory-tiles add-city-rounds build-city-pages add-city-nav \
-                     add-app-nav add-trivia-store-nav add-song-lists-nav \
-                     add-bingocardmaker-nav rename-generator2-nav \
-                     rename-trivia-generator-nav drop-blog-nav-dropdown \
-                     restyle-featured-nav remove-costume-performers-nav \
-                     vary-bcg-nav-anchor add-halloween-nav tag-bcg-nav-utm nofollow-bcg-nav \
-                     add-christmas-nav add-season-countdown flip-to-why add-promo-tags \
+                     count-subcategory-tiles add-city-rounds build-city-pages \
+                     build-store-menu build-occasions-page add-season-countdown flip-to-why add-promo-tags \
                      publish-season-rounds; do
               OUT="$(node _tools/$t.js 2>&1)"
               if echo "$OUT" | grep -Eq "$DRIFT"; then

@@ -40,6 +40,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { applyMenu } = require("./build-store-menu.js");
 
 const REPO = path.resolve(__dirname, "..");
 const WRITE = process.argv.includes("--write");
@@ -123,7 +124,7 @@ function build(slugPath, title, description, body) {
     `\t\t<div class="wsite-section-content">\n\t\t\t<div class="container">\n` +
     `\t\t\t\t<div class="wsite-section-elements">\n` + body.trim() + "\n" +
     `\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n</div>\n</div>\n\n    </div>\n\n    `;
-  return html.slice(0, start) + block + html.slice(end);
+  return applyMenu(html.slice(0, start) + block + html.slice(end), `${slugPath}/index.html`).html;
 }
 
 // ---- leaf pages ---------------------------------------------------------

@@ -54,12 +54,14 @@
 .desktop-nav ul.wsite-menu {
   overflow: visible;
 }
+.desktop-nav .wsite-menu-arrow { margin-left: 8px; }
 /* nested (third-level) flyouts open to the side */
 .desktop-nav .wsite-menu .wsite-menu-wrap {
   top: 0;
   left: 100%;
 }
 .desktop-nav .wsite-menu {
+  float: none; /* .nav ul floats right, which pushed short labels off the left edge */
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2782,3 +2784,23 @@ p.fce-reviews-kicker {
 .fce-family__site:hover,.fce-family__site:focus{background:#2c2266}
 .fce-family__social{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .fce-family__social a{display:inline-block;padding:10px 14px;border-radius:10px;background:#ff8a1f;color:#1a0d00 !important;font-weight:bold;font-size:14px;text-decoration:none !important}
+
+/* Occasions landing page (/features.html), 26 Dec 2026. Same layout classes as
+   the seasonal hubs, painted in the menu's own black and gold. Built by
+   _tools/build-occasions-page.js. */
+.fce-season--occasions .fce-season-hero { background: #17151f; color: #f3efe6; }
+.fce-season--occasions .fce-season-hero h1.wsite-content-title { color: #ffffff; }
+.fce-season--occasions .fce-season-hero a.fce-season-btn { padding: 12px 20px; background: #e6b800; color: #17151f; }
+.fce-season--occasions .fce-season-hero a.fce-season-btn:hover { background: #ffd42e; color: #17151f; }
+.fce-season--occasions .fce-season-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-bottom: 26px; }
+@media (min-width: 700px) { .fce-season--occasions .fce-season-card img { aspect-ratio: 2 / 1; } }
+.fce-season--occasions .fce-season-card { background: #fbf8f2; color: #3b3844; border: 1px solid #e6dccb; }
+.fce-season--occasions .fce-season-card:hover { border-color: #e6b800; }
+.fce-season--occasions .fce-season-card-tag { color: #7a6100; }
+.fce-season--occasions .fce-season-card-name,
+.fce-season--occasions .fce-season-way-name { color: #17151f; }
+.fce-season--occasions .fce-season-way a { color: #7a6100; }
+.fce-season--occasions .fce-season-card--text .fce-season-card-body { justify-content: center; }
+.fce-season--occasions .fce-season-card--text .fce-season-card-line { flex: 0 1 auto; }
+/* The theme header is fixed, so a jump link must stop short of the top. */
+.fce-season--occasions h2[id] { scroll-margin-top: 110px; }

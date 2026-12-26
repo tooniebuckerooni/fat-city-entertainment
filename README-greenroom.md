@@ -8,7 +8,7 @@ backed by its own Cloudflare Worker and D1 database, separate from the
 Triv 101 survey backend (`triv101-api/`), so changes here never touch that
 live system.
 
-**Live today:** the `green-room` thread on `/features.html`, and the
+**Live today:** the `green-room` thread on `/green-room.html`, and the
 `hosting` thread on `/gameshowhosts.html` (launched Dec 2026 with the
 "second trivia night at your venue" question pinned; the earlier walk-in
 pitch anchor post is parked in `threads.json` under `_parked_anchor_draft`).
@@ -132,7 +132,7 @@ block, or included from a page on a completely different domain (as long as
 that domain is in `ALLOWED_ORIGINS`) — it's just a script tag and a div.
 
 `data-fc-thread` is the thread's `key` from `greenroom-api/seed/threads.json`.
-`green-room` (on `/features.html`) and `hosting` (on `/gameshowhosts.html`)
+`green-room` (on `/green-room.html`) and `hosting` (on `/gameshowhosts.html`)
 are launched. `trivia-generator`, `bingo`,
 and `triv101` are configured in that same file but not yet launched
 (`"launch": false`) — see `GREENROOM-PLAN.md` §8a for what's blocking each
