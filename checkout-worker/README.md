@@ -43,6 +43,11 @@ the same `fulfil()` later.
   a Live REST app "Default App" (made 28 Apr 2026) and a Sandbox "Default Application". Their
   client ids are in `wrangler.toml`; no new app was needed. Secrets were not opened.
 
+- 26 Dec 2026: Cloudflare Workers Builds connected (Worker `fce-checkout`, root `/checkout-worker`,
+  deploy `npx wrangler deploy`, existing "bingocardgenerator2 build token"). **Production branch is
+  `paypal-checkout` for now**; switch it to `main` in the Worker's Settings > Builds once this
+  branch is merged. Cloudflare's GitHub app sees only fat-city-entertainment and bingocardgenerator2.
+
 ### 25 Dec 2026, through the Cloudflare connector
 
 - KV namespace `fce-checkout-orders` (id in `wrangler.toml`)
