@@ -42,6 +42,46 @@ var tap = function (fn) {
   };
 };
 
+/* ---- Sound -------------------------------------------------------------
+ * The owner's original sounds, played where the first version of the game
+ * played them: the theme on START, a dart on every number, then points, wrong
+ * or win. takepoints.mp3 is a stand-in, the original file is lost: replace
+ * that one file to swap it. */
+var MUTE_KEY = "triv101_muted_v1";
+var muted = store.get(MUTE_KEY) === true;
+var sounds = {
+  theme: new Audio("assets/audio/themesong.mp3"),
+  dart: new Audio("assets/audio/throwdart.mp3"),
+  points: new Audio("assets/audio/takepoints.mp3"),
+  wrong: new Audio("assets/audio/wrong.mp3"),
+  win: new Audio("assets/audio/win.wav")
+};
+Object.keys(sounds).forEach(function (k) { sounds[k].preload = "auto"; });
+
+var hush = function () { Object.keys(sounds).forEach(function (k) { sounds[k].pause(); }); };
+
+// One sound at a time, always from the start. Never lets audio stop the game.
+var playSound = function (name) {
+  hush();
+  if (muted) return;
+  var a = sounds[name];
+  try { a.currentTime = 0; } catch (e) {}
+  var p = a.play();
+  if (p && p.catch) p.catch(function () {});
+};
+
+var showMute = function () {
+  $("#mute").textContent = muted ? "Sound: off" : "Sound: on";
+  $("#mute").setAttribute("aria-pressed", String(!muted));
+};
+$("#mute").addEventListener("click", function () {
+  muted = !muted;
+  store.set(MUTE_KEY, muted);
+  if (muted) hush();
+  showMute();
+});
+showMute();
+
 /* ---- Modal ----------------------------------------------------------- */
 var modal = $(".modal");
 var modalContent = $(".modal-content");
@@ -175,6 +215,7 @@ var startGame = function () {
   };
   showBoard();
   save();
+  playSound("theme");
 };
 
 var showBoard = function () {
@@ -213,6 +254,7 @@ var endTurn = function (points, last) {
   if (team.score === 0) {
     render();
     store.drop(SAVE_KEY);
+    playSound("win");
     return showWin(team);
   }
   game.turn = (game.turn + 1) % game.teams.length;
@@ -267,6 +309,7 @@ var restartGame = function () {
   store.drop(SAVE_KEY);
   names = game.teams.map(function (t) { return t.name; });
   game = null;
+  hush();
   closeModal();
   renderNames();
   $(".container").classList.remove("playing");
@@ -309,7 +352,6 @@ window.addEventListener("resize", function () {
 });
 
 /* ---- A question -------------------------------------------------------- */
-var wrongAudio = new Audio("assets/audio/wrong.mp3");
 var question = null; // { index, number, text, answers, shown }
 
 // No repeats until every question has been asked, across games on this device.
@@ -330,6 +372,7 @@ var press = function (index) {
   if (!game || question || (!game.infinite && game.used[index])) return;
   var q = drawQuestion();
   question = { index: index, number: NUMBERS[index], text: q.question, answers: q.answers.slice(0, 3), shown: 0 };
+  playSound("dart");
   showQuestion();
 };
 
@@ -367,16 +410,19 @@ var takePoints = function () {
   var team = game.teams[game.turn];
   var worth = question.shown * question.number;
   if (worth > team.score) {
+    playSound("wrong");
     return settle("Bust!", team.name + " went past zero, so the score stays at " + team.score + ".", team.name + " went bust.");
   }
   endTurn(worth, team.name + " took " + pts(worth) + ".");
-  if (team.score) backToBoard();
+  if (team.score) {
+    playSound("points");
+    backToBoard();
+  }
 };
 
 var wrongAnswer = function () {
   var team = game.teams[game.turn];
-  var playing = wrongAudio.play();
-  if (playing && playing.catch) playing.catch(function () {});
+  playSound("wrong");
   settle("Not this time", "No points. " + team.name + " stays at " + team.score + ".", team.name + " got it wrong.");
 };
 
