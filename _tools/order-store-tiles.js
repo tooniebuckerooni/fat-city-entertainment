@@ -30,7 +30,7 @@
 //     through The 2000s, then the packs.
 //
 //   c40 Holidays — calendar order, Valentine's through Christmas, then the
-//     packs. A holiday category sorted any other way makes a shopper hunt.
+//     6-pack that covers the year. A holiday category sorted any other way makes a shopper hunt.
 //
 //   c34 Bundles — LARGEST first. Someone on a page called Bundles has already
 //     decided they want more than one game; the biggest basket goes at the top.
@@ -42,14 +42,17 @@ const REPO = path.resolve(__dirname, "..");
 const WRITE = process.argv.includes("--write");
 
 // Packs and clubs first, biggest basket first.
-// Christmas first from 31 Oct 2026 (the two Christmas tiles were added that day
-// and p189/p174 Halloween tiles taken off: owner, "pull the Halloween stuff now").
-// After Christmas, drop "42" and "103" here and take their tiles off with
-// add-store-tile.js --remove --pages storefront,store-root.
-// New Year's Eve (p191) leads from 26 Dec 2026, until the night. After Dec 31,
-// drop "191" here and take its tile off storefront,store-root the same way; it
-// stays on c11 and c40.
-const STOREFRONT = ["191", "42", "103", "112", "130", "131", "155", "147", "101", "168", "166", "165",
+// SEASONS ON THE STOREFRONT. The next one coming up leads, everything else waits
+// in its category. A season goes up with add-store-tile.js <pNN> --pages
+// storefront,store-root and an entry at the front here; it comes down with the
+// same command plus --remove, and its number out of this list.
+//   Now: New Year's Eve (p191) until the night, then Valentine's (p135).
+//   After 31 Dec 2026: drop "191" and take its tile off (it stays on c11, c40).
+//   After 14 Feb 2027: drop "135" and take its tile off (it stays on c34, c40).
+//   Christmas (p42, p103) was up 31 Oct to 30 Dec 2026 (owner, 30 Dec: "we can
+//   sunset Christmas for the year"). To bring it back, see "Christmas came down"
+//   in CLAUDE.md.
+const STOREFRONT = ["191", "135", "112", "130", "131", "155", "147", "101", "168", "166", "165",
                     "127", "162", "108", "128", "49", "123", "176"];
 
 // Smallest to largest, for the foot of the music bingo category.
@@ -70,22 +73,22 @@ const PAGES = [
     order: ["62", "153", "143", "115", "159", "167", "144", "63", "113", "160", "146"],
     last: ["147", "101"] },
 
-  // Holidays: calendar order, then the packs smallest to largest. The music
+  // Holidays: calendar order, then the 6-pack. The music
   // bingo game and the trivia pack for the same holiday sit together.
   { rel: "store/c40/holidays/index.html",
-    // SEASONAL, CHRISTMAS FIRST from 26 Oct 2026 (owner: "FULL go Christmas";
-    // Halloween's buying window had closed). REVERT AFTER 26 DEC 2026 to
-    //   order: ["111", "136", "149", "72", "97", "103"]
-    //   last:  ["135", "53", "42", "155"]
-    // (calendar order, the pre-Halloween state). Christmas trio first: the
-    // 3-game party, the single, the 6-pack whose sixth game is Christmas.
-    // Halloween's three move to sit with p97 in calendar order, not removed.
-    // Add "190" and "175" at the front when those launch.
-    // History: Halloween-first 10 Sept to 26 Oct 2026.
-    // New Year's Eve (p191) first from 26 Dec 2026; in calendar order it goes
-    // after "103".
-    order: ["191", "42", "103", "155", "111", "136", "149", "72", "97", "174", "33", "189"],
-    last: ["135", "53"] },
+    // CALENDAR ORDER again from 30 Dec 2026, each holiday's games together:
+    // Valentine's (p135, p111 Girls Vs Boys), St Patrick's (p136, p53), April
+    // Fools, Mother's Day, Halloween (four), Christmas (p103, p42), and the
+    // 6-pack that covers the year at the foot. The 2-packs used to sink to the
+    // foot, which put the Valentine's pack second from last in January.
+    // New Year's Eve (p191) leads until the night. After 31 Dec 2026 move "191"
+    // to the end of `order`, after "42".
+    // A season's push is a move to the front, then back to this list:
+    //   Christmas:  ["42", "103", "155", ...], with "190" and "175" ahead of them
+    //               if they have launched. Was up 26 Oct to 30 Dec 2026.
+    //   Halloween:  ["189", "97", "174", "33", ...]. Was up 10 Sept to 26 Oct 2026.
+    order: ["191", "135", "111", "136", "53", "149", "72", "97", "174", "33", "189", "103", "42"],
+    last: ["155"] },
 
   // Bundles: largest basket first. Question packs and the two ebooks are not
   // game bundles, so they follow rather than interleave by size.
@@ -96,14 +99,16 @@ const PAGES = [
   // of the category. New print-and-play shows lead, older presentation packs
   // follow.
   { rel: "store/c6/triviagameshows/index.html",
-    // Christmas Special first, Halloween to the back, from 31 Oct 2026.
-    order: ["42", "176", "173", "172", "171", "170", "169", "49", "123",
-            "28", "126", "9", "13", "53", "189", "174", "33"],
+    // Seasonal shows sit at the back in calendar order. For Christmas move "42"
+    // to the front (it was there 31 Oct to 30 Dec 2026).
+    order: ["176", "173", "172", "171", "170", "169", "49", "123",
+            "28", "126", "9", "13", "53", "189", "174", "33", "42"],
     last: ["18"] },
   { rel: "store/c34/Music_Bingo_&_Trivia_Bundles.html",
-    // Christmas Special first, Halloween pack to the seasonal tail, 31 Oct 2026.
-    order: ["42", "112", "130", "131", "155", "147", "168", "101", "176", "49",
-            "165", "166", "28", "127", "162", "108", "123", "126",
+    // By size. p42 sits with the other 3-packs out of season; for Christmas move
+    // it to the front (it was there 31 Oct to 30 Dec 2026).
+    order: ["112", "130", "131", "155", "147", "168", "101", "176", "49",
+            "165", "166", "28", "127", "162", "108", "123", "42", "126",
             "128", "189", "33", "53", "135"],
     // The two ebooks sit together at the foot: they are the only Amazon/KDP
     // items in the store, and the only two with no price to compare.

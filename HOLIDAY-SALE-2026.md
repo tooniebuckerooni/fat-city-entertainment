@@ -443,7 +443,9 @@ from `SEASONS` and re-run `--write`). `SPOOKY20` came out of `PROMOS` on 31 Oct
 | DONE 31 Oct | Halloween nav item | `ACTIVE = false` in `add-halloween-nav.js` |
 | DONE 26 Oct | c40 Halloween-first order | Christmas first in `order-store-tiles.js` |
 | DONE 31 Oct | Halloween countdown chips, SPOOKY20, storefront Halloween tiles | `RETIRED` in `add-season-countdown.js`; SPOOKY20 out of `PROMOS`; p189/p174 tiles off the storefront, p42/p103 on |
-| 26 Dec | Christmas nav item | `add-christmas-nav.js --remove --write` |
-| 2 Jan | Christmas countdown markup, c40 Christmas-first order | `SEASONS` / `order-store-tiles.js` |
+| never | Christmas nav item | permanent under Occasions since 26 Dec (`build-store-menu.js`) |
+| DONE 30 Dec | Christmas countdown markup, Christmas-first order everywhere, storefront Christmas tiles | "Christmas came down" in `CLAUDE.md`, which also says how to bring it back |
+| 1 Jan | New Year's Eve (p191) off the storefront | the comment above `STOREFRONT` in `order-store-tiles.js` |
+| 15 Feb | Valentine's (p135) off the storefront | same comment |
 | automatic | Every promo-calendar sale | switches off by date |
 | never | Both hubs | they stay live and get re-pointed each year |

@@ -38,16 +38,12 @@ const REMOVE = process.argv.includes("--remove");
 
 const SEASONS = [
   // Halloween (p97 p174 p33 p189, 1 to 31 Oct 2026) retired 31 Oct 2026.
-  {
-    // Christmas runs on party season, not the 25th: staff parties land in the
-    // first three weeks of December, so the chip appears from mid-November and
-    // counts to Christmas Day.
-    key: "christmas",
-    event: "Christmas",
-    date: "2026-12-25",
-    from: "2026-11-01", // was 15 Nov; brought forward 26 Oct 2026 (owner: "FULL go Christmas"), the day Halloween comes down
-    pids: ["p103", "p42", "p175", "p155", "p190"],
-  },
+  // Christmas (1 Nov to 25 Dec 2026) retired 30 Dec 2026. For 2027 paste this
+  // entry back with the new dates and take the same five out of RETIRED below.
+  // It runs on party season, not the 25th: staff parties land in the first three
+  // weeks of December.
+  //   { key: "christmas", event: "Christmas", date: "2027-12-25", from: "2027-11-01",
+  //     pids: ["p103", "p42", "p175", "p155", "p190"] },
   {
     // New Year's Eve (added 18 Oct 2026): the same two packs as NEWYEAR20 in
     // ls-buy.js PROMOS and the 27 Dec send in HOLIDAY-SALE-2026.md. Shows from
@@ -90,7 +86,10 @@ function pageFor(pid) {
 // otherwise leave its chips orphaned on those pages (found 31 Oct 2026, when
 // removing Halloween changed 0 pages), so every run strips them here instead.
 // A pid that is also in a live season above is left to that season.
-const RETIRED = ["p97", "p174", "p33", "p189"]; // Halloween 2026
+const RETIRED = [
+  "p97", "p174", "p33", "p189",           // Halloween 2026
+  "p103", "p42", "p175", "p155", "p190",  // Christmas 2026
+];
 
 let changed = 0, unchanged = 0, missing = 0;
 const seen = new Set();

@@ -976,20 +976,49 @@ that the free Sender plan is nearly full. Addresses move from Resend to Sender
   bland and overpriced"): Sue W.'s verbatim "Best company xmas party ever." in
   the hero, a Free / single / whole-party price strip so Christmas visibly starts
   at nothing, three hosting steps, and two verbatim reviews. **c40 Holidays is
-  Christmas-first** (`order-store-tiles.js`, revert after 26 Dec; the comment
-  holds the exact revert lists). Christmas countdown chips from 1 Nov.
+  Christmas-first** until 30 Dec (see "Christmas came down" below). Christmas
+  countdown chips from 1 Nov.
 - **Halloween came down 31 Oct 2026** (owner: "pull the Halloween stuff now.
   Clean start."): nav item (`ACTIVE = false`), SPOOKY20 out of `PROMOS`, the
   countdown chips (a `RETIRED` pid list in `add-season-countdown.js` strips a
   finished season every run; removing a season from `SEASONS` alone ORPHANED
   its chips on four pages and reported 0 changes), the hub's sale line. The
   storefront and its c1 twin lost the p189 and p174 tiles and gained **p42 and
-  p103** (Christmas-first in `order-store-tiles.js`; after Christmas take those
-  two off with `add-store-tile.js --remove --pages storefront,store-root`); c6
-  and c34 lead with p42. Every Halloween product stays on sale in its
+  p103** (Christmas-first in `order-store-tiles.js`; both came off again 30 Dec);
+  c6 and c34 led with p42. Every Halloween product stays on sale in its
   categories, and the hub stays live for next year. The sister site's Dabby
   Halloween hero was retired the same day (bingocardgenerator2 PR #41), with an
   Election Night Bingo pill in its place until 6 Nov.
+- **Christmas came down 30 Dec 2026** (owner: "we can sunset Christmas for the
+  year too"). The storefront and its c1 twin lost p42 and p103 and gained **p135
+  Valentine's**, second behind New Year's Eve until the night and first after it.
+  c40 went back to calendar order with each holiday's games side by side, c6 and
+  c34 put p42 back among the other packs, `/features.html` runs New Year's,
+  Valentine's, Halloween, Christmas, and the countdown chips are off the five
+  Christmas products and the hub. Every Christmas product stays on sale in its
+  categories; the hub and the menu item stay up. p103's words, price and button
+  were not touched (owner: "Don't mess with that").
+  **To bring Christmas back (about 26 Oct to 1 Nov):**
+  1. `node _tools/add-store-tile.js p103 --pages storefront,store-root --write`,
+     then the same for `p42`, and put `"42", "103"` at the front of `STOREFRONT`
+     in `order-store-tiles.js`.
+  2. In the same file move `"42", "103", "155"` to the front of c40, and `"42"`
+     to the front of c6 and c34 (the comments there say where). Run it `--write`.
+  3. In `add-season-countdown.js` paste the Christmas entry back into `SEASONS`
+     with the new dates, take its five pids out of `RETIRED`, run `--write`.
+  4. On the hub, change the kicker "Christmas" to "Christmas <year>" and put the
+     countdown line back under the quote, with `fce-countdown.js` before
+     `ls-buy.js`. Copy both from
+     `git show fb2f50f:christmas-trivia-and-music-bingo.html`, new date. **Edit
+     the page and `new-content-pages.json` by hand, both of them:** on 30 Dec 2026
+     a `new-content-page.js --only` rebuild also reverted the page's title and
+     description, its menu highlight and the family strip.
+  5. Move the Christmas section and its button to the top of
+     `_content/copy/occasions.html`, run `build-occasions-page.js --write`.
+  6. Run `add-jsonld.js --write` for the listing pages (their schema lists the
+     tiles in order), then `check-tile-structure.js`.
+  `add-store-tile.js` centres a new tile's picture only when `sharp` is installed;
+  without it, copy the picture's `style` from the same product's tile in c40.
 - Next sends: "Three parties" Wed 28 Oct, Christmas launch Wed 4 Nov
   (`_content/email-sends/holiday-2026.md`); owner's list in
   `HOLIDAY-SALE-2026.md` section 00.
