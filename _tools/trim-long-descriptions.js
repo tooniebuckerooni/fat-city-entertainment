@@ -5,8 +5,11 @@
 // 155-160 characters, so the end of each of these never shows in search, and
 // it's often the line that sells (the Spotify/Apple Music line, the price).
 // This trims each one to 158 characters at the end of a whole sentence, so the
-// shown text reads finished. Where no sentence ends early enough to keep a
-// useful description (90+ characters), it cuts at the last word and adds "...".
+// shown text reads finished. Where no sentence ends late enough to keep a
+// useful description (110+ characters), it cuts at the last word and adds "...".
+// The floor was 90 until 30 Dec 2026: that left 12 pages at 90 to 100 characters,
+// and Ahrefs then flagged them as "Meta description too short". Those 12 were
+// rewritten by hand in _content/meta-descriptions.json (fill-short-descriptions.js).
 // og:description and twitter:description get the same text only where they
 // matched the old description, so a deliberately different share text stays.
 //
@@ -22,6 +25,7 @@ const path = require("path");
 const REPO = path.resolve(__dirname, "..");
 const WRITE = process.argv.includes("--write");
 const MAX = 158;
+const MIN = 110; // Ahrefs flags roughly 100 and under as too short
 const SKIP = new Set([".git", "_tools", "_content", "admin", "node_modules"]);
 
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<")
@@ -39,7 +43,7 @@ function shorten(t) {
     if (/\b(vs|e\.g|i\.e|St|Mr|Mrs|Dr|No|approx)$/i.test(head.slice(0, m.index))) continue;
     if (m.index + 1 <= MAX) cut = m.index + 1;
   }
-  if (cut >= 90) return t.slice(0, cut).trim();
+  if (cut >= MIN) return t.slice(0, cut).trim();
   const w = t.slice(0, MAX - 3).replace(/\s+\S*$/, "").replace(/[\s,;:]+$/, "");
   return w + "...";
 }

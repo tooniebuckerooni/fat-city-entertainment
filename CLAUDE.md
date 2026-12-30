@@ -56,6 +56,12 @@ figure" cell for the Gold Club. That is a table null marker, not prose; it stays
   verified 11 Sept 2026).
   **Never hand-edit nav across pages** — use/extend the idempotent Node scripts
   in `_tools/`: `build-store-menu.js` owns the menu (below).
+- **Meta descriptions aim for 110 to 158 characters** (30 Dec 2026). Ahrefs flags
+  about 100 and under as too short and over 160 as too long. Hand-written ones live
+  in `_content/meta-descriptions.json` and `_tools/fill-short-descriptions.js` puts
+  them on the page, and on og:/twitter: where those matched. It only fills a page
+  still under 110, so a later hand edit survives. Run `add-jsonld.js --write` after
+  any description change: the schema copies the text.
 - `assets/css/site-extras.css` is linked on all pages — put global CSS there.
 - **Long-form copy on a Weebly page** goes in `_content/copy/<name>.html` as plain
   semantic HTML, and `node _tools/add-page-copy.js --write` injects it before the
