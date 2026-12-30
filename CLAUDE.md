@@ -100,6 +100,12 @@ figure" cell for the Gold Club. That is a table null marker, not prose; it stays
   Green Room post, Community Nights) in the **Why Workshop** artifact, chunk by
   chunk. The old homepage copy below the block still carries 13 visible
   em-dashes; it is the HOW/WHAT rewrite chunk, not a hand fix.
+- **Homepage New Year's band** (30 Dec 2026): hand-placed between `<!-- fce:nye-home -->`
+  markers in `index.html`, above `#wsite-content`, styles and script inline so removing
+  it is one cut. It turns itself off: the New Year's part at midnight Toronto on 31 Dec
+  (with `NYE_GIFT`), the sale part after 7 Jan (with `PARTY_BAR`). Preview with
+  `?nye-home-preview=nye|sale|off`. Clicks report `home_nye_click` and
+  `home_sale_click`. Images in `images/home-nye/`. Delete all of it after 8 Jan 2027.
 - New content pages are cloned from a live page's shell (see
   `_tools/new-content-page.js` / `make-*-page.js`) so they inherit nav/footer.
 - **Top menu (26 Dec 2026): `_tools/build-store-menu.js` owns ALL of it.** Edit

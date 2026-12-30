@@ -399,6 +399,68 @@
     </div>
 
     <div class="main-wrap">
+<!-- fce:nye-home (30 Dec 2026). Turns itself off: the New Year's part at midnight Toronto on Dec 31, with
+     NYE_GIFT in ls-buy.js; the sale part after January 7 on the visitor's calendar, with PARTY_BAR.
+     Preview any day: ?nye-home-preview=nye, =sale or =off. Delete between the markers after 8 Jan 2027. -->
+<section id="fce-nye" aria-labelledby="fce-nye-h fce-nye-sale-h" hidden>
+<style>
+#fce-nye{position:relative;overflow:hidden;background:#000;color:#fff;font-family:"Montserrat",Arial,sans-serif}
+#fce-nye[hidden],#fce-nye[data-state=nye] .fn-sale,#fce-nye[data-state=sale] .fn-nye{display:none}
+#fce-nye:before,#fce-nye:after{content:"";position:absolute;inset:-60px;pointer-events:none;background-repeat:repeat;-webkit-mask-image:linear-gradient(90deg,#000 34%,transparent 47%,transparent 88%,#000);mask-image:linear-gradient(90deg,#000 34%,transparent 47%,transparent 88%,#000);animation:fn-drift 26s linear infinite alternate}
+#fce-nye:before{background-image:radial-gradient(ellipse 9px 6px at 40px 60px,rgba(244,206,110,.75),transparent),radial-gradient(ellipse 7px 5px at 190px 150px,rgba(222,90,245,.7),transparent),radial-gradient(ellipse 11px 7px at 300px 40px,rgba(150,60,210,.6),transparent),radial-gradient(ellipse 6px 5px at 120px 250px,rgba(255,240,210,.7),transparent),radial-gradient(ellipse 10px 6px at 270px 280px,rgba(244,206,110,.45),transparent);background-size:340px 320px}
+#fce-nye:after{background-image:radial-gradient(ellipse 16px 10px at 90px 110px,rgba(222,90,245,.28),transparent),radial-gradient(ellipse 20px 12px at 380px 300px,rgba(244,206,110,.24),transparent),radial-gradient(ellipse 14px 9px at 250px 400px,rgba(150,60,210,.4),transparent);background-size:470px 450px;animation-duration:38s;animation-direction:alternate-reverse}
+@keyframes fn-drift{to{transform:translate(48px,34px)}}
+#fce-nye .fn-in{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2.7fr);gap:52px;align-items:center}
+#fce-nye .fn-ball{display:block;width:100%;height:auto;margin:-14px 0 0;align-self:start}
+#fce-nye .fn-txt{padding:44px 0 52px}
+#fce-nye h2{margin:0;color:#fff;font:700 50px/1.06 "Montserrat",Arial,sans-serif;letter-spacing:-.02em;text-transform:none;text-wrap:balance}
+#fce-nye p{margin:14px 0 0;color:#e9e4f0;font:400 18px/1.5 "Montserrat",Arial,sans-serif;letter-spacing:0;text-transform:none}
+#fce-nye p b{color:#f4ce6e;font-weight:700}
+#fce-nye a.fn-btn{display:inline-block;margin-top:22px;padding:16px 30px;border-radius:999px;background:#f4ce6e;color:#17081f;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none}
+#fce-nye a.fn-btn:hover{background:#fff}
+#fce-nye a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#fce-nye .fn-bingo{display:flex;align-items:center;gap:22px;margin-top:34px;color:#fff;text-decoration:none}
+#fce-nye .fn-bingo img{flex:none;width:96px;height:auto;border-radius:3px;transform:rotate(-5deg);box-shadow:0 6px 24px rgba(222,90,245,.45)}
+#fce-nye .fn-bingo span{font-size:18px;line-height:1.45;color:#e9e4f0}
+#fce-nye .fn-bingo strong{display:block;font-size:21px;line-height:1.25;color:#fff;text-decoration:underline;text-decoration-color:#f4ce6e;text-underline-offset:5px}
+#fce-nye .fn-strip{position:relative;z-index:1;display:block;padding:17px 24px;background:#f4ce6e;color:#17081f;text-align:center;text-decoration:none;font-size:17px;line-height:1.45}
+#fce-nye .fn-strip u{font-weight:700;white-space:nowrap;text-underline-offset:4px}
+#fce-nye .fn-strip:hover{background:#fff}
+@media(max-width:1000px){#fce-nye h2{font-size:39px}#fce-nye .fn-in{gap:32px}}
+@media(max-width:767px){
+#fce-nye .fn-in{display:block;padding:0 24px;text-align:center}
+#fce-nye:before,#fce-nye:after{-webkit-mask-image:linear-gradient(#000 250px,transparent 330px);mask-image:linear-gradient(#000 250px,transparent 330px)}
+#fce-nye .fn-ball{width:232px;max-width:86%;margin:-6px auto 0}
+#fce-nye .fn-txt{padding:14px 0 34px}
+#fce-nye h2{font-size:34px}
+#fce-nye p{font-size:17px}
+#fce-nye .fn-bingo{text-align:left;gap:18px;margin-top:30px}
+#fce-nye .fn-bingo img{width:84px}
+#fce-nye .fn-bingo span{font-size:16px}
+#fce-nye .fn-bingo strong{font-size:18px}
+#fce-nye .fn-strip{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#fce-nye:before,#fce-nye:after{animation:none}}
+</style>
+<div class="fn-in">
+<img class="fn-ball" src="/images/home-nye/mirror-ball.webp" width="760" height="760" alt="" loading="lazy">
+<div class="fn-txt fn-nye">
+<h2 id="fce-nye-h">Free trivia for New&nbsp;Year's&nbsp;Eve</h2>
+<p>50 questions, answer sheets and a score sheet. <span style="white-space:nowrap">No sign-up.</span></p>
+<a class="fn-btn" href="/new-years-eve-trivia.html" data-fce-event="home_nye_click" data-fce-label="Homepage NYE: free trivia">Get the free trivia</a>
+<a class="fn-bingo" href="/store/p191/newyearseve.html" data-fce-event="home_nye_click" data-fce-label="Homepage NYE: music bingo"><img src="/images/home-nye/bingo-card.webp" width="324" height="510" alt="A New Year's Eve Music Bingo card" loading="lazy"><span><strong>New Year's Eve Music Bingo</strong>Free with any order, through New Year's Eve.</span></a>
+</div>
+<div class="fn-txt fn-sale">
+<h2 id="fce-nye-sale-h">A third off your next party</h2>
+<p>Most games, through January 7.<br>Use code <b>PARTYTHIRD</b> at checkout.</p>
+<a class="fn-btn" href="/trivia-store.html" data-fce-event="home_sale_click" data-fce-label="Homepage sale: shop">Shop the sale</a>
+</div>
+</div>
+<a class="fn-strip fn-nye" href="/trivia-store.html" data-fce-event="home_sale_click" data-fce-label="Homepage NYE: sale strip">A third off most games with code <b>PARTYTHIRD</b>, through January 7. <u>Shop the sale</u></a>
+<script>(function(){var b=document.getElementById("fce-nye"),n=Date.now(),q=/[?&]nye-home-preview=(nye|sale|off)\b/.exec(location.search),
+s=q?q[1]:n<Date.UTC(2027,0,1,5)?"nye":n<new Date(2027,0,8).getTime()?"sale":"off";if(s==="off")return;b.setAttribute("data-state",s);b.setAttribute("aria-labelledby",s==="nye"?"fce-nye-h":"fce-nye-sale-h");b.hidden=false})()</script>
+</section>
+<!-- /fce:nye-home -->
       <div id="wsite-content" class="wsite-elements wsite-not-footer">
 	<div class="wsite-section-wrap">
 	<div class="wsite-section wsite-body-section wsite-section-bg-color wsite-background-118" style="height: auto;background-color: #ffffff;background-image: none;">
