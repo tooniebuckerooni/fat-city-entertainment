@@ -14,6 +14,13 @@
  *                                                       -> Resend audience + welcome email
  *   GET  /api/game-bank     confirmed prompts' top 3 (the game loads this)
  *   GET  /api/ably-token    short-lived Ably token (if ABLY_API_KEY set)
+ *   POST /api/room          { venue? }  a host opens the room ("answer from the bar")
+ *   GET  /api/room?code=    that room's five questions and how many have answered
+ *   POST /api/room/answer   { code, prompt_id, text, voter }
+ *   POST /api/room/mine     { code, voter }   how many others said what this guest said
+ *   POST /api/room/board    { code, key }     host only: the room's own answers, tallied
+ *   POST /api/room/close    { code, key, open }
+ *   POST /api/room/hide     { code, key, prompt_id, answer }
  *   GET  /admin            moderation queue (basic auth)
  *   POST /admin/approve|reject|confirm|hide  moderation actions (basic auth)
  *
@@ -66,12 +73,23 @@ function oneTypo(a, b) {
 // not blocked: no single place can supply more than this many of a question's
 // answers. Clearing a browser gets a new token but not a new connection.
 const NET_CAP = 40;
+// In a room a host has opened, one connection may supply up to this many of a
+// question's public answers. It stays under QUOTA on purpose: however many
+// rooms somebody opens, one place can never fill a question by itself. Guests
+// past the cap still land on the room's own board, so nobody is turned away.
+const ROOM_NET_CAP = 80;
+const ROOM_SIZE = 5;              // questions a night
+const ROOM_HOURS = 8;             // then the code stops working
+const ROOM_GUESTS = 400;          // one room's most guests
+const ROOMS_PER_DAY = 6;          // rooms one connection can open in a day
 let schemaReady = null;
 function ensureSchema(env) {
   if (!schemaReady) {
     schemaReady = (async () => {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS responses (prompt_id TEXT NOT NULL, voter TEXT NOT NULL, net TEXT, created_at INTEGER NOT NULL, PRIMARY KEY (prompt_id, voter))").run();
       await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_responses_net ON responses (prompt_id, net)").run();
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS rooms (code TEXT PRIMARY KEY, host_key TEXT NOT NULL, venue TEXT, prompts TEXT NOT NULL, net TEXT, open INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)").run();
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS room_answers (code TEXT NOT NULL, prompt_id TEXT NOT NULL, voter TEXT NOT NULL, akey TEXT NOT NULL, text TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, PRIMARY KEY (code, prompt_id, voter))").run();
     })().catch((e) => { schemaReady = null; throw e; });
   }
   return schemaReady;
@@ -86,13 +104,13 @@ async function netHash(request, env) {
 }
 // Records this player's one say. "ok", "already" (they had one) or "busy"
 // (this connection has supplied its share of the question).
-async function claimSay(request, env, promptId, voter) {
+async function claimSay(request, env, promptId, voter, cap = NET_CAP) {
   await ensureSchema(env);
   const net = await netHash(request, env);
   const r = await env.DB.prepare(
     "INSERT OR IGNORE INTO responses (prompt_id,voter,net,created_at) " +
     "SELECT ?1,?2,?3,?4 WHERE ?3 IS NULL OR (SELECT COUNT(*) FROM responses WHERE prompt_id=?1 AND net=?3) < ?5"
-  ).bind(promptId, voter, net, now(), NET_CAP).run();
+  ).bind(promptId, voter, net, now(), cap).run();
   if (r.meta && r.meta.changes) return "ok";
   const mine = await env.DB.prepare("SELECT 1 x FROM responses WHERE prompt_id=? AND voter=?").bind(promptId, voter).first();
   return mine ? "already" : "busy";
@@ -312,6 +330,158 @@ async function maybeGraduate(env, promptId) {
   return flipped;
 }
 
+// Adds one answer to a question's public tally. Returns the answer it was
+// counted with when somebody already said the same thing, or null if it's new.
+async function tallyAnswer(env, promptId, text, key) {
+  const have = (await env.DB.prepare("SELECT id,text FROM answers WHERE prompt_id=?").bind(promptId).all()).results || [];
+  const same = have.find((a) => answerKey(a.text) === key) || have.find((a) => oneTypo(answerKey(a.text), key));
+  if (same) {
+    await env.DB.prepare("UPDATE answers SET votes=votes+1 WHERE id=?").bind(same.id).run();
+  } else {
+    await env.DB.prepare(
+      "INSERT INTO answers (id,prompt_id,text,norm,votes,status,created_at) VALUES (?,?,?,?,1,'visible',?) " +
+      "ON CONFLICT(prompt_id,norm) DO UPDATE SET votes=votes+1"
+    ).bind(uid(), promptId, text, key, now()).run();
+  }
+  await ablyPublish(env, "triv101:stream", "answer", { prompt_id: promptId });
+  return same || null;
+}
+
+// ---- Rooms: "answer from the bar" ------------------------------------------
+// A host opens a room, the guests answer tonight's five from their phones, and
+// the host plays the room's own answers back as a board. Each answer also
+// counts toward the public question, under ROOM_NET_CAP. A room keeps its own
+// list of questions, so a later kind of room can carry a host's own.
+const CODE_LETTERS = "BCDFGHJKLMNPQRSTVWXZ"; // no vowels, so a code never spells a word
+const roomCode = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => CODE_LETTERS[b % CODE_LETTERS.length]).join("");
+const cleanCode = (c) => String(c || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+const VOTER_OK = /^[A-Za-z0-9-]{16,64}$/;
+
+// Same deal as the survey page: fullest first, third slot for a player's question.
+async function roomFive(env) {
+  const all = (await env.DB.prepare(
+    "SELECT p.id, p.text q, COALESCE(SUM(CASE WHEN a.status='visible' THEN a.votes END),0) n FROM prompts p " +
+    "LEFT JOIN answers a ON a.prompt_id=p.id WHERE p.status='surveying' GROUP BY p.id ORDER BY n DESC, p.id"
+  ).all()).results || [];
+  const seed = all.filter((p) => p.id.startsWith("seed-")), asked = all.filter((p) => !p.id.startsWith("seed-"));
+  const five = [];
+  while (five.length < ROOM_SIZE && (seed.length || asked.length)) {
+    const from = asked.length && (!seed.length || five.length === 2) ? asked : seed;
+    const p = from.shift(); five.push({ id: p.id, q: p.q });
+  }
+  return five;
+}
+async function getRoom(env, code) {
+  await ensureSchema(env);
+  const r = await env.DB.prepare("SELECT * FROM rooms WHERE code=?").bind(cleanCode(code)).first();
+  return r && r.expires_at > now() ? { ...r, prompts: JSON.parse(r.prompts) } : null;
+}
+// What anyone with the code may see: counts, never the answers themselves, so
+// nobody can read the board before the host plays it.
+async function roomView(env, room) {
+  const c = await env.DB.prepare(
+    "SELECT COUNT(*) answers, COUNT(DISTINCT voter) people FROM room_answers WHERE code=?"
+  ).bind(room.code).first();
+  return { code: room.code, venue: room.venue || "", open: !!room.open, people: c.people, answers: c.answers, five: room.prompts };
+}
+async function roomBoard(env, room) {
+  const rows = (await env.DB.prepare(
+    "SELECT prompt_id, akey, MIN(text) text, COUNT(*) votes, MIN(created_at) t FROM room_answers " +
+    "WHERE code=? AND hidden=0 GROUP BY prompt_id, akey ORDER BY votes DESC, t ASC"
+  ).bind(room.code).all()).results || [];
+  return room.prompts.map((p) => {
+    const all = rows.filter((a) => a.prompt_id === p.id);
+    // Only what two or more people said goes up on the TV, so one joker never
+    // gets a tile. A small room falls back to single answers to reach three.
+    const shared = all.filter((a) => a.votes > 1), singles = all.filter((a) => a.votes === 1);
+    const show = shared.concat(singles.slice(0, Math.max(0, 3 - shared.length))).slice(0, 6);
+    return { id: p.id, q: p.q, total: all.reduce((n, a) => n + a.votes, 0), answers: show.map((a) => ({ key: a.akey, text: a.text, votes: a.votes })) };
+  });
+}
+async function roomRoute(request, env, path, url) {
+  if (request.method === "GET" && path === "/api/room") {
+    const room = await getRoom(env, url.searchParams.get("code"));
+    return room ? json(await roomView(env, room)) : bad("no such room", 404);
+  }
+  if (request.method !== "POST") return bad("not found", 404);
+  const b = await readBody(request);
+
+  if (path === "/api/room") {
+    await ensureSchema(env);
+    const venue = String(b.venue || "").trim().replace(/\s+/g, " ").slice(0, 40);
+    if (venue && isProfane(venue)) return bad("Try a friendlier name.", 422);
+    const net = await netHash(request, env);
+    if (net) {
+      const n = await env.DB.prepare("SELECT COUNT(*) n FROM rooms WHERE net=? AND created_at>?").bind(net, now() - 864e5).first();
+      if (n.n >= ROOMS_PER_DAY) return bad("That's a lot of rooms from one place today. Try again tomorrow.", 429);
+    }
+    const five = await roomFive(env);
+    if (!five.length) return bad("No open questions right now.", 409);
+    const key = uid() + uid();
+    for (let i = 0; i < 5; i++) {
+      const code = roomCode();
+      const r = await env.DB.prepare(
+        "INSERT OR IGNORE INTO rooms (code,host_key,venue,prompts,net,open,created_at,expires_at) VALUES (?,?,?,?,?,1,?,?)"
+      ).bind(code, key, venue, JSON.stringify(five), net, now(), now() + ROOM_HOURS * 36e5).run();
+      if (r.meta && r.meta.changes) return json({ ...(await roomView(env, await getRoom(env, code))), key });
+    }
+    return bad("Couldn't open a room. Try again.", 503);
+  }
+
+  const room = await getRoom(env, b.code);
+  if (!room) return bad("no such room", 404);
+
+  if (path === "/api/room/answer") {
+    const text = String(b.text || "").trim();
+    const p = room.prompts.find((x) => x.id === b.prompt_id);
+    if (!p || !text) return bad("prompt_id and text required");
+    if (!VOTER_OK.test(b.voter || "")) return bad("voter required");
+    if (!room.open) return bad("The host has closed the answers. Eyes on the screen.", 409);
+    if (text.length > 80) return bad("answer too long");
+    if (isProfane(text)) return bad("Try a friendlier answer.", 422);
+    const key = answerKey(text);
+    if (!key) return bad("Try a real answer.", 422);
+    const g = await env.DB.prepare(
+      "SELECT COUNT(DISTINCT voter) n, MAX(voter=?) me FROM room_answers WHERE code=?"
+    ).bind(b.voter, room.code).first();
+    if (!g.me && g.n >= ROOM_GUESTS) return bad("This room is full.", 429);
+    const keys = (await env.DB.prepare("SELECT DISTINCT akey FROM room_answers WHERE code=? AND prompt_id=?").bind(room.code, p.id).all()).results || [];
+    const akey = (keys.find((k) => k.akey === key) || keys.find((k) => oneTypo(k.akey, key)) || { akey: key }).akey;
+    const r = await env.DB.prepare(
+      "INSERT OR IGNORE INTO room_answers (code,prompt_id,voter,akey,text,created_at) VALUES (?,?,?,?,?,?)"
+    ).bind(room.code, p.id, b.voter, akey, text, now()).run();
+    const fresh = !!(r.meta && r.meta.changes);
+    let graduated = false;
+    // The public tally: only while the question is still open, once per player.
+    if (fresh && await env.DB.prepare("SELECT 1 x FROM prompts WHERE id=? AND status='surveying'").bind(p.id).first()
+        && await claimSay(request, env, p.id, b.voter, ROOM_NET_CAP) === "ok") {
+      await tallyAnswer(env, p.id, text, key);
+      graduated = await maybeGraduate(env, p.id);
+    }
+    return json({ ok: true, already: !fresh, graduated });
+  }
+  if (path === "/api/room/mine") {
+    const rows = (await env.DB.prepare(
+      "SELECT m.prompt_id id, m.text, (SELECT COUNT(*) FROM room_answers o WHERE o.code=m.code AND o.prompt_id=m.prompt_id AND o.akey=m.akey)-1 others " +
+      "FROM room_answers m WHERE m.code=? AND m.voter=?"
+    ).bind(room.code, String(b.voter || "")).all()).results || [];
+    return json({ ...(await roomView(env, room)), mine: rows });
+  }
+
+  // ---- host only from here
+  if (!b.key || b.key !== room.host_key) return bad("not your room", 403);
+  if (path === "/api/room/board") return json({ ...(await roomView(env, room)), board: await roomBoard(env, room) });
+  if (path === "/api/room/close") {
+    await env.DB.prepare("UPDATE rooms SET open=? WHERE code=?").bind(b.open ? 1 : 0, room.code).run();
+    return json({ ok: true, open: !!b.open });
+  }
+  if (path === "/api/room/hide") {
+    await env.DB.prepare("UPDATE room_answers SET hidden=1 WHERE code=? AND prompt_id=? AND akey=?").bind(room.code, String(b.prompt_id || ""), String(b.answer || "")).run();
+    return json({ ok: true });
+  }
+  return bad("not found", 404);
+}
+
 // ---- Admin (basic auth) ----------------------------------------------------
 function checkAdmin(request, env) {
   const h = request.headers.get("authorization") || "";
@@ -485,6 +655,8 @@ export default {
         return json(await res.json());
       }
 
+      if (path === "/api/room" || path.startsWith("/api/room/")) return await roomRoute(request, env, path, url);
+
       // ---- public writes
       if (request.method === "POST" && path === "/api/vote") {
         const b = await readBody(request);
@@ -524,17 +696,7 @@ export default {
         const said = await claimSay(request, env, b.prompt_id, voter);
         if (said === "busy") return bad("Lots of answers from this connection already. Try the next question.", 429);
         if (said === "already") return json({ ok: true, already: true, graduated: false, prompt: await tally() }, head);
-        const have = (await env.DB.prepare("SELECT id,text FROM answers WHERE prompt_id=?").bind(b.prompt_id).all()).results || [];
-        const same = have.find((a) => answerKey(a.text) === key) || have.find((a) => oneTypo(answerKey(a.text), key));
-        if (same) {
-          await env.DB.prepare("UPDATE answers SET votes=votes+1 WHERE id=?").bind(same.id).run();
-        } else {
-          await env.DB.prepare(
-            "INSERT INTO answers (id,prompt_id,text,norm,votes,status,created_at) VALUES (?,?,?,?,1,'visible',?) " +
-            "ON CONFLICT(prompt_id,norm) DO UPDATE SET votes=votes+1"
-          ).bind(uid(), b.prompt_id, text, key, now()).run();
-        }
-        await ablyPublish(env, "triv101:stream", "answer", { prompt_id: b.prompt_id });
+        const same = await tallyAnswer(env, b.prompt_id, text, key);
         const graduated = await maybeGraduate(env, b.prompt_id);
         return json({ ok: true, graduated, counted_as: same ? same.text : text, prompt: await tally() }, head);
       }

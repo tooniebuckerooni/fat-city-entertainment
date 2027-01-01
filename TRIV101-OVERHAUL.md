@@ -59,8 +59,13 @@ must be pointed at a few questions, not spread over all of them.
    answer 1 is revealed; empty team names are accepted; a refresh loses the game.
    Add undo, on-screen rules and 44px buttons (the board numbers are 35px on a
    phone and cannot be reached by keyboard).
-3. [ ] **Answer from the bar**: a QR code on the host screen so the room fills
-   that night's five from their phones.
+3. [ ] **Answer from the bar** (built 1 Jan 2027 on `claude/triv101-answer-from-the-bar`,
+   waiting for the owner's yes): `host-room.html` puts a QR code and a 3D pint on the
+   TV, `room.html` asks a guest the five, and the host then plays the room's own
+   answers as a board and saves a picture to post. About five rooms of 40 fill five
+   questions, counting on half the room answering. A room keeps its own list of
+   questions, so a paid "your own guests' board" can reuse it. Merging to `main`
+   deploys the Worker too.
 4. [ ] **Daily Triv 101 + leaderboard** (phase 2). Needs graduated questions first.
 5. [ ] **Moderation**: merge true synonyms ("cell phone" / "phone"), fix wording,
    undo a rejection, and an alert when a question is waiting.

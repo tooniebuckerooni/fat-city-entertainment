@@ -1234,6 +1234,14 @@ write the `.html`.
   a Workers Builds deploy does not run migrations. `answerKey` merges wording
   variants, never synonyms. Graduating needs `QUOTA` answers **and** 3 different ones.
 - `/triv101/surveys.html` deals everyone the same five questions, fullest first.
+- **Answer from the bar** (`/triv101/host-room.html` on the TV, `/triv101/room.html`
+  on phones, shared code in `bar-common.js`, both `noindex`): a host opens a room
+  (`/api/room`), gets a 4-letter code good for 8 hours, and guests answer that night's
+  five. `room_answers` is the room's own board; each answer also counts publicly, where
+  one connection is capped at 80 per question inside a room (`ROOM_NET_CAP`, 40 outside).
+  **Keep that cap under `QUOTA`**, so one place can never fill a question alone. Guests
+  only ever see counts until the host plays the board, and a lone answer stays off the
+  TV unless the room is too quiet to reach three.
 - Test the whole pipeline with no installs: `node triv101-api/test/pipeline.test.mjs`
   (Node's built-in SQLite stands in for D1).
 - **Deploys: Cloudflare Workers Builds** (Git connection set up in the CF

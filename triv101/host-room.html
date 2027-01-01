@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Answer from the bar | Triv 101</title>
+  <meta name="description" content="Put a code on the screen, let the room answer five quick questions, then play the room's own answers as a board.">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://www.fatcityentertainment.com/triv101/host-room.html">
+  <link href="/assets/fonts/Montserrat/font.css" rel="stylesheet" type="text/css">
+<!-- fce:favicon -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<!-- /fce:favicon -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LYMVV05F3X"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-LYMVV05F3X');
+</script>
+<!-- fce:tracking -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "y99er61yhf");
+</script>
+<script defer src="/assets/js/track.js"></script>
+<!-- /fce:tracking -->
+<style>
+    :root{color-scheme:dark;--stage:#0b0e1f;--stage-2:#131834;--stage-3:#1b2148;--ink:#f4f2ff;--dim:#b3b8d8;--hot:#ff4d6d;--amber:#ffb703;--go:#46c93a;--line:rgba(255,255,255,.14)}
+    *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+    [hidden]{display:none!important}
+    body{font-family:'Montserrat',Arial,sans-serif;background:var(--stage);color:var(--ink);line-height:1.4;overflow-x:hidden}
+    button,input{font:inherit;color:inherit}
+    .btn{min-height:48px;padding:12px 22px;border:0;border-radius:12px;cursor:pointer;font-weight:700;background:var(--go);color:#08210a}
+    .btn.quiet{background:transparent;color:var(--ink);border:2px solid var(--line)}
+    .btn:disabled{opacity:.5;cursor:default}
+    .btn:focus-visible,input:focus-visible,.tile:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+    .msg{min-height:1.4em;color:#ff9aa9;font-weight:700}
+    .keep img{display:block;width:100%;max-width:420px;margin:12px auto;border-radius:14px}
+    .keep p{text-align:center;color:var(--dim)}
+
+    /* A TV across a bar: everything scales off the screen, nothing is small. */
+    :root{--u:min(1vw,1.78vh)} /* 1% of a 16:9 screen, whatever shape the real one is */
+    body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font-size:clamp(13px,calc(var(--u)*1.4),32px)}
+    main{flex:1;display:flex;flex-direction:column;padding:clamp(16px,calc(var(--u)*2.6),60px)}
+    section{flex:1;display:flex;flex-direction:column}
+    h1{font-size:clamp(1.9rem,calc(var(--u)*4.5),5.8rem);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+    footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px clamp(16px,3vw,60px);background:var(--stage-2)}
+    footer .who{flex:1 1 200px;color:var(--dim)}
+    footer .msg:empty{display:none}
+
+    /* Setup */
+    #setup .pane{display:grid;gap:18px;max-width:24em}
+    #setup .count{display:none}
+    #setup p{color:var(--dim);font-size:1.1em}
+    #setup input{width:100%;min-height:56px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.06);font-size:1.15em}
+    #setup .btn{min-height:60px;font-size:1.2em}
+
+    /* Collecting: the code on the left, the glass on the right */
+    #setup,#collect{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:3vw;align-items:center}
+    .scan{display:grid;gap:clamp(10px,calc(var(--u)*1.5),30px);justify-items:start}
+    .scan .lead{font-size:1.35em;color:var(--ink);max-width:24em;text-wrap:balance}
+    .code{display:flex;align-items:center;gap:clamp(14px,calc(var(--u)*2),40px)}
+    #qr{flex:none;width:clamp(200px,calc(var(--u)*25),640px);aspect-ratio:1;background:#fff;border-radius:18px;padding:2.2%}
+    #qr svg{display:block;width:100%;height:100%}
+    .typed{color:var(--dim);max-width:13em}
+    .typed b{display:block;color:var(--amber);font-size:3.2em;line-height:1.1;letter-spacing:.06em}
+    .typed span{font-size:.92em}
+    .glass{position:relative;align-self:stretch;min-height:300px}
+    .glass canvas{position:absolute;inset:0;width:100%;height:calc(100% - 5.4em)}
+    .glass .count{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:700;font-size:1.25em}
+    .glass .count b{display:block;font-size:3.4em;line-height:1}
+    .bar{display:none;height:20px;border-radius:10px;background:rgba(255,255,255,.12);overflow:hidden;margin:auto 0}
+    .bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .6s}
+    .flat .bar{display:block;position:absolute;left:10%;right:10%;top:45%}
+
+    /* The board: tiles that flip in 3D */
+    #board{gap:clamp(12px,1.8vw,34px)}
+    .step{color:var(--amber);font-weight:700;font-size:1.15em}
+    #bq{font-size:clamp(1.6rem,calc(var(--u)*3.6),4.6rem);line-height:1.08;text-wrap:balance}
+    #tiles{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(62px,1fr));grid-auto-flow:column;gap:clamp(10px,1.2vw,22px);perspective:1600px;max-height:62vh;list-style:none}
+    #tiles li{position:relative}
+    .tile{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+    .tile.up{transform:rotateX(180deg)}
+    .tile span{position:absolute;inset:0;display:flex;align-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;font-weight:700}
+    .tile .f{justify-content:center;background:linear-gradient(#3157e8,#1a2f8f);box-shadow:inset 0 0 0 4px rgba(255,255,255,.28),0 10px 0 #0a1238}
+    .tile .f b{display:grid;place-items:center;width:2.2em;aspect-ratio:1.25;border-radius:50%;background:#0b1440;font-size:1.7em}
+    .tile .b{transform:rotateX(180deg);justify-content:space-between;gap:.6em;padding:0 3em 0 1em;text-align:left;background:linear-gradient(90deg,#ffb703,#ff8a3d);color:#1b0d12;font-size:1.65em;line-height:1.1;box-shadow:0 -10px 0 #9a4f12}
+    .tile .b em{font-style:normal;font-size:1.5em}
+    .tile .b q{quotes:none;overflow-wrap:anywhere}
+    .blank{border-radius:14px;background:rgba(255,255,255,.05)}
+    .hide{position:absolute;right:6px;top:6px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(27,13,18,.16);color:#1b0d12;font-size:20px;font-weight:700;cursor:pointer}
+    .rule{color:var(--dim);font-size:1.05em}
+
+    #keepsake{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:3vw;align-items:center}
+    #keepsake canvas{display:block;height:min(74vh,1350px);width:auto;max-width:100%;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+    #keepsake p{color:var(--dim);font-size:1.2em;margin:16px 0 22px;max-width:24em}
+    #keepsake .acts{display:flex;gap:12px;flex-wrap:wrap}
+    #hostKeep{grid-column:1/-1}
+
+    @media (max-aspect-ratio:1/1),(max-width:760px){
+      body{font-size:clamp(16px,2vw,26px)}
+      h1{font-size:clamp(2rem,8vw,5rem)}
+      #bq{font-size:clamp(1.7rem,7vw,4rem)}
+      /* A phone or an upright screen: the glass goes under the code. */
+      #setup,#collect{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(250px,1fr);gap:10px}
+      .scan .lead{font-size:1.15em}
+      #qr{width:min(46vw,420px)}
+      .typed{font-size:.9em}
+      .glass{min-height:250px}
+      .glass canvas{width:64%;left:36%;height:100%}
+      .glass .count{right:60%;bottom:24%;text-align:left}
+      #tiles{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:76px;grid-auto-flow:row;max-height:none;flex:none}
+      .tile .b{font-size:1.25em}
+      #keepsake{grid-template-columns:minmax(0,1fr)}
+      #keepsake canvas{height:auto;width:100%;max-width:420px}
+      footer .btn{flex:1 1 auto}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <main>
+    <section id="setup" hidden>
+      <div class="pane">
+      <h1>Let the room write the board</h1>
+      <p>Your guests scan a code and answer five quick questions. Then you play their own answers back to them.</p>
+      <label for="venue">Where are you tonight? (optional, it goes on the picture)</label>
+      <input id="venue" maxlength="40" autocomplete="off" placeholder="The Corner Tap">
+      <button class="btn" id="openRoom" type="button">Put the code up</button>
+      <p class="msg" id="setupMsg" role="status"></p>
+      </div>
+    </section>
+
+    <section id="collect" hidden>
+      <div class="scan">
+        <h1>Scan it. Five quick questions.</h1>
+        <p class="lead">Your answers are the game tonight. No app, no sign-up.</p>
+        <div class="code">
+          <div id="qr" role="img" aria-label="Code to scan with a phone"></div>
+          <p class="typed">No camera? Use this code<b id="code"></b><span id="where"></span></p>
+        </div>
+      </div>
+      <div class="glass" id="glass">
+        <canvas id="pint" aria-hidden="true"></canvas>
+        <div class="bar"><i id="fill"></i></div>
+        <p class="count" aria-live="off"><b id="n">0</b><span id="nword">people in</span></p>
+      </div>
+    </section>
+
+    <section id="board" hidden>
+      <p class="step" id="bstep"></p>
+      <h1 id="bq"></h1>
+      <p class="rule" id="brule"></p>
+      <ol id="tiles"></ol>
+    </section>
+
+    <section id="keepsake" hidden>
+      <div>
+        <h1>That's what this room said</h1>
+        <p>Post it on the bar's page and tag the crowd. It has the top answer to all five questions.</p>
+        <div class="acts">
+          <button class="btn" id="savePic" type="button">Save the picture</button>
+          <button class="btn quiet" id="again" type="button">Play the board again</button>
+        </div>
+      </div>
+      <canvas id="poster" width="1080" height="1350" role="img" aria-label="Tonight's top answers"></canvas>
+      <div class="keep" id="hostKeep" hidden></div>
+    </section>
+  </main>
+
+  <footer id="bar" hidden>
+    <span class="who" id="who"></span>
+    <span class="msg" id="msg" role="status"></span>
+    <button class="btn quiet" id="left" type="button"></button>
+    <button class="btn" id="right" type="button"></button>
+  </footer>
+
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="bar-common.js?v=1"></script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var SAVE = "triv101_host_room_v1", FULL = 100; // answers that fill the glass: 20 people, five each
+    var room = null, board = [], at = 0, up = {}, view = "", timer = null;
+
+    function show(name) {
+      view = name;
+      ["setup", "collect", "board", "keepsake"].forEach(function (s) { $(s).hidden = s !== name; });
+      $("bar").hidden = name === "setup";
+      $("msg").textContent = "";
+      clearInterval(timer);
+      if (name === "setup" || name === "collect") $(name).appendChild($("glass"));
+      if (name === "setup") { window.pintStart = .8; if (window.Pint) Pint.level(.8); setTimeout(function () { dispatchEvent(new Event("resize")); }); }
+      if (name === "collect") { timer = setInterval(poll, Bar.demo ? 900 : 4000); dispatchEvent(new Event("resize")); }
+      scrollTo(0, 0);
+    }
+    function foot(who, left, right) { $("who").textContent = who; $("left").textContent = left; $("right").textContent = right; }
+    function oops(e) { $("msg").textContent = e.message; }
+    function host(path, more) { var b = { code: room.code, key: room.key }; for (var k in more || {}) b[k] = more[k]; return Bar.api("/api/room/" + path, b); }
+
+    /* ---- The code and the glass ---- */
+    function collect() {
+      var link = room.link || "https://www.fatcityentertainment.com/triv101/room.html?r=" + room.code;
+      var qr = qrcode(0, "M"); qr.addData(link); qr.make();
+      $("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+      $("code").textContent = room.code;
+      $("where").innerHTML = "at fatcityentertainment.com<wbr>/triv101/room.html";
+      foot(room.venue ? room.venue + ", room " + room.code : "Room " + room.code, "New room", "Close answers, play the board");
+      count(room); show("collect");
+    }
+    function count(r) {
+      $("n").textContent = r.people; $("nword").textContent = (r.people === 1 ? "person in, " : "people in, ") + r.answers + " answers";
+      $("fill").style.width = Math.min(100, r.answers / FULL * 100) + "%";
+      if (window.Pint) Pint.level(Math.min(1, r.answers / FULL)); else window.pintStart = Math.min(1, r.answers / FULL);
+    }
+    function poll() {
+      if (document.hidden) return;
+      Bar.api("/api/room?code=" + room.code).then(function (r) { if (view === "collect") { count(r); $("msg").textContent = ""; } })
+        .catch(function (e) { $("msg").textContent = e.status === 404 ? "This code has run out. Open a new room." : "Lost the connection. Still trying."; });
+    }
+    function open(venue) {
+      $("openRoom").disabled = true; $("setupMsg").textContent = "";
+      return Bar.api("/api/room", { venue: venue }).then(function (r) { room = r; Bar.store.set(SAVE, { code: r.code, key: r.key }); Bar.track("triv101_room_open"); collect(); })
+        .catch(function (e) { show("setup"); $("setupMsg").textContent = e.message; })
+        .then(function () { $("openRoom").disabled = false; });
+    }
+
+    /* ---- The board ---- */
+    function play() {
+      $("right").disabled = true;
+      host("close", { open: false }).then(function () { return host("board"); }).then(function (r) {
+        board = r.board.filter(function (q) { return q.answers.length; });
+        if (!board.length) return host("close", { open: true }).then(function () { oops({ message: "Nobody has answered yet. Give it a minute." }); });
+        room.people = r.people; at = 0; up = {}; Bar.track("triv101_room_board", { people: r.people }); show("board"); question();
+      }).catch(oops).then(function () { $("right").disabled = false; });
+    }
+    function key(i) { return board[at].id + ":" + i; }
+    function question() {
+      var q = board[at];
+      $("bstep").textContent = "Question " + (at + 1) + " of " + board.length;
+      $("bq").textContent = q.q;
+      $("brule").textContent = "Shout a guess. One point for every person in here who said it.";
+      var ol = $("tiles"); ol.innerHTML = "";
+      for (var i = 0; i < 6; i++) ol.appendChild(tile(q.answers[i], i));
+      foot(Bar.people(q.total) + " answered this one", "Show all", at === board.length - 1 ? "Tonight's picture" : "Next question");
+    }
+    function tile(a, i) {
+      var li = document.createElement("li");
+      if (!a) { li.className = "blank"; return li; }
+      var b = document.createElement("button"); b.type = "button"; b.className = "tile" + (up[key(i)] ? " up" : "");
+      b.innerHTML = '<span class="f"><b></b></span><span class="b" aria-hidden="true"><q></q><em></em></span>';
+      b.querySelector("b").textContent = i + 1; b.querySelector("q").textContent = a.text; b.querySelector("em").textContent = a.votes;
+      b.setAttribute("aria-label", up[key(i)] ? a.text + ", " + Bar.people(a.votes) : "Answer " + (i + 1) + ", tap to show");
+      b.addEventListener("click", function () { if (!up[key(i)]) flip(i); });
+      li.appendChild(b);
+      if (up[key(i)]) li.appendChild(hider(a));
+      return li;
+    }
+    function flip(i) {
+      var li = $("tiles").children[i], b = li && li.querySelector(".tile"); if (!b || up[key(i)]) return;
+      var a = board[at].answers[i]; up[key(i)] = 1; b.classList.add("up"); b.setAttribute("aria-label", a.text + ", " + Bar.people(a.votes));
+      setTimeout(function () { if (b.isConnected) li.appendChild(hider(a)); }, Bar.reduce ? 0 : 650);
+    }
+    // Takes an answer off this room's board, for the one the filter missed.
+    function hider(a) {
+      var x = document.createElement("button"); x.type = "button"; x.className = "hide"; x.textContent = "\u00d7";
+      x.setAttribute("aria-label", "Take " + a.text + " off the board"); x.title = "Take it off the board";
+      x.addEventListener("click", function () {
+        var q = board[at], i = q.answers.indexOf(a), now = {};
+        q.answers.splice(i, 1);
+        q.answers.forEach(function (_, j) { if (up[q.id + ":" + (j < i ? j : j + 1)]) now[q.id + ":" + j] = 1; });
+        for (var k in up) if (k.indexOf(q.id + ":") === 0) delete up[k];
+        for (var n in now) up[n] = 1;
+        question(); host("hide", { prompt_id: q.id, answer: a.key }).catch(oops);
+      });
+      return x;
+    }
+
+    /* ---- Something to post ---- */
+    function poster() {
+      var g = $("poster").getContext("2d"), W = 1080, H = 1350, M = 80;
+      g.fillStyle = "#ffb703"; g.fillRect(0, 0, W, H);
+      g.fillStyle = "#0b0e1f"; g.beginPath(); g.roundRect(36, 300, W - 72, H - 336, 44); g.fill();
+      Bar.write(g, "We asked", M, 44, W - M * 2, 54, 700, "#1b0d12", 1);
+      Bar.write(g, room.venue || "the whole room", M, 102, W - M * 2, 108, 700, "#1b0d12", 1);
+      Bar.write(g, Bar.people(room.people) + " answered. Here's what they said.", M, 238, W - M * 2, 36, 700, "#1b0d12", 1);
+      var rows = board.filter(function (q) { return q.answers.length; }), step = (H - 470) / Math.max(rows.length, 1);
+      rows.forEach(function (q, i) {
+        var t = 342 + i * step, a = q.answers[0];
+        if (i) { g.fillStyle = "rgba(255,255,255,.14)"; g.fillRect(M, t - 16, W - M * 2, 2); }
+        var yy = Bar.write(g, q.q, M, t, W - M * 2 - 150, 32, 700, "#b3b8d8", 2);
+        Bar.write(g, a.text, M, yy + 4, W - M * 2 - 170, 62, 800, "#ffffff", 1);
+        g.textAlign = "right"; Bar.write(g, String(a.votes), W - M, t + 6, 150, 96, 800, "#ffb703", 1);
+        g.textAlign = "left";
+      });
+      Bar.write(g, "Triv 101. Play it free at fatcityentertainment.com/triv101", M, H - 92, W - M * 2, 30, 700, "#ffb703", 1);
+    }
+    function keepsake() {
+      $("hostKeep").hidden = true; show("keepsake"); foot(Bar.people(room.people) + " answered tonight", "Take more answers", "New room");
+      (document.fonts ? document.fonts.load("700 40px Montserrat") : Promise.resolve()).then(poster, poster);
+      Bar.track("triv101_room_picture");
+    }
+
+    function fresh() { Bar.store.drop(SAVE); room = null; $("venue").value = ""; show("setup"); }
+    $("openRoom").addEventListener("click", function () { open($("venue").value.trim()); });
+    $("venue").addEventListener("keydown", function (e) { if (e.key === "Enter") $("openRoom").click(); });
+    $("left").addEventListener("click", function () {
+      if (view === "collect") return fresh();
+      if (view === "keepsake") return host("close", { open: true }).then(collect).catch(oops);
+      board[at].answers.forEach(function (_, i) { setTimeout(flip, Bar.reduce ? 0 : i * 220, i); });
+    });
+    $("right").addEventListener("click", function () {
+      if (view === "collect") return play();
+      if (view === "keepsake") return fresh();
+      if (at < board.length - 1) { at++; question(); scrollTo(0, 0); } else keepsake();
+    });
+    $("again").addEventListener("click", function () { at = 0; up = {}; show("board"); question(); });
+    $("savePic").addEventListener("click", function () {
+      if (Bar.demo || navigator.canShare) return Bar.sharePicture($("poster"), "what-we-said.png", "We asked the room.", $("hostKeep"));
+      var a = document.createElement("a"); a.href = $("poster").toDataURL("image/png"); a.download = "what-we-said.png"; a.click();
+    });
+
+    // A refresh or a sleeping laptop comes back to the same room.
+    var saved = Bar.store.get(SAVE);
+    if (Bar.demo) open("The Corner Tap");
+    else if (!saved) show("setup");
+    else Bar.api("/api/room/board", saved).then(function (r) {
+      room = r; room.key = saved.key;
+      return r.open ? collect() : play();
+    }).catch(function (e) { if (e.status === 404 || e.status === 403) fresh(); else { show("setup"); $("setupMsg").textContent = e.message; } });
+  })();
+  </script>
+
+  <!-- The 3D pint: every answer tops it up. No WebGL means a plain bar instead. -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+  <script type="module">
+    const box = document.getElementById("glass"), canvas = document.getElementById("pint");
+    let T, r;
+    try { T = await import("three"); r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { box.classList.add("flat"); }
+    if (r) {
+      r.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .1, 60);
+      cam.position.set(0, 2.1, 11.2); cam.lookAt(0, -.45, 0);
+      scene.add(new T.HemisphereLight(0xfff1d0, 0x25306e, 1.5));
+      const sun = new T.DirectionalLight(0xffffff, 2.6); sun.position.set(4, 6, 5); scene.add(sun);
+      const rim = new T.DirectionalLight(0x6f8cff, 2.2); rim.position.set(-6, 2, -4); scene.add(rim);
+
+      // Inside of the glass: radius grows from foot to lip.
+      const LOW = -1.75, TOP = 1.75, R = (y) => .86 + (y - LOW) / (TOP - LOW) * .42;
+      const pint = new T.Group(); scene.add(pint);
+      const prof = [[0, LOW - .22], [.9, LOW - .22], [.95, LOW - .1]];
+      for (let i = 0; i <= 12; i++) { const y = LOW + (TOP + .22 - LOW) * i / 12; prof.push([R(y) + .09 + (i > 7 && i < 10 ? .05 : 0), y]); }
+      prof.push([R(TOP + .22) + .02, TOP + .24]);
+      for (let i = 12; i >= 0; i--) { const y = LOW + (TOP + .2 - LOW) * i / 12; prof.push([R(y) + .02, y]); }
+      const glass = new T.Mesh(new T.LatheGeometry(prof.map(([x, y]) => new T.Vector2(x, y)), 72),
+        new T.MeshPhysicalMaterial({ color: 0xdfe9ff, transparent: true, opacity: .2, roughness: .04, metalness: .1, clearcoat: 1, side: T.DoubleSide, depthWrite: false }));
+      glass.renderOrder = 3; pint.add(glass);
+
+      const beer = new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ color: 0xffa51e, emissive: 0xc85a00, emissiveIntensity: .55, roughness: .25, transparent: true, opacity: .95 }));
+      const foam = new T.Group(), cream = new T.MeshStandardMaterial({ color: 0xfff6e0, roughness: .95 });
+      const puff = new T.SphereGeometry(.24, 14, 10);
+      for (let i = 0; i < 46; i++) {
+        const m = new T.Mesh(puff, cream), a = i * 2.4, d = Math.sqrt(i / 46) * .95;
+        m.position.set(Math.cos(a) * d, Math.sin(i * 5.1) * .05, Math.sin(a) * d); m.scale.setScalar(.8 + (i * 37 % 10) / 22); foam.add(m);
+      }
+      pint.add(beer, foam);
+      const N = 60, pos = new Float32Array(N * 3), seeds = Array.from({ length: N }, (_, i) => [i * 2.4, Math.sqrt((i * 17 % N) / N), (i * 29 % N) / N, .25 + (i * 13 % 10) / 20]);
+      const fizz = new T.Points(new T.BufferGeometry().setAttribute("position", new T.BufferAttribute(pos, 3)),
+        new T.PointsMaterial({ color: 0xfff0c0, size: .055, transparent: true, opacity: .85, depthTest: false }));
+      fizz.renderOrder = 2; pint.add(fizz);
+      const mat = new T.Mesh(new T.CylinderGeometry(1.75, 1.75, .1, 56), new T.MeshStandardMaterial({ color: 0xff4d6d, roughness: .8 }));
+      mat.position.y = LOW - .29; scene.add(mat);
+
+      let want = window.pintStart || 0, level = 0, shape = -1, splash = 0;
+      window.Pint = { level(v) { if (v > want) splash = 1; want = v; } };
+      const surface = () => LOW + .04 + level * (TOP - LOW - .3);
+      function pour() {
+        const y = surface(), h = Math.max(.02, y - LOW);
+        beer.geometry.dispose(); beer.geometry = new T.CylinderGeometry(R(y), R(LOW), h, 56); beer.position.y = LOW + h / 2;
+        foam.position.y = y + .08; foam.scale.set(R(y) * .92, 1, R(y) * .92); foam.visible = level > .01; shape = level;
+      }
+      const fit = () => { const b = canvas.getBoundingClientRect(); if (!b.width) return; r.setSize(b.width, b.height, false); cam.aspect = b.width / b.height; cam.position.z = Math.max(10.4, 8.6 / cam.aspect); cam.updateProjectionMatrix(); if (Bar.reduce) still(); };
+      const still = () => { level = want; pour(); r.render(scene, cam); };
+      addEventListener("resize", fit); fit();
+      let last = 0;
+      function frame(t) {
+        requestAnimationFrame(frame);
+        if (!canvas.offsetParent) return;
+        const dt = Math.min(.05, (t - last) / 1000); last = t;
+        level += (want - level) * Math.min(1, dt * 2.2); splash *= 1 - dt * 2;
+        if (Math.abs(level - shape) > .0015) pour();
+        const y = surface();
+        foam.children.forEach((m, i) => { m.position.y = Math.sin(i * 5.1) * .05 + Math.sin(t / 260 + i) * .05 * splash; });
+        seeds.forEach(([a, d, p, v], i) => { const k = (p + t / 1000 * v * .35) % 1, yy = LOW + .1 + k * (y - LOW - .1), q = R(yy) * .9 * d; pos[i * 3] = Math.cos(a) * q; pos[i * 3 + 1] = yy; pos[i * 3 + 2] = Math.sin(a) * q; });
+        fizz.visible = level > .04; fizz.geometry.attributes.position.needsUpdate = true;
+        pint.rotation.y = t / 5200; pint.rotation.z = Math.sin(t / 420) * .035 * splash;
+        r.render(scene, cam);
+      }
+      if (Bar.reduce) { window.Pint.level = (v) => { want = v; still(); }; still(); } else requestAnimationFrame(frame);
+    }
+  </script>
+</body>
+</html>
