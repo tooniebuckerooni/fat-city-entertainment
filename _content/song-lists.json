@@ -2917,6 +2917,7 @@
  },
  "One Hit Wonders 1": {
   "slug": "one-hit-wonders-1",
+  "cards_line": "<strong>250 color cards, plus 250 plain ones.</strong> Every card different, so a full room can play at once without two people sharing a winning line. Color prints portrait, one to a page. Black and white prints two to a page. Every square shows the song and the artist.",
   "pack": "One Hit Wonders 1",
   "total": 36,
   "second_col": "Artist",
@@ -5199,6 +5200,7 @@
  },
  "One Hit Wonders 2": {
   "slug": "one-hit-wonders-2",
+  "cards_line": "<strong>250 color cards, plus 250 plain ones.</strong> Every card different, so a full room can play at once without two people sharing a winning line. Color prints portrait, one to a page. Black and white prints two to a page. Every square shows the song and the artist.",
   "pack": "One Hit Wonders 2",
   "total": 34,
   "second_col": "Artist",

@@ -175,7 +175,7 @@ ${rows}
 <h2 class="wsite-content-title">Want to actually run this game?</h2>
 <div class="paragraph">The song list is the easy part. The game pack is what saves you the evening:</div>
 <div class="paragraph"><ul>
-<li><strong>250 randomized bingo cards.</strong> Every card different, so a full room can play at once without two people sharing a winning line. Prints landscape on ordinary letter paper.</li>
+<li>${p.cards_line || "<strong>250 randomized bingo cards.</strong> Every card different, so a full room can play at once without two people sharing a winning line. Prints landscape on ordinary letter paper."}</li>
 <li><strong>The printable callsheet.</strong> All ${p.total} answers in play order, so you can confirm a bingo in seconds instead of scrolling this page at the host table.</li>
 <li><strong>The playlists, already sequenced.</strong> Spotify and Apple Music, ready to press play.</li>
 </ul></div>
