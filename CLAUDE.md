@@ -886,8 +886,9 @@ that the free Sender plan is nearly full. Addresses move from Resend to Sender
 - **The autoload is `/trivia-show-maker/?round=<slug>`** (`autoloadRound()` in
   `trivia-show-maker/js/app.js`). It fetches ONLY `/trivia-show-maker/rounds/<slug>.json`
   with the slug checked against `[a-z0-9-]`, never a path from the URL, because
-  the paid shows' `.tgp.json` sources sit in `_content/trivia-shows/` on the
-  same origin and a free-form `?load=` would open them in one click. **It starts
+  a free-form `?load=` would open any show file on the same origin in one click.
+  (The paid shows' `.tgp.json` masters are kept privately, outside this repo.
+  Never commit one here.) **It starts
   a fresh five-round show: the city round is round 1, rounds 2-5 are empty**
   (owner's call 25 Sept 2026, after a live Montréal load landed fourth behind
   three leftover rounds; it used to append). Branding and page options carry
@@ -962,7 +963,7 @@ that the free Sender plan is nearly full. Addresses move from Resend to Sender
   checker that did not write the rounds; it caught one giveaway question
   ("Pumpkin King of which town"), replaced with Jack's dog Zero.
 - **`christmas-warm-up` shares no topic with the paid Christmas show**
-  (`_content/trivia-shows/christmas-long-night.tgp.json`). Keep it that way:
+  (`christmas-long-night.tgp.json`, kept privately). Keep it that way:
   the free round is a taster, not a substitute.
 - **Election Night Bingo is a card you PLAY ON YOUR PHONE, on the sister site**
   (owner, 26 Oct: "free cards shareable using BingoCardGenerator.Online... We're
@@ -1539,7 +1540,7 @@ retired on purpose, not lost.
 - `IMPLEMENTATION-BRIEF.md` — **start here for the fall 2026 pricing work and
   the 20 new pre-made trivia shows.** What is staged, what needs doing in
   LemonSqueezy and in what order, and the four decisions still open. The
-  question content lives in `_content/trivia-shows/` (see its own README);
+  question content is kept privately (see `_content/trivia-shows/README.md`);
   `_tools/build-ls-callsheet.js` builds the per-product worksheet.
 - `SEPT-10-PLAN.md` — the Back 2 School handover plan. **Partially executed as
   of 9 Sept 2026**: Phase 1 (end the sitewide promo) done — the popup and

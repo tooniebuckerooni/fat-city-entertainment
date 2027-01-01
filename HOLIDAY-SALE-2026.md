@@ -172,7 +172,7 @@ About 60 to 90 minutes. Tick as you go; tell the agent what's done, and it
 flips the matching switches and runs the launch commands in section 6.
 
 ### A. Launch Christmas Trivia Night (p175), $11.99
-1. In Trivia Show Maker, open `_content/trivia-shows/christmas-long-night.tgp.json`
+1. In Trivia Show Maker, open `christmas-long-night.tgp.json` (kept privately)
    and export the host packet, answer sheets and score sheet PDFs (see that
    folder's README; **never commit the PDFs**).
 2. Create the product in LemonSqueezy at **$11.99**, upload the PDFs.

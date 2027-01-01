@@ -1,6 +1,11 @@
 // Validate the pre-made trivia show files in _content/trivia-shows/.
 //
 //   node _tools/check-trivia-shows.js
+//   TRIVIA_SHOWS_DIR=/path/to/masters node _tools/check-trivia-shows.js
+//
+// The PAID shows' masters are kept privately, not in this repo. Without TRIVIA_SHOWS_DIR this checks only what is still here (the
+// free New Year's Eve show), so run it against the private folder before
+// exporting or changing a paid show.
 //
 // These are a paid product read aloud to a live room, so the failure modes are
 // expensive and mostly silent: a multiple-choice round whose answer isn't among
@@ -13,7 +18,9 @@ const fs = require("fs");
 const path = require("path");
 
 const REPO = path.resolve(__dirname, "..");
-const DIR = path.join(REPO, "_content", "trivia-shows");
+const DIR = process.env.TRIVIA_SHOWS_DIR
+  ? path.resolve(process.env.TRIVIA_SHOWS_DIR)
+  : path.join(REPO, "_content", "trivia-shows");
 
 if (!fs.existsSync(DIR)) {
   console.error(`no ${path.relative(REPO, DIR)}/ — nothing to check`);

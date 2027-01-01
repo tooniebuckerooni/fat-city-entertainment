@@ -1,9 +1,16 @@
 # Pre-made trivia shows
 
+> **The paid masters are kept privately, not in this repo.** The site serves
+> this repo as is, so a paid `.tgp.json` must never be committed here. The ones
+> listed below are in the owner's private files; ask the owner for them.
+> Only `new-years-eve-night.tgp.json` stays, because that show is free. To check
+> the paid ones, point the checker at the private copy:
+> `TRIVIA_SHOWS_DIR=<folder> node _tools/check-trivia-shows.js`
+
 Source content for the print-and-play trivia shows (`p169`–`p188`) — five
 **General Knowledge** nights, two **seasonal** editions, five **classroom**
-subject shows for grades 5–8, and five **pop-culture** themed nights. One `.tgp.json` per game. These are the master copies — edit
-here, never in an exported PDF.
+subject shows for grades 5–8, and five **pop-culture** themed nights. One `.tgp.json` per game. Edit the
+private master copies, never an exported PDF.
 
 ## What each file is
 

@@ -243,7 +243,9 @@ one exists, so a swap does not flatten a product's high-res zoom.
 
 ## 3. The game files
 
-**`_content/trivia-shows/`** — 17 files, one per show, plus a README.
+**`_content/trivia-shows/`** — 17 files, one per show, plus a README. (The paid
+files are now kept privately; only the README and the free New Year's Eve show
+are here.)
 
 Each is a saved game in the Trivia Show Maker's own format. To produce what the
 customer downloads:
