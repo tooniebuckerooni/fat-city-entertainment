@@ -135,6 +135,8 @@
       $("go").disabled = true; $("enterMsg").textContent = "";
       return Bar.api("/api/room/mine", { code: code, voter: VOTER }).then(function (r) {
         room = r; $("place").textContent = r.venue || "Tonight's five";
+        // A typed code goes in the address, so a refresh comes back here.
+        if (!Bar.demo) try { history.replaceState(null, "", "?r=" + r.code); } catch (e) {}
         var did = r.mine.map(function (m) { return m.id; }), skipped = Bar.store.get("triv101_pass_" + r.code) || [];
         queue = r.five.filter(function (p) { return did.indexOf(p.id) < 0 && skipped.indexOf(p.id) < 0; });
         past = r.five.length - queue.length;
