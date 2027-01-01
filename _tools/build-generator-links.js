@@ -116,11 +116,12 @@ function destination(link) {
     fz: link.fontSize || 11,
     fo: true,
     fp: "center",
+    ...(link.songOverArtist ? { sk: 1 } : {}), // "Song – Artist" squares print on two lines
     ft: link.freeText || "FREE",
     gw: 5,
     gh: 5,
     fm: "simple",
-    br: true,
+    br: link.bingoRow !== false,
     md: "print",
     ly: "portrait",
     pc: 5,
