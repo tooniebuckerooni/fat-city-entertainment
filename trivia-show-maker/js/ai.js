@@ -98,7 +98,7 @@
     const box = $("#ai-status");
     if (box) {
       if (!lic.key) {
-        box.innerHTML = '<p class="hint">No license yet — the rest of Trivia Generator Pro works fully without one. '
+        box.innerHTML = '<p class="hint">No AI credits yet. Everything else in the Trivia Show Maker is free. '
           + '<a href="' + PLANS_URL + '" target="_blank" rel="noopener" data-fce-event="ai_credits_cta" data-fce-label="ai-status link">Get AI credits →</a></p>';
       } else if (lic.status === "activating") {
         box.innerHTML = '<p class="hint">Activating…</p>';
@@ -169,9 +169,21 @@
     input.addEventListener("keydown", e => { if (e.key === "Enter") activate(input.value); });
   }
 
+  // An error the page can turn into a next step: app.js shows `buy` as a link.
+  function needCredits(msg) {
+    const e = new Error(msg);
+    e.buy = { href: PLANS_URL, text: "Get AI credits" };
+    return e;
+  }
+
+  // Running out of credits is a refusal the host can fix, so it gets the link too.
+  const refusal = msg => /credit/i.test(msg) ? needCredits(msg) : new Error(msg);
+
   function requireActive() {
     if (!lic.key || !lic.active) {
-      throw new Error("Activate an AI license first (see the AI Question Generator panel).");
+      throw needCredits(lic.key
+        ? "Your AI credits key isn't active."
+        : "Writing questions with AI uses credits. Everything else here is free.");
     }
   }
 
@@ -201,7 +213,7 @@
       throw new Error("Couldn't reach the AI generator - check your connection and try again.");
     }
     applyUsage(data);
-    if (!data.ok) throw new Error(data.error || "Generation failed.");
+    if (!data.ok) throw refusal(data.error || "Generation failed.");
     return data.questions;
   }
 
@@ -219,7 +231,7 @@
       throw new Error("Couldn't reach the AI generator - check your connection and try again.");
     }
     applyUsage(data);
-    if (!data.ok) throw new Error(data.error || "Couldn't get suggestions.");
+    if (!data.ok) throw refusal(data.error || "Couldn't get suggestions.");
     return data.categories;
   }
 
@@ -237,7 +249,7 @@
       throw new Error("Couldn't reach the AI generator - check your connection and try again.");
     }
     applyUsage(data);
-    if (!data.ok) throw new Error(data.error || "Couldn't generate a tiebreaker.");
+    if (!data.ok) throw refusal(data.error || "Couldn't generate a tiebreaker.");
     return { question: data.question, answer: data.answer, category: data.category };
   }
 

@@ -196,9 +196,19 @@
   const esc = s => String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-  function toast(msg, ms) {
+  // link: optional { href, text }. An AI refusal used to be a 2.6 second message
+  // with nowhere to go, so the one paid feature was a dead end.
+  function toast(msg, ms, link) {
     const t = $("#toast");
     t.textContent = msg;
+    if (link) {
+      const a = document.createElement("a");
+      a.href = link.href; a.textContent = link.text; a.target = "_blank"; a.rel = "noopener";
+      a.setAttribute("data-fce-event", "ai_credits_cta");
+      a.setAttribute("data-fce-label", "ai toast link");
+      t.append(" ", a);
+      ms = ms || 9000;
+    }
     t.hidden = false;
     clearTimeout(toast._t);
     toast._t = setTimeout(() => { t.hidden = true; }, ms || 2600);
@@ -547,7 +557,7 @@
         renderRounds(); save();
         toast("Added " + fresh.length + " AI-generated questions.");
       })
-      .catch(err => toast(err.message || "AI generation failed."))
+      .catch(err => toast(err.message || "AI generation failed.", 0, err.buy))
       .finally(() => { btn.disabled = false; btn.innerHTML = original; });
   }
 
@@ -606,7 +616,7 @@
         digTrays.delete(r);
         const tray = roundEl.querySelector(".ai-suggest-tray");
         if (tray) tray.hidden = true;
-        toast(err.message || "Couldn't get suggestions.");
+        toast(err.message || "Couldn't get suggestions.", 0, err.buy);
       });
   }
 
@@ -794,7 +804,7 @@
           save();
           toast(category ? "Generated a “" + category + "” tiebreaker." : "Generated a tiebreaker.");
         })
-        .catch(err => toast(err.message || "Tiebreaker generation failed."))
+        .catch(err => toast(err.message || "Tiebreaker generation failed.", 0, err.buy))
         .finally(() => { btn.disabled = false; btn.innerHTML = original; });
     });
   }
