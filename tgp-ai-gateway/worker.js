@@ -10,6 +10,7 @@
 // 3. Settings -> Variables and Secrets -> add:
 //      Name: LS_API_KEY          Value: your LemonSqueezy API key
 //      Name: ANTHROPIC_API_KEY   Value: your Anthropic API key
+//    Optional: LS_STORE_ID and MONTHLY_CREDIT_LIMIT override the values below.
 // 4. In LemonSqueezy: create a ONE-TIME product with License Keys ENABLED,
 //    and put the credit count in its NAME, e.g. "Trivia Show Maker - 50 AI
 //    Credits". The Worker reads that number as the pack size — no variant ID
@@ -77,6 +78,20 @@ const TIER_CAPS = {
 // insensitive; matches any of these phrases anywhere in the name.
 const SUBSCRIPTION_NAME_HINTS = ['per month', '/mo', 'monthly', 'subscription'];
 
+// Whose licence keys may spend credits (1 Jan 2027). LemonSqueezy's validate call
+// answers "valid" for an active key from ANY seller's store, so the key's own
+// store has to be checked here. Not a secret: it is the store number shown in
+// LemonSqueezy under Settings -> Stores. LS_STORE_ID (Worker variable) overrides
+// it if the store ever changes.
+const STORE_ID = '359316';
+
+// Safety stop on the AI bill: credits that all keys together may spend in one
+// calendar month (UTC). MONTHLY_CREDIT_LIMIT (Worker variable) overrides it.
+// It sits far above normal use; at 2 credits a round this is 2,500 rounds.
+const MONTHLY_CREDIT_LIMIT = 5000;
+
+const WRONG_KEY = "This license key isn't for Trivia Show Maker credits. Check the email from your credit pack order.";
+
 const MODEL = 'claude-haiku-4-5-20251001';
 const MAX_QUESTIONS_PER_CALL = 10;
 const GENERATE_COST = 2;
@@ -85,7 +100,20 @@ const TIEBREAKER_COST = 1;
 
 function getAllowedOrigin(request) {
   const origin = request.headers.get('Origin') || '';
-  return ALLOWED_ORIGINS.find(o => origin.startsWith(o)) || ALLOWED_ORIGINS[0];
+  return ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+}
+
+// True only for a credit pack sold by our own store. No store id on the answer
+// counts as a no.
+function isOurCreditPack(meta, env) {
+  const store = String(env.LS_STORE_ID || STORE_ID).trim();
+  return !!meta && String(meta.store_id) === store && !!creditsForLicense(meta);
+}
+
+const monthKey = () => 'month-total:' + new Date().toISOString().slice(0, 7);
+function monthLimit(env) {
+  const n = parseInt(env.MONTHLY_CREDIT_LIMIT, 10);
+  return n > 0 ? n : MONTHLY_CREDIT_LIMIT;
 }
 
 // One persistent balance per license key for a one-time pack — no date
@@ -121,8 +149,10 @@ function isSubscriptionPack(meta) {
 }
 
 // How many credits a license grants. Prefer an explicit TIER_CAPS entry
-// (keyed by numeric variant_id); otherwise read the first number out of the
-// LemonSqueezy variant/product name (e.g. "200 AI Credits" -> 200). Both
+// (keyed by numeric variant_id); otherwise read the number that sits in front of
+// the word "credits" in the product/variant name ("50 Gen Credits", "200 AI
+// Credits", "250 Pro Credits/mo"). Any other number doesn't count, so a key for
+// "Music Bingo - 250 Cards" from the same store is not 250 credits. Both
 // fields are set by the store owner and returned by LemonSqueezy, so a buyer
 // can't forge them. Returns null if no credit amount can be determined
 // (the caller then fails closed).
@@ -130,16 +160,16 @@ function creditsForLicense(meta) {
   if (!meta) return null;
   const variantId = String(meta.variant_id ?? '');
   if (TIER_CAPS[variantId]) return TIER_CAPS[variantId];
-  // Read the first number out of the product name, then the variant name.
+  // Read the credit count out of the product name, then the variant name.
   // Single-variant products often report variant_name as "Default", so the
   // product name — which carries the "50 AI Credits" title — is checked first.
-  const firstNum = (s) => {
-    const m = String(s || '').match(/\d[\d,]*/);
+  const creditNum = (s) => {
+    const m = String(s || '').match(/(\d[\d,]*)\s+(?:[a-z]+\s+)?credits?\b/i);
     if (!m) return null;
-    const n = parseInt(m[0].replace(/,/g, ''), 10);
+    const n = parseInt(m[1].replace(/,/g, ''), 10);
     return n > 0 ? n : null;
   };
-  return firstNum(meta.product_name) ?? firstNum(meta.variant_name);
+  return creditNum(meta.product_name) ?? creditNum(meta.variant_name);
 }
 
 // Shared fail-closed gate for both metered actions: confirms the license
@@ -161,8 +191,8 @@ async function checkLicenseAndReserve(env, license_key, instance_id, cost) {
   const isActive = lsData.valid === true && lsData.license_key?.status === 'active';
   if (!isActive) return { ok: false, error: 'License not active.' };
 
+  if (!isOurCreditPack(lsData.meta, env)) return { ok: false, error: WRONG_KEY };
   const cap = creditsForLicense(lsData.meta);
-  if (!cap) return { ok: false, error: "This license key isn't a valid AI credit pack." };
 
   if (!env.USAGE_KV) return { ok: false, error: 'Credit tracking is not configured on the server.' };
 
@@ -175,6 +205,11 @@ async function checkLicenseAndReserve(env, license_key, instance_id, cost) {
       used, cap,
     };
   }
+  const monthUsed = parseInt((await env.USAGE_KV.get(monthKey())) || '0', 10);
+  if (monthUsed + cost > monthLimit(env)) {
+    console.error('monthly credit limit reached:', monthUsed);
+    return { ok: false, error: 'AI writing is paused for the moment. Your credits are safe, so please email us and we will sort it out.', used, cap };
+  }
   return { ok: true, key, used, cap };
 }
 
@@ -182,6 +217,12 @@ async function commitUsage(env, key, used, cost) {
   const newUsed = used + cost;
   // No TTL — a pack's credits persist until spent.
   await env.USAGE_KV.put(key, String(newUsed));
+  // The month total is a safety stop, not a bill: never fail a paid answer over it.
+  try {
+    const mk = monthKey();
+    const total = parseInt((await env.USAGE_KV.get(mk)) || '0', 10) + cost;
+    await env.USAGE_KV.put(mk, String(total), { expirationTtl: 70 * 86400 });
+  } catch (e) { console.error('month total not saved:', e.message); }
   return newUsed;
 }
 
@@ -311,6 +352,22 @@ export default {
     try {
       // --- ACTIVATE (first use on a device) ---
       if (action === 'activate') {
+        // Look before activating, so a key for something else (a bingo pass, or
+        // another seller's product) is refused without using up a device on it.
+        const look = await fetch('https://api.lemonsqueezy.com/v1/licenses/validate', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${env.LS_API_KEY}`,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({ license_key }),
+        });
+        const seen = await look.json();
+        if (seen.meta && !isOurCreditPack(seen.meta, env)) {
+          return new Response(JSON.stringify({ valid: false, error: WRONG_KEY }), { headers });
+        }
+
         const res = await fetch('https://api.lemonsqueezy.com/v1/licenses/activate', {
           method: 'POST',
           headers: {
@@ -326,6 +383,9 @@ export default {
 
         const data = await res.json();
 
+        if (data.activated && !isOurCreditPack(data.meta, env)) {
+          return new Response(JSON.stringify({ valid: false, error: WRONG_KEY }), { headers });
+        }
         if (data.activated) {
           return new Response(JSON.stringify({
             valid: true,
@@ -352,7 +412,8 @@ export default {
       });
 
       const data = await res.json();
-      const isActive = data.valid === true && data.license_key?.status === 'active';
+      const live = data.valid === true && data.license_key?.status === 'active';
+      const isActive = live && isOurCreditPack(data.meta, env);
 
       let used = null, cap = null;
       const packCap = isActive ? creditsForLicense(data.meta) : null;
@@ -365,7 +426,7 @@ export default {
         valid: isActive,
         status: data.license_key?.status || 'unknown',
         used, cap,
-        error: isActive ? null : (
+        error: isActive ? null : live ? WRONG_KEY : (
           data.license_key?.status === 'inactive'
             ? 'Subscription has been cancelled or expired.'
             : data.error || 'License not valid.'
