@@ -1025,6 +1025,13 @@ that the free Sender plan is nearly full. Addresses move from Resend to Sender
      tiles in order), then `check-tile-structure.js`.
   `add-store-tile.js` centres a new tile's picture only when `sharp` is installed;
   without it, copy the picture's `style` from the same product's tile in c40.
+- **New Year's came off the storefront 1 Jan 2027, One Hit Wonders (p81) leads**
+  (owner's yes that day). `trivia-store.html` and its c1 twin only; p191 stays on
+  sale on c11 and c40. **Valentine's (p135) must not lead any store page before
+  15 Jan 2027** (owner: "give me 2 weeks at least"), which is why p191 still sits
+  first on c40. `add-jsonld.js --write` also rewrote 74 unrelated pages with
+  shortened descriptions, undoing the 30 Dec fuller ones: keep only the listing
+  pages it touched and check out the rest until its description cap is raised.
 - Next sends: "Three parties" Wed 28 Oct, Christmas launch Wed 4 Nov
   (`_content/email-sends/holiday-2026.md`); owner's list in
   `HOLIDAY-SALE-2026.md` section 00.

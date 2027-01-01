@@ -46,13 +46,15 @@ const WRITE = process.argv.includes("--write");
 // in its category. A season goes up with add-store-tile.js <pNN> --pages
 // storefront,store-root and an entry at the front here; it comes down with the
 // same command plus --remove, and its number out of this list.
-//   Now: New Year's Eve (p191) until the night, then Valentine's (p135).
-//   After 31 Dec 2026: drop "191" and take its tile off (it stays on c11, c40).
+//   Now (from 1 Jan 2027, owner's call): One Hit Wonders (p81) leads, because it
+//   sells without a holiday. New Year's Eve (p191) came off and stays on c11, c40.
+//   Valentine's (p135) stays second and must NOT lead before 15 Jan 2027 (owner:
+//   "give me 2 weeks at least").
 //   After 14 Feb 2027: drop "135" and take its tile off (it stays on c34, c40).
 //   Christmas (p42, p103) was up 31 Oct to 30 Dec 2026 (owner, 30 Dec: "we can
 //   sunset Christmas for the year"). To bring it back, see "Christmas came down"
 //   in CLAUDE.md.
-const STOREFRONT = ["191", "135", "112", "130", "131", "155", "147", "101", "168", "166", "165",
+const STOREFRONT = ["81", "135", "112", "130", "131", "155", "147", "101", "168", "166", "165",
                     "127", "162", "108", "128", "49", "123", "176"];
 
 // Smallest to largest, for the foot of the music bingo category.
@@ -81,8 +83,9 @@ const PAGES = [
     // Fools, Mother's Day, Halloween (four), Christmas (p103, p42), and the
     // 6-pack that covers the year at the foot. The 2-packs used to sink to the
     // foot, which put the Valentine's pack second from last in January.
-    // New Year's Eve (p191) leads until the night. After 31 Dec 2026 move "191"
-    // to the end of `order`, after "42".
+    // New Year's Eve (p191) still leads here. On or after 15 Jan 2027 move "191" to
+    // the end of `order`, after "42": before then it would put Valentine's first, and
+    // the owner wants no Valentine's push for two weeks (1 Jan 2027).
     // A season's push is a move to the front, then back to this list:
     //   Christmas:  ["42", "103", "155", ...], with "190" and "175" ahead of them
     //               if they have launched. Was up 26 Oct to 30 Dec 2026.
