@@ -6,8 +6,8 @@
 // Owns three things on each page in that file, and nothing else:
 //   1. the inside of #wsite-com-product-short-description (the dashed
 //      "---------" lists Weebly left behind become one hook and four facts)
-//   2. the lead picture, plus every place the old one was used: thumbnail strip,
-//      share image, listing tiles and the sitemap
+//   2. the lead picture, its thumbnail and the share image (with --tiles, also the
+//      listing tiles and the sitemap)
 //   3. a <!-- fce:story --> section under the product: what the guests get, four
 //      steps for the night, a real sample card
 // It never touches the price, the buy button, the h1 or the tracklist.
@@ -17,6 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const REPO = path.resolve(__dirname, "..");
 const WRITE = process.argv.includes("--write");
+const TILES = process.argv.includes("--tiles");
 const ONLY = process.argv.slice(2).filter((a) => /^p\d+$/.test(a));
 const DATA = JSON.parse(fs.readFileSync(path.join(REPO, "_content/product-stories.json"), "utf8"));
 const UP = "/uploads/4/3/3/6/43362499/";
@@ -76,7 +77,9 @@ for (const pid of Object.keys(DATA).filter((k) => /^p\d+$/.test(k) && (!ONLY.len
     let first = true;
     s = s.replace(/<meta property="og:image" content="[^"]*">\n?/g, () => { if (!first) return ""; first = false; return `<meta property="og:image" content="${SITE}${UP}${n}.jpg">\n`; });
     s = s.replace(/(<meta name="twitter:image" content=")[^"]*/, (_m, a) => `${a}${SITE}${UP}${n}.jpg`);
-    for (const f of [...walk(REPO), path.join(REPO, "sitemap.xml")]) {
+    // Listing tiles (homepage and storefront included) change only with --tiles,
+    // because those pages get their own look and their own yes.
+    for (const f of TILES ? [...walk(REPO), path.join(REPO, "sitemap.xml")] : []) {
       if (f === file) continue;
       const a = fs.readFileSync(f, "utf8"), b = repoint(a);
       if (a !== b) { console.log(`  picture  ${path.relative(REPO, f)}`); if (WRITE) fs.writeFileSync(f, b); }

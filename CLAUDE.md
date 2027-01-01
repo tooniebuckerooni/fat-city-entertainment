@@ -1658,7 +1658,7 @@ around the guests. First batch: St. Patrick's Day, Golden Oldies, Gold Club, the
 music bingo cards page and the "how to run a night" post.
 
 - **`_content/product-stories.json` + `_tools/refresh-product-pages.js`** own the
-  short description, the lead picture (page, tiles, share image, sitemap), the
+  short description, the lead picture (add `--tiles` for listings and sitemap), the
   title and description, and the `<!-- fce:story -->` block. Add a product to the
   JSON, run with `--write`. Price, buy button, h1 and tracklist are never touched.
 - **`_content/pages/musicdoboffbingocards.html` + `_tools/refresh-cards-page.js`**
