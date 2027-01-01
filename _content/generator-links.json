@@ -176,7 +176,7 @@
         "#14213D",
         "#1F3FBF",
         "#FFFFFF",
-        "#FFD447"
+        "#1F3FBF"
       ],
       "utm_content": "human-bingo",
       "note": "Written by _tools/build-play-pages.js."
@@ -223,7 +223,7 @@
         "#14213D",
         "#1F3FBF",
         "#FFFFFF",
-        "#FFD447"
+        "#1F3FBF"
       ],
       "utm_content": "human-bingo",
       "note": "Written by _tools/build-play-pages.js."
@@ -276,7 +276,7 @@
         "#2C0A12",
         "#6E0F22",
         "#FCE7B2",
-        "#E6B450"
+        "#6E0F22"
       ],
       "utm_content": "oscars-bingo",
       "note": "Written by _tools/build-play-pages.js."
@@ -329,7 +329,7 @@
         "#10251C",
         "#10402C",
         "#FFF6D6",
-        "#FFC933"
+        "#10402C"
       ],
       "utm_content": "super-bowl-bingo",
       "note": "Written by _tools/build-play-pages.js."
@@ -376,7 +376,7 @@
         "#10251C",
         "#10402C",
         "#FFF6D6",
-        "#FFC933"
+        "#10402C"
       ],
       "utm_content": "super-bowl-bingo",
       "note": "Written by _tools/build-play-pages.js."

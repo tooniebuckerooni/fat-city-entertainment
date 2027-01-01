@@ -80,7 +80,7 @@ for (const p of pages) {
 const linkFile = path.join(REPO, "_content/generator-links.json");
 const links = JSON.parse(fs.readFileSync(linkFile, "utf8"));
 for (const p of pages) for (const d of p.decks) {
-  const C = p.colours, l = { slug: d.print, name: d.printTitle, title: d.printTitle, squares: d.squares, theme: "custom", colours: [C.bg, C.ink, C.head, C.headInk, C.mark], utm_content: p.campaign, note: "Written by _tools/build-play-pages.js." };
+  const C = p.colours, l = { slug: d.print, name: d.printTitle, title: d.printTitle, squares: d.squares, theme: "custom", colours: [C.bg, C.ink, C.head, C.headInk, C.head], utm_content: p.campaign, note: "Written by _tools/build-play-pages.js." };
   const i = links.links.findIndex((x) => x.slug === l.slug);
   if (i < 0) links.links.push(l); else links.links[i] = l;
 }
