@@ -1037,6 +1037,22 @@ that the free Sender plan is nearly full. Addresses move from Resend to Sender
   (`_content/email-sends/holiday-2026.md`); owner's list in
   `HOLIDAY-SALE-2026.md` section 00.
 
+## Guest bingo pages (`/super-bowl-bingo.html`, `/oscars-bingo.html`, `/human-bingo.html`, Jan 2027)
+- A card each guest plays on their own phone, a full-screen QR code for the host's
+  TV, and a printable set that opens filled in on bingocardgenerator.online.
+  They live here because that site has been held at pages 5 to 10 on Google since
+  Oct 2026, while this one ranks.
+- Sources: `_content/play-pages/<slug>.json` (squares, title) and `<slug>.html`
+  (words). `_tools/build-play-pages.js` explains the build order; run it, then
+  `new-content-page.js --write --only <slug>.html`, `build-generator-links.js
+  --write`, `add-family-strip.js --write`, then `build-play-pages.js --write` again.
+- Event names are used only to describe the event, the games are called "Big Game
+  Bingo" and "Awards Night Bingo" on the card, and each page says it is unofficial.
+  Squares never name a team, film or nominee. Human bingo leaves out age, health,
+  faith, money and relationships.
+- **Every year:** change the date in the first answer on the Super Bowl and Oscars
+  pages and the two date tags in `_content/copy/occasions.html`.
+
 ## Email campaign pages (`/go/<campaign>/`)
 Landing pages for the Sender sends, built by `_tools/build-campaign-pages.js`
 from `_content/campaigns.json`. `/go/halloween/` shipped 28 Aug 2026.

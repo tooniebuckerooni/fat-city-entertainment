@@ -78,4 +78,6 @@ Here's the thing about election night: the week after it, everyone's calendar tu
 
 We've got you there too. Our [Christmas trivia and music bingo](/christmas-trivia-and-music-bingo.html) page has everything for the holiday season in one place.
 
+Hosting another watch party this winter? The same kind of card works for [Super Bowl bingo](/super-bowl-bingo.html) and [Oscars bingo](/oscars-bingo.html).
+
 For the bigger picture on running a great night, read the [trivia night guide](/trivia-night-guide.html), and for everything the card maker can do, the [bingo card generator guide](/bingo-card-generator-guide.html).
