@@ -2856,9 +2856,13 @@ dl.fce-themes dd { margin: 0; font-size: 15px; line-height: 1.55; color: #ece6f7
 .fce-crowds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
 .fce-crowds li { margin: 0; padding: 0; list-style: none; }
 .fce-crowds a { display: block; overflow: hidden; height: 100%; border-radius: 10px; background: #17112c; color: #fff; text-decoration: none; }
-.fce-crowds img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.fce-crowds img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .fce-crowds strong { display: block; padding: 10px 12px 0; font-size: 16px; line-height: 1.25; color: #fff; }
 .fce-crowds span { display: block; padding: 2px 12px 12px; font-size: 14px; line-height: 1.4; color: #cfc6e0; }
+.fce-games { margin-top: 26px; }
+.fce-games li { overflow: hidden; border-radius: 10px; background: #2a2148; }
+.fce-games a { display: inline; overflow: visible; height: auto; border-radius: 0; background: none; color: #f2b84b; text-decoration: underline; }
+.fce-games .fce-games__listen a { margin-right: 10px; }
 .fce-cards ol.fce-steps { margin-top: 16px; }
 .fce-wins { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .fce-wins li { margin: 0; padding: 8px 14px; border-radius: 999px; background: #efe6f6; font-size: 15px; list-style: none; }
@@ -2867,4 +2871,44 @@ dl.fce-themes dd { margin: 0; font-size: 15px; line-height: 1.55; color: #ece6f7
 @media (max-width: 700px) {
   .fce-crowds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fce-cards h1 { font-size: 27px; }
+}
+
+/* bingo hubs: playlist library, print page, older posts, trivia list (see _tools/refresh-bingo-hubs.js) */
+.fce-pl-hero-pic { margin: 14px 0 18px; }
+.fce-pl-hero-pic img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.fce-pl-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 22px; }
+.fce-pl-filter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.fce-pl-filter label { padding: 10px 18px; border-radius: 999px; background: #efe6f6; color: #17112c; font: 700 15px/1.2 "Montserrat", Arial, sans-serif; cursor: pointer; }
+.fce-pl-filter input:checked + label { background: #17112c; color: #fff; }
+.fce-pl-filter input:focus-visible + label { outline: 3px solid #f2b84b; outline-offset: 2px; }
+.fce-pl-page:has(#fce-pl-starter:checked) .fce-pl-card:not(.is-starter), .fce-pl-page:has(#fce-pl-silver:checked) .fce-pl-card:not(.is-silver) { display: none; }
+.fce-pl-grid-all .fce-pl-card img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+.fce-pl-h2 { margin-top: 44px !important; text-align: center; }
+.fce-pl-clubs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 40px; padding: 0; list-style: none; }
+.fce-pl-clubs li { display: flex; flex-direction: column; overflow: hidden; margin: 0; padding: 0 0 18px; border-radius: 12px; background: #17112c; color: #ece6f7; font: 15px/1.5 "Montserrat", Arial, sans-serif; list-style: none; scroll-margin-top: 110px; }
+.fce-pl-clubs img { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+.fce-pl-clubs strong { padding: 14px 16px 2px; font-size: 20px; color: #fff; }
+.fce-pl-clubs b { padding: 10px 16px 0; font-size: 17px; color: #fff; }
+.fce-pl-clubs b a { color: #f2b84b; }
+.fce-pl-clubs span { padding: 4px 16px 0; color: #cfc6e0; }
+.fce-pl-clubs .fce-cta { align-self: flex-start; margin: 16px 16px 0; }
+ol.fce-tips { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: tip; }
+ol.fce-tips li { counter-increment: tip; position: relative; margin: 0; padding: 12px 0 12px 54px; border-top: 1px solid #e6deee; font-size: 17px; line-height: 1.5; list-style: none; }
+ol.fce-tips li:first-child { border-top: 0; }
+ol.fce-tips li::before { content: counter(tip); position: absolute; left: 0; top: 12px; width: 36px; height: 36px; border-radius: 50%; background: #17112c; color: #f2b84b; font: 700 18px/36px "Montserrat", Arial, sans-serif; text-align: center; }
+.fce-sheets table { width: 100%; max-width: 520px; margin: 0 0 14px; border-collapse: collapse; font-size: 17px; }
+.fce-sheets th, .fce-sheets td { padding: 10px 12px; border-bottom: 1px solid #e6deee; text-align: left; }
+.fce-sheets thead th { background: #17112c; color: #fff; }
+.fce-makers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 24px; padding: 0; list-style: none; }
+.fce-makers li { margin: 0; padding: 18px; border-radius: 12px; background: #efe6f6; list-style: none; }
+.fce-makers strong { display: block; margin-bottom: 6px; font-size: 19px; color: #17112c; }
+.fce-makers span { display: block; margin-bottom: 10px; font-size: 16px; line-height: 1.5; color: #3b3350; }
+.fce-makers .fce-cta, .fce-makers .fce-cta-secondary { margin: 4px 10px 4px 0; }
+.fce-post { padding-top: 10px; }
+.fce-trivia-top { padding-bottom: 34px; }
+@media (min-width: 701px) { .fce-crowds--list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .fce-pl-clubs, .fce-makers { grid-template-columns: minmax(0, 1fr); }
+  .fce-pl-filter label { padding: 10px 13px; font-size: 14px; }
+  .fce-pl-grid-all { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
 }

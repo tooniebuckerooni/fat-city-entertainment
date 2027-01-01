@@ -3,30 +3,64 @@
   "p136": {
     "title": "St. Patrick's Day Music Bingo: 250 Printable Cards",
     "meta": "Print 250 St. Patrick's Day music bingo cards, press play on the Spotify or Apple Music playlist, and let the room sing. 29 Irish and pub songs, one download.",
-    "lead": { "image": "st-patricks-day-music-bingo", "alt": "St. Patrick's Day music bingo cards marked with green dots beside a pint of stout and two daubers", "old": "music-bingo-st-patricks-day.png" },
+    "lead": {
+      "image": "st-patricks-day-music-bingo",
+      "alt": "St. Patrick's Day music bingo cards marked with green dots beside a pint of stout and two daubers",
+      "old": "music-bingo-st-patricks-day.png"
+    },
     "hook": "Irish favorites and beer songs the whole room can shout along to.",
     "intro": "The Wild Rover, Zombie, Galway Girl, I'm Shipping Up To Boston, and 25 more.",
-    "gets": ["<strong>250 different cards</strong>, two to a page on regular letter paper", "<strong>Song titles in the squares</strong>, so everybody can play", "<strong>A call sheet</strong> to check the winner in seconds", "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"],
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"
+    ],
     "spotify": "https://open.spotify.com/playlist/3ZBCpbliKeGqXUQLvlTfHv",
     "story": {
       "h": "Nobody has to know the answer",
-      "p": ["Trivia rewards the know-it-alls. Here your guests hear a song, find the title and mark it. That's the whole game, so the quiet table plays too."],
+      "p": [
+        "Trivia rewards the know-it-alls. Here your guests hear a song, find the title and mark it. That's the whole game, so the quiet table plays too."
+      ],
       "dated": "March 17 is a Wednesday in 2027. Give people a reason to come out on a weeknight.",
-      "sample": { "image": "music-bingo-st-patricks-day-sample-cards-full.png", "w": 930, "h": 463, "alt": "Two St. Patrick's Day music bingo cards from the pack, with song titles in every square", "cap": "Two of the 250 cards, as they print." }
+      "sample": {
+        "image": "music-bingo-st-patricks-day-sample-cards-full.png",
+        "w": 930,
+        "h": 463,
+        "alt": "Two St. Patrick's Day music bingo cards from the pack, with song titles in every square",
+        "cap": "Two of the 250 cards, as they print."
+      }
     }
   },
   "p62": {
     "title": "Golden Oldies Music Bingo: 250 Printable Cards",
     "meta": "Golden Oldies music bingo for any age: 250 printable cards with artists or song titles in the squares, a call sheet, and Spotify and Apple Music playlists.",
-    "lead": { "image": "golden-oldies-music-bingo", "alt": "Golden Oldies music bingo cards marked with red dots beside vinyl records on a checkered diner floor", "old": "music-bingo-golden-oldies.jpeg" },
+    "lead": {
+      "image": "golden-oldies-music-bingo",
+      "alt": "Golden Oldies music bingo cards marked with red dots beside vinyl records on a checkered diner floor",
+      "old": "music-bingo-golden-oldies.jpeg"
+    },
     "hook": "Elvis, doo-wop, surf and soul. Songs every generation at the table can sing.",
     "intro": "Jailhouse Rock, My Girl, La Bamba, Stand By Me, Lollipop, and 28 more.",
-    "gets": ["<strong>250 different cards</strong>, two to a page on regular letter paper", "<strong>Two versions</strong>: artists in the squares, or song titles", "<strong>A call sheet</strong> to check the winner in seconds", "<strong>The playlist</strong>, 33 songs, ready on Spotify and Apple Music"],
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 33 songs, ready on Spotify and Apple Music"
+    ],
     "spotify": "https://open.spotify.com/playlist/2706dBDwenPUgqGXZYodWu",
     "story": {
       "h": "Pick how hard they have to think",
-      "p": ["Artist cards get the table arguing over who sang it. Title cards let everyone in, grandkids included. Both versions are in the download, so you can play one after the other."],
-      "sample": { "image": "music-bingo-golden-oldies-sample-cards-full.png", "w": 1056, "h": 536, "alt": "Two Golden Oldies music bingo cards from the pack, with artist names in every square", "cap": "Two cards from the artist version, as they print." }
+      "p": [
+        "Artist cards get the table arguing over who sang it. Title cards let everyone in, grandkids included. Both versions are in the download, so you can play one after the other."
+      ],
+      "sample": {
+        "image": "music-bingo-golden-oldies-sample-cards-full.png",
+        "w": 1056,
+        "h": 536,
+        "alt": "Two Golden Oldies music bingo cards from the pack, with artist names in every square",
+        "cap": "Two cards from the artist version, as they print."
+      }
     }
   },
   "p112": {
@@ -34,14 +68,2526 @@
     "meta": "Fifty music bingo games in one download: 250 cards, a call sheet and a playlist for each. A new night every week for almost a year, for one payment.",
     "hook": "A new music bingo night every week for almost a year.",
     "intro": "All 50 games, one payment, and the files are yours to keep and reuse.",
-    "gets": ["<strong>50 complete games</strong>, each with 250 cards, a call sheet and its playlists", "<strong>A night for every crowd</strong>: five decades, movies, TV, country, Motown, disco, and the holidays", "<strong>The Music Bingo Handbook</strong> ebook, the step-by-step guide to running the night", "<strong>1 year free</strong> of <a href=\"https://bingocardgenerator.online/\" target=\"_blank\" rel=\"noopener\">Bingo Card Generator 2.0</a>, to make your own"],
+    "gets": [
+      "<strong>50 complete games</strong>, each with 250 cards, a call sheet and its playlists",
+      "<strong>A night for every crowd</strong>: five decades, movies, TV, country, Motown, disco, and the holidays",
+      "<strong>The Music Bingo Handbook</strong> ebook, the step-by-step guide to running the night",
+      "<strong>1 year free</strong> of <a href=\"https://bingocardgenerator.online/\" target=\"_blank\" rel=\"noopener\">Bingo Card Generator 2.0</a>, to make your own"
+    ],
     "listen": "<a href=\"/goldclubplaylists.html\">Hear all 50 playlists</a> before you buy.",
     "story": {
-      "picture": { "image": "music-bingo-gold-club-50-games", "alt": "A gold record reading 50 games in front of a wall of music bingo game covers from the Fat City store" },
+      "picture": {
+        "image": "music-bingo-gold-club-50-games",
+        "alt": "A gold record reading 50 games in front of a wall of music bingo game covers from the Fat City store"
+      },
       "h": "Your regulars notice repeats",
-      "p": ["One week it's The 80s. Then it's Motown, Movie Soundtracks, Disco, and Road Trip. Each one is a fresh reason to text a friend and come back."],
+      "p": [
+        "One week it's The 80s. Then it's Motown, Movie Soundtracks, Disco, and Road Trip. Each one is a fresh reason to text a friend and come back."
+      ],
       "math": "That works out to <strong>{per}</strong> a game. One at a time, they're {single} each.",
-      "themes": [["Decades", "Golden Oldies, The 60s, The 70s, The 80s, The 90s, The 2000s"], ["Sing-alongs", "Hair Bands, Motown, Disco, 90s R&amp;B, Rowdy Country, One Hit Wonders"], ["Screen nights", "Movie Soundtracks, TV Themes, Cartoons, Video Games"], ["Brain teasers", "Anagrams, Antonyms, Acronyms, Nicknames"], ["Holidays", "St. Patrick's Day, April Fool's Day, Halloween, Christmas"]]
+      "themes": [
+        [
+          "Decades",
+          "Golden Oldies, The 60s, The 70s, The 80s, The 90s, The 2000s"
+        ],
+        [
+          "Sing-alongs",
+          "Hair Bands, Motown, Disco, 90s R&amp;B, Rowdy Country, One Hit Wonders"
+        ],
+        [
+          "Screen nights",
+          "Movie Soundtracks, TV Themes, Cartoons, Video Games"
+        ],
+        [
+          "Brain teasers",
+          "Anagrams, Antonyms, Acronyms, Nicknames"
+        ],
+        [
+          "Holidays",
+          "St. Patrick's Day, April Fool's Day, Halloween, Christmas"
+        ]
+      ]
+    }
+  },
+  "p160": {
+    "title": "90s R&B Music Bingo: 250 Printable Cards",
+    "meta": "The slow jams and the dance floor fillers, in one night. 250 printable cards, a call sheet, and a 43-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "90s-rnb-music-bingo",
+      "alt": "90s R&B music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-90s-rnb.png"
+    },
+    "hook": "The slow jams and the dance floor fillers, in one night.",
+    "intro": "No Scrubs, This Is How We Do It, Motownphilly, Say My Name, Return of the Mack, and 38 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 43 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/3GS3A7phzhJbR60q4XA2gp",
+    "apple": "https://music.apple.com/ca/playlist/music-bingo-90s-r-b/pl.u-JPAZZNJtLmaY387",
+    "story": {
+      "h": "Somebody will hit the high notes",
+      "p": [
+        "Your guests know every word of these, and they'll prove it. Play the artist cards first, then hand out the song title cards for round two."
+      ],
+      "sample": {
+        "image": "90s-rnb-music-bingo-sample-cards.png",
+        "w": 1056,
+        "h": 573,
+        "alt": "Two 90s R&B music bingo cards with artists or song titles",
+        "cap": "Two example cards, with squares from this game."
+      }
+    }
+  },
+  "p63": {
+    "title": "Hair Bands Music Bingo: 250 Printable Cards",
+    "meta": "Big hair, big choruses, and a whole room playing air guitar. 250 printable cards, a call sheet, and a 31-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "hair-bands-music-bingo",
+      "alt": "Hair Bands music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-hair-bands.jpeg"
+    },
+    "hook": "Big hair, big choruses, and a whole room playing air guitar.",
+    "intro": "Livin' On A Prayer, Cherry Pie, Here I Go Again, Sweet Child O' Mine, The Final Countdown, and 26 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 31 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/3RtVN7kUqxFoh009d61dR5",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-hair-bands/pl.u-9N9L2yyT1jV9LWR",
+    "story": {
+      "h": "It gets loud, in a good way",
+      "p": [
+        "One chorus and the table next to you is standing. Dare people to dress for it and give a prize for the best wig."
+      ],
+      "sample": {
+        "image": "music-bingo-hair-bands-sample-cards-full.png",
+        "w": 1056,
+        "h": 536,
+        "alt": "Two Hair Bands music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p113": {
+    "title": "The 90s Music Bingo: 250 Printable Cards",
+    "meta": "Flannel, grunge, and every one-week crush on the radio. 250 printable cards, a call sheet, and a 30-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "the-90s-music-bingo",
+      "alt": "The 90s music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-the-90s.jpeg"
+    },
+    "hook": "Flannel, grunge, and every one-week crush on the radio.",
+    "intro": "Black Hole Sun, Mr. Jones, Just A Girl, Zombie, Under the Bridge, and 25 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 30 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/2gna2QV3Wi8DjSUC5ljMPt",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-the-90s/pl.u-e98lkMpca2oxBEj",
+    "story": {
+      "h": "They were there for this one",
+      "p": [
+        "This is the one for the table that still has a box of CDs at home. Artist cards start the arguments. Title cards let everybody in."
+      ],
+      "sample": {
+        "image": "music-bingo-the-90s-sample-cards-full.png",
+        "w": 1037,
+        "h": 517,
+        "alt": "Two The 90s music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p97": {
+    "title": "Halloween Party Music Bingo: 250 Printable Cards",
+    "meta": "Spooky songs for a room that's already in costume. 250 printable cards with song titles, a call sheet, and a 30-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "halloween-party-music-bingo",
+      "alt": "Halloween Party music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-halloween-party.jpeg"
+    },
+    "hook": "Spooky songs for a room that's already in costume.",
+    "intro": "Thriller, Monster Mash, Ghostbusters, Werewolves of London, I Put a Spell On You, and 25 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 30 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/6g9S4D2NhvMgsBWzho1B3M",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-halloween-party/pl.u-V9D7vKEF3Rmz4No",
+    "story": {
+      "h": "Costumes on, cards out",
+      "p": [
+        "People come dressed up and then stand around. Give them something to do between the photos and the candy. It's more fun than scary."
+      ],
+      "dated": "Halloween is a Sunday in 2027, so the party is likely that weekend. Give people a game when they get there.",
+      "sample": {
+        "image": "halloween-party-music-bingo-sample-cards.png",
+        "w": 1523,
+        "h": 756,
+        "alt": "Two Halloween Party music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p109": {
+    "title": "Body Parts Music Bingo: 250 Printable Cards",
+    "meta": "Every song has a body part in the title. Yes, every one. 250 printable cards with song titles, a call sheet, and a 35-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "body-parts-music-bingo",
+      "alt": "Body Parts music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-body-parts.png"
+    },
+    "hook": "Every song has a body part in the title. Yes, every one.",
+    "intro": "Hips Don't Lie, Footloose, Fat Lip, Hungry Eyes, Hold My Hand, and 30 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 35 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/0L4dflCdSROy2rTX6ktHnl",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-body-parts/pl.u-V9D7vD9F3Rmz4No",
+    "story": {
+      "h": "Half the fun is hearing it",
+      "p": [
+        "Head, hips, hands, hair. Once guests catch on, they start shouting the body part before the chorus. Good clean silly for any crowd."
+      ],
+      "sample": {
+        "image": "music-bingo-body-parts-sample-cards-full.png",
+        "w": 1056,
+        "h": 536,
+        "alt": "Two Body Parts music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p144": {
+    "title": "The 80s Music Bingo: 250 Printable Cards",
+    "meta": "Synths, sing-alongs, and a few brave dance moves. 250 printable cards, a call sheet, and a 35-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "the-80s-music-bingo",
+      "alt": "The 80s music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-the-80s.png"
+    },
+    "hook": "Synths, sing-alongs, and a few brave dance moves.",
+    "intro": "Glory Days, I Won't Back Down, Invisible Touch, Take Me Home Tonight, Rock Me Amadeus, and 30 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 35 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/1yWFWxtdzRxtZvXnVj5mqk",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-the-80s/pl.u-DdANrYdT0jMJzXp",
+    "story": {
+      "h": "Nobody sits this decade out",
+      "p": [
+        "Parents know it from the first time. Their kids know it from the movies. Play artists in round one and song titles in round two."
+      ],
+      "sample": {
+        "image": "music-bingo-the-80s-sample-cards.png",
+        "w": 1037,
+        "h": 520,
+        "alt": "Two The 80s music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p146": {
+    "title": "The 2000s Music Bingo: 250 Printable Cards",
+    "meta": "Flip phones, low-rise jeans, and songs that still fill a floor. 250 printable cards, a call sheet, and a 34-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "the-2000s-music-bingo",
+      "alt": "The 2000s music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-the-2000s.png"
+    },
+    "hook": "Flip phones, low-rise jeans, and songs that still fill a floor.",
+    "intro": "Hot In Herre, Sk8er Boi, SexyBack, Seven Nation Army, Crank That, and 29 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 34 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/7y3St1IgnYa324yC3WGETw",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-the-2000s/pl.u-9N9LX5pI1jV9LWR",
+    "story": {
+      "h": "The group chat will show up",
+      "p": [
+        "This is the one for a younger crowd. If they were in high school for any of it, they'll bring friends."
+      ],
+      "sample": {
+        "image": "music-bingo-the-2000s-sample-cards.png",
+        "w": 1033,
+        "h": 509,
+        "alt": "Two The 2000s music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p115": {
+    "title": "The 70s Music Bingo: 250 Printable Cards",
+    "meta": "Disco, rock and everything you'd hear with the windows down. 250 printable cards, a call sheet, and a 36-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "the-70s-music-bingo",
+      "alt": "The 70s music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-the-70s.jpeg"
+    },
+    "hook": "Disco, rock and everything you'd hear with the windows down.",
+    "intro": "Dancing Queen, Stayin' Alive, Sweet Home Alabama, I Will Survive, Tiny Dancer, and 31 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 36 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/1M6PakwYXFESs9yJ4bFdDr",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-the-70s/pl.u-d2b0kMWtLl30eXN",
+    "story": {
+      "h": "Disco on one side, rock on the other",
+      "p": [
+        "Somebody at the table came for ABBA. Somebody came for AC/DC. Both of them get a turn, so the whole table keeps playing."
+      ],
+      "sample": {
+        "image": "music-bingo-the-70s-sample-cards.png",
+        "w": 502,
+        "h": 512,
+        "alt": "A The 70s music bingo card with artists or song titles",
+        "cap": "One of the 250 cards, as it prints."
+      }
+    }
+  },
+  "p153": {
+    "title": "The 60s Music Bingo: 250 Printable Cards",
+    "meta": "Girl groups, garage rock, and a lot of hand claps. 250 printable cards, a call sheet, and a 38-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "the-60s-music-bingo",
+      "alt": "The 60s music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-the-60s.png"
+    },
+    "hook": "Girl groups, garage rock, and a lot of hand claps.",
+    "intro": "Good Vibrations, Louie Louie, Delilah, My Boyfriend's Back, Spinning Wheel, and 33 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 38 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/3tEzjSsyrJ89WUKygnDcni",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-the-60s/pl.u-V9D7mPkS3Rmz4No",
+    "story": {
+      "h": "Go-go boots optional",
+      "p": [
+        "A favorite where three generations sit at one table. Grandma wins this one, and she knows it."
+      ],
+      "sample": {
+        "image": "music-bingo-the-60s.png",
+        "w": 1035,
+        "h": 518,
+        "alt": "Two The 60s music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p92": {
+    "title": "Food Fight Music Bingo: 250 Printable Cards",
+    "meta": "Every song has something to eat in the title. 250 printable cards with song titles, a call sheet, and a 28-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "food-fight-music-bingo",
+      "alt": "Food Fight music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-food-fight.jpeg"
+    },
+    "hook": "Every song has something to eat in the title.",
+    "intro": "Cherry Pie, American Pie, Chicken Fried, Peaches, Day-O, and 23 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 28 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/1rJTAR6k7fFYNyuRJtf0SB",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-food-fight/pl.u-mJy8gd8FNbpXW08",
+    "story": {
+      "h": "Play it before the kitchen closes",
+      "p": [
+        "Cherry pie, chop suey, banana pancakes. By round two somebody orders dessert. A natural for a restaurant, a potluck or a staff lunch."
+      ],
+      "sample": {
+        "image": "music-bingo-food-fight-sample-cards-full.png",
+        "w": 1055,
+        "h": 535,
+        "alt": "Two Food Fight music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p138": {
+    "title": "A Bunch of Babies Music Bingo: 250 Printable Cards",
+    "meta": "29 songs, and a baby (or a babe) in every title. 250 printable cards with song titles, a call sheet, and a 29-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "a-bunch-of-babies-music-bingo",
+      "alt": "A Bunch of Babies music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-a-bunch-of-babies.png"
+    },
+    "hook": "29 songs, and a baby (or a babe) in every title.",
+    "intro": "Ice Ice Baby, Baby Got Back, Always Be My Baby, Be My Baby, Baby One More Time, and 24 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/4gzDfPMo0AeykJtHcrz2BK",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-a-bunch-of-babies/pl.u-e98lkNlTa2oxBEj",
+    "story": {
+      "h": "Made for a shower, good anywhere",
+      "p": [
+        "At a baby shower, it's the game people actually want to play. At the bar, it's the one where everybody yells \"baby\" on cue."
+      ],
+      "sample": {
+        "image": "music-bingo-a-bunch-of-babies-sample-cards-full.png",
+        "w": 1519,
+        "h": 755,
+        "alt": "Two A Bunch of Babies music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p132": {
+    "title": "Road Trip! Music Bingo: 250 Printable Cards",
+    "meta": "Cars, highways, and songs you only sing behind the wheel. 250 printable cards, a call sheet, and a 34-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "road-trip-music-bingo",
+      "alt": "Road Trip! music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-road-trip.jpeg"
+    },
+    "hook": "Cars, highways, and songs you only sing behind the wheel.",
+    "intro": "Life is a Highway, Hit the Road Jack, Drive My Car, On The Road Again, Born To Be Wild, and 29 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 34 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/6ACVrzTLyz9R46POiodecS",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-road-trip/pl.u-d2b0kB2FLl30eXN",
+    "story": {
+      "h": "No map needed",
+      "p": [
+        "Every song is about the car or the road, so the clues are easy and the singing is loud. Good for most groups and ages."
+      ],
+      "sample": {
+        "image": "music-bingo-road-trip-sample-cards-full.jpeg",
+        "w": 829,
+        "h": 413,
+        "alt": "Two Road Trip! music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p145": {
+    "title": "Colors Music Bingo: 250 Printable Cards",
+    "meta": "A color in every title, from Yellow Submarine to Back In Black. 250 printable cards, a call sheet, and a 34-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "colors-music-bingo",
+      "alt": "Colors music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-colors.png"
+    },
+    "hook": "A color in every title, from Yellow Submarine to Back In Black.",
+    "intro": "Yellow Submarine, Purple Haze, Brown Eyed Girl, Back In Black, Blue Suede Shoes, and 29 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 34 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/1CXfU0EgK5T7jU0A8UvM1b",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-colors/pl.u-DdANrMeC0jMJzXp",
+    "story": {
+      "h": "Simple enough for kids",
+      "p": [
+        "Guests only have to catch the color. Ask everyone to wear one and you've got a theme night."
+      ],
+      "sample": {
+        "image": "music-bingo-colors-sample-cards.png",
+        "w": 1036,
+        "h": 515,
+        "alt": "Two Colors music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p124": {
+    "title": "Stadium Songs Music Bingo: 250 Printable Cards",
+    "meta": "The ones a whole crowd stomps along to. 250 printable cards with song titles, a call sheet, and a 29-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "stadium-songs-music-bingo",
+      "alt": "Stadium Songs music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-stadium-songs.jpeg"
+    },
+    "hook": "The ones a whole crowd stomps along to.",
+    "intro": "We Will Rock You, Sweet Caroline, Eye of the Tiger, Jump Around, Seven Nation Army, and 24 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/543vHn8MNSHfRd1SocZR0n",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-stadium-songs/pl.u-aZb0kGxu1NkB2rZ",
+    "story": {
+      "h": "Warm up the room before the game",
+      "p": [
+        "Play a round before kickoff or between periods. Your guests already know when to clap."
+      ],
+      "sample": {
+        "image": "music-bingo-stadium-songs-sample-cards-full.png",
+        "w": 1033,
+        "h": 512,
+        "alt": "Two Stadium Songs music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p158": {
+    "title": "Acronyms Music Bingo: 250 Printable Cards",
+    "meta": "The squares only show initials. Your guests work out the rest. 250 printable cards, a call sheet, and a 42-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "acronyms-music-bingo",
+      "alt": "Acronyms music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-acronyms.png"
+    },
+    "hook": "The squares only show initials. Your guests work out the rest.",
+    "intro": "Bulls On Parade, Mr. Blue Sky, Sweet Child O' Mine, Waterfalls, Paper Planes, and 37 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Initials in the squares</strong>, like RHCP and CCR",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 42 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/1yABzyBeHDUCQPz9qPFyTn",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-acronyms/pl.u-76oNlv3svkB5EYa",
+    "story": {
+      "h": "RHCP. MCR. CCR. Go.",
+      "p": [
+        "Guests hear the song, name the band, then hunt for the initials. Tables put their heads together for this one."
+      ],
+      "sample": {
+        "image": "bingo-card-generator-pro-sample-acronyms-card.png",
+        "w": 1187,
+        "h": 591,
+        "alt": "Two Acronyms music bingo cards with band initials",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p102": {
+    "title": "TV Themes 1 Music Bingo: 250 Printable Cards",
+    "meta": "One note and somebody yells the name of the show. 250 printable cards with TV show names, a call sheet, and a 40-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "tv-themes-1-music-bingo",
+      "alt": "TV Themes 1 music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-tv-shows-1.png"
+    },
+    "hook": "One note and somebody yells the name of the show.",
+    "intro": "Seinfeld, The Simpsons, Scooby-Doo, Batman, Doctor Who, and 35 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>TV shows in the squares</strong>, so nobody needs to know music",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 40 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/4sshLzF7RzkKRRytZJj2kA",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-tv-shows/pl.u-aZb0N64t1NkB2rZ",
+    "story": {
+      "h": "Everybody is good at this one",
+      "p": [
+        "You don't have to know music. You only have to have owned a television. Cartoons, sitcoms and prime time, side by side."
+      ],
+      "sample": {
+        "image": "music-bingo-tv-shows-1-sample-cards-full.png",
+        "w": 1056,
+        "h": 536,
+        "alt": "Two TV Themes 1 music bingo cards with TV show names",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p163": {
+    "title": "TV Themes 2 Music Bingo: 250 Printable Cards",
+    "meta": "55 more theme songs, and nobody has to change the channel. 250 printable cards, a call sheet, and a 55-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "tv-themes-2-music-bingo",
+      "alt": "TV Themes 2 music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-tv-shows-2.png"
+    },
+    "hook": "55 more theme songs, and nobody has to change the channel.",
+    "intro": "Gilligan's Island, The Brady Bunch, Stranger Things, Mission: Impossible, Full House, and 50 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>TV shows in the squares</strong>, so nobody needs to know music",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 55 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/7sJpk4tebMm6aaMAzBwINc",
+    "apple": "https://music.apple.com/ca/playlist/music-bingo-tv-themes-2/pl.u-aZb009ru1NkB2rZ",
+    "story": {
+      "h": "The couch experts come out",
+      "p": [
+        "Your regulars loved the first one? Here are 55 more, from black and white to streaming."
+      ],
+      "sample": {
+        "image": "tv-themes-2-music-bingo-sample-cards.png",
+        "w": 1056,
+        "h": 573,
+        "alt": "Two TV Themes 2 music bingo cards with TV show names",
+        "cap": "Two example cards, with squares from this game."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p106": {
+    "title": "Movie Soundtracks 1 Music Bingo: 250 Printable Cards",
+    "meta": "Name the movie the song came from. 250 printable cards with movie titles, a call sheet, and a 29-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "movie-soundtracks-1-music-bingo",
+      "alt": "Movie Soundtracks 1 music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-movie-soundtracks-1.jpeg"
+    },
+    "hook": "Name the movie the song came from.",
+    "intro": "My Heart Will Go On, Danger Zone, Ghostbusters, Lose Yourself, Skyfall, and 24 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Movie titles in the squares</strong>, so guests name the film",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/2FPV7JZslfAiNHF0dx20oH",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-movie-soundtracks/pl.u-mJy8gWPFNbpXW08",
+    "story": {
+      "h": "It's the movie, not the song",
+      "p": [
+        "The squares have film titles in them. Guests hear the song, picture the scene and mark the movie. Film buffs bring their friends to show off."
+      ],
+      "sample": {
+        "image": "music-bingo-movie-soundtracks-1-sample-cards-full.png",
+        "w": 1057,
+        "h": 536,
+        "alt": "Two Movie Soundtracks 1 music bingo cards with movie titles",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p111": {
+    "title": "Girls Vs Boys Music Bingo: 250 Printable Cards",
+    "meta": "Split the room down the middle and let them sing at each other. 250 printable cards, a call sheet, and a 37-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "girls-vs-boys-music-bingo",
+      "alt": "Girls Vs Boys music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-girls-vs-boys.jpeg"
+    },
+    "hook": "Split the room down the middle and let them sing at each other.",
+    "intro": "Girls Just Want To Have Fun, My Girl, Uptown Girl, The Boys Are Back In Town, Jessie's Girl, and 32 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 37 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/3rwud0CXkSRIDP1wFR97go",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-girls-vs-boys/pl.u-V9D7v6GH3Rmz4No",
+    "story": {
+      "h": "Pick a side",
+      "p": [
+        "Girl, boy, man, lady. Every title has one. Put the tables on teams and keep score for the whole night."
+      ],
+      "sample": {
+        "image": "music-bingo-girls-vs-boys-sample-cards-full.png",
+        "w": 1055,
+        "h": 527,
+        "alt": "Two Girls Vs Boys music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p116": {
+    "title": "Anagrams Music Bingo: 250 Printable Cards",
+    "meta": "The artist's name is in the square. The letters are all mixed up. 250 printable cards, a call sheet, and a 32-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "anagrams-music-bingo",
+      "alt": "Anagrams music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-anagrams.jpeg"
+    },
+    "hook": "The artist's name is in the square. The letters are all mixed up.",
+    "intro": "Girls Just Want to Have Fun, Like a Rolling Stone, Walk This Way, Everlong, Superstition, and 27 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Scrambled artist names in the squares</strong>, for a room that likes a puzzle",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 32 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/5c4F7OtYSFqAd3HPGm6cLE",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-anagrams/pl.u-e98lkVlTa2oxBEj",
+    "story": {
+      "h": "Scrambled on purpose",
+      "p": [
+        "Guests name the singer, then unscramble the squares to find them. Save it for the table that thinks bingo is too easy."
+      ],
+      "sample": {
+        "image": "music-bingo-anagrams-sample-card.png",
+        "w": 500,
+        "h": 508,
+        "alt": "A Anagrams music bingo card with scrambled artist names",
+        "cap": "One of the 250 cards, as it prints."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p114": {
+    "title": "Antonyms Music Bingo: 250 Printable Cards",
+    "meta": "The squares show the opposite of the band's name. 250 printable cards, a call sheet, and a 27-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "antonyms-music-bingo",
+      "alt": "Antonyms music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-antonyms.png"
+    },
+    "hook": "The squares show the opposite of the band's name.",
+    "intro": "Seven Nation Army, Roxanne, The Safety Dance, Hotel California, Psycho Killer, and 22 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Backwards band names in the squares</strong>, for a room that likes a puzzle",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 27 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/2sJ9SJqfGjjbLVIAjPjeOc",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-antonyms/pl.u-JPAZE73CLmaY387",
+    "story": {
+      "h": "Think backwards",
+      "p": [
+        "The Police turn into The Criminals. Guests hear the band, flip the name and mark it. Slow, funny and very hard to quit."
+      ],
+      "sample": {
+        "image": "music-bingo-antonyms-sample-cards-full.png",
+        "w": 1039,
+        "h": 522,
+        "alt": "Two Antonyms music bingo cards with the opposite of each band name",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p141": {
+    "title": "Rowdy Country Music Bingo: 250 Printable Cards",
+    "meta": "High energy country, from the 90s to now. 250 printable cards with artists or song titles, a call sheet, and a 36-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "rowdy-country-music-bingo",
+      "alt": "Rowdy Country music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-rowdy-country.png"
+    },
+    "hook": "High energy country, from the 90s to now.",
+    "intro": "Chattahoochee, Redneck Woman, Wagon Wheel, Goodbye Earl, Boot Scootin' Boogie, and 31 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 36 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/1HEsnxT1EpdBd8Jd7bTyKX",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-rowdy-country/pl.u-38oWXL5FYvVkKBR",
+    "story": {
+      "h": "Boots on the floor",
+      "p": [
+        "Two-steppers, line dancers and people who only know the chorus all get a card. It's the easiest country night you'll ever host."
+      ],
+      "sample": {
+        "image": "music-bingo-rowdy-country-sample-cards.png",
+        "w": 1031,
+        "h": 517,
+        "alt": "Two Rowdy Country music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p121": {
+    "title": "Life's A Beach Music Bingo: 250 Printable Cards",
+    "meta": "Sun, sand, and songs that go with a cold drink. 250 printable cards with song titles, a call sheet, and a 30-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "lifes-a-beach-music-bingo",
+      "alt": "Life's A Beach music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-lifes-a-beach.jpeg"
+    },
+    "hook": "Sun, sand, and songs that go with a cold drink.",
+    "intro": "Margaritaville, Kokomo, Surfin' U.S.A., Summer Nights, Itsy Bitsy, and 25 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 30 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/79s15S2LMiFeMOfAnUGtws",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-lifes-a-beach/pl.u-76oNkmNTvkB5EYa",
+    "story": {
+      "h": "Works on a patio, works in February",
+      "p": [
+        "Put it on for a summer patio, or for a winter night when everyone wishes they were somewhere else."
+      ],
+      "sample": {
+        "image": "music-bingo-lifes-a-beach-sample-cards-full.png",
+        "w": 1041,
+        "h": 521,
+        "alt": "Two Life's A Beach music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p143": {
+    "title": "Motown Music Bingo: 250 Printable Cards",
+    "meta": "Detroit soul that gets people out of their chairs. 250 printable cards, a call sheet, and a 32-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "motown-music-bingo",
+      "alt": "Motown music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-motown.png"
+    },
+    "hook": "Detroit soul that gets people out of their chairs.",
+    "intro": "I Want You Back, I Heard It Through The Grapevine, Please Mr. Postman, Superstition, Do You Love Me, and 27 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 32 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/0kbNn8EArybyB0YAaoKYMG",
+    "apple": "https://music.apple.com/ca/playlist/music-bingo-motown/pl.u-V9D77kJI3Rmz4No",
+    "story": {
+      "h": "Good luck sitting still",
+      "p": [
+        "Guests start marking squares and end up dancing. A safe pick for weddings, family parties and any crowd you don't know yet."
+      ],
+      "sample": {
+        "image": "motown-music-bingo-sample-cards.png",
+        "w": 1056,
+        "h": 573,
+        "alt": "Two Motown music bingo cards with artists or song titles",
+        "cap": "Two example cards, with squares from this game."
+      }
+    }
+  },
+  "p159": {
+    "title": "Disco Music Bingo: 250 Printable Cards",
+    "meta": "Dust off the good shoes. It's that kind of night. 250 printable cards, a call sheet, and a 35-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "disco-music-bingo",
+      "alt": "Disco music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-disco.jpeg"
+    },
+    "hook": "Dust off the good shoes. It's that kind of night.",
+    "intro": "Le Freak, We Are Family, Funkytown, Boogie Wonderland, I Will Survive, and 30 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 35 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/2vB2LEDTzeKMvZ37F19vDm",
+    "apple": "https://music.apple.com/ca/playlist/music-bingo-disco/pl.u-aZb0k26u1NkB2rZ",
+    "story": {
+      "h": "Give them room to dance",
+      "p": [
+        "Push a few tables back first. A minute of each song is enough to get a dance floor going between squares."
+      ],
+      "sample": {
+        "image": "disco-music-bingo-sample-cards.png",
+        "w": 1056,
+        "h": 573,
+        "alt": "Two Disco music bingo cards with artists or song titles",
+        "cap": "Two example cards, with squares from this game."
+      }
+    }
+  },
+  "p148": {
+    "title": "Guitar Gods Music Bingo: 250 Printable Cards",
+    "meta": "You'll know the riff before the singer opens their mouth. 250 printable cards, a call sheet, and a 36-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "guitar-gods-music-bingo",
+      "alt": "Guitar Gods music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-guitar-gods.jpeg"
+    },
+    "hook": "You'll know the riff before the singer opens their mouth.",
+    "intro": "Smoke on the Water, Thunderstruck, Sweet Home Alabama, Whole Lotta Love, La Grange, and 31 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 36 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/5XV3QobXzW1iwUp12EdH6C",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-guitar-gods/pl.u-mJy81XBINbpXW08",
+    "story": {
+      "h": "Name it in three notes",
+      "p": [
+        "Most of these start with the guitar, so the fast guessers get to show off. Good for rock fans and for anyone who owns a guitar they don't play."
+      ],
+      "sample": {
+        "image": "music-bingo-guitar-gods-sample-cards.png",
+        "w": 1035,
+        "h": 515,
+        "alt": "Two Guitar Gods music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p167": {
+    "title": "Punk Rock Music Bingo: 250 Printable Cards",
+    "meta": "Three chords, no waiting around. 250 printable cards with song titles, a call sheet, and a 38-song playlist for Spotify.",
+    "lead": {
+      "image": "punk-rock-music-bingo-cards",
+      "alt": "Punk Rock music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "punk-rock-music-bingo.png"
+    },
+    "hook": "Three chords, no waiting around.",
+    "intro": "Blitzkrieg Bop, American Idiot, Rock the Casbah, In Too Deep, Anarchy in the U.K., and 33 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 38 songs, ready on Spotify"
+    ],
+    "spotify": "https://open.spotify.com/playlist/15cE6XVadnlh6iwblxIScl",
+    "story": {
+      "h": "Fast songs, loud tables",
+      "p": [
+        "Old punks and the early 2000s kids finally agree on something. The songs are fast, so the game is too."
+      ],
+      "sample": {
+        "image": "punk-rock-music-bingo-cards-sample-cards.png",
+        "w": 1056,
+        "h": 573,
+        "alt": "Two Punk Rock music bingo cards with song titles",
+        "cap": "Two example cards, with squares from this game."
+      }
+    },
+    "listen": "Listen first on <a href=\"https://open.spotify.com/playlist/15cE6XVadnlh6iwblxIScl\" target=\"_blank\" rel=\"noopener\">Spotify</a>. Use another app? <a href=\"https://www.tunemymusic.com/transfer\" target=\"_blank\" rel=\"noopener\">Tune My Music</a> copies the playlist over.",
+    "gallery": {
+      "from": "music-bingo-golden-oldies-sample-cards",
+      "to": "punk-rock-music-bingo-cards-sample-cards"
+    }
+  },
+  "p110": {
+    "title": "Out Of This World Music Bingo: 250 Printable Cards",
+    "meta": "Rocket men, star songs, and one very famous movie theme. 250 printable cards, a call sheet, and a 29-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "out-of-this-world-music-bingo",
+      "alt": "Out Of This World music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-out-of-this-world.jpeg"
+    },
+    "hook": "Rocket men, star songs, and one very famous movie theme.",
+    "intro": "Rocket Man, Starman, Space Cowboy, Man On The Moon, The Final Countdown, and 24 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/19xrpbwYJzXO5Ce8mYkkMD",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-out-of-this-world/pl.u-9N9L2ads1jV9LWR",
+    "story": {
+      "h": "Cleared for takeoff",
+      "p": [
+        "Some have space in the title. Some hide it in the singer's name, like Bruno Mars. Listen close."
+      ],
+      "sample": {
+        "image": "s240281505130794070_p110_i19_w1058.png",
+        "w": 1058,
+        "h": 540,
+        "alt": "Two Out Of This World music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p95": {
+    "title": "Video Games Music Bingo: 250 Printable Cards",
+    "meta": "The songs your guests know from the other side of a controller. 250 printable cards, a call sheet, and a 30-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "video-games-music-bingo",
+      "alt": "Video Games music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-video-games.jpeg"
+    },
+    "hook": "The songs your guests know from the other side of a controller.",
+    "intro": "Pac-Man, Tetris, Super Mario Bros., The Legend of Zelda, Fortnite, and 25 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Video game names in the squares</strong>",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 30 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/73LW4GPi3f0KeYriI1aTgc",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-video-games/pl.u-JPAZb29FLmaY387",
+    "story": {
+      "h": "Gamers leave the house for this",
+      "p": [
+        "Eight-bit classics next to the big new ones. Parents know Pac-Man. Kids know Fortnite. They need each other to win."
+      ],
+      "sample": {
+        "image": "music-bingo-video-games-sample-cards-full.png",
+        "w": 1055,
+        "h": 538,
+        "alt": "Two Video Games music bingo cards with video game names",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p133": {
+    "title": "Cartoons Music Bingo: 250 Printable Cards",
+    "meta": "Saturday morning, with snacks and a prize at the end. 250 printable cards, a call sheet, and a 37-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "cartoons-music-bingo",
+      "alt": "Cartoons music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-cartoons.jpeg"
+    },
+    "hook": "Saturday morning, with snacks and a prize at the end.",
+    "intro": "Hakuna Matata, Under the Sea, Let It Go, SpongeBob SquarePants, You've Got a Friend in Me, and 32 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Cartoon and movie names in the squares</strong>",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 37 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/5CidbPa4sQevOlKMDNU6QP",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-cartoons/pl.u-d2b0k4BTLl30eXN",
+    "story": {
+      "h": "Kids and grown-ups, same card",
+      "p": [
+        "The little ones know the movies. Their parents know the cereal-and-cartoons years. Everybody sings."
+      ],
+      "sample": {
+        "image": "music-bingo-cartoons-sample-cards-full.png",
+        "w": 932,
+        "h": 466,
+        "alt": "Two Cartoons music bingo cards with cartoon and movie names",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p117": {
+    "title": "Nicknames Music Bingo: 250 Printable Cards",
+    "meta": "Who's The Boss? Who's The King? Your guests have to know. 250 printable cards, a call sheet, and a 25-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "nicknames-music-bingo",
+      "alt": "Nicknames music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-nicknames.jpeg"
+    },
+    "hook": "Who's The Boss? Who's The King? Your guests have to know.",
+    "intro": "Hungry Heart, Suspicious Minds, Billie Jean, Twist And Shout, Piano Man, and 20 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Famous nicknames in the squares</strong>",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 25 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/3DEnWNdDBKm3T8kstugeLc",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-nicknames/pl.u-11zBXP3INAzDv1p",
+    "story": {
+      "h": "Music fans, this is your round",
+      "p": [
+        "The squares hold nicknames: The Boss, The King, The Fab Four. Guests name the singer, then find what the world calls them."
+      ],
+      "sample": {
+        "image": "music-bingo-nicknames-sample-cards-full.png",
+        "w": 885,
+        "h": 440,
+        "alt": "Two Nicknames music bingo cards with artist nicknames",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p129": {
+    "title": "Cover Tunes Music Bingo: 250 Printable Cards",
+    "meta": "Songs you know, sung by somebody else. 250 printable cards with song titles, a call sheet, and a 39-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "cover-tunes-music-bingo",
+      "alt": "Cover Tunes music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-cover-tunes.jpeg"
+    },
+    "hook": "Songs you know, sung by somebody else.",
+    "intro": "Hurt, The Sound of Silence, Smooth Criminal, Mad World, Landslide, and 34 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 39 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/14HY6KRIQiMeZRBNMxx0NE",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-cover-tunes/pl.u-e98lkqjia2oxBEj",
+    "story": {
+      "h": "Better than the original? Discuss",
+      "p": [
+        "The first few seconds throw people off. Then they know the song, and then the argument starts. Let it."
+      ],
+      "sample": {
+        "image": "music-bingo-cover-tunes-sample-cards-full.png",
+        "w": 1033,
+        "h": 516,
+        "alt": "Two Cover Tunes music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p156": {
+    "title": "Numbers Music Bingo: 250 Printable Cards",
+    "meta": "A number in every title, from One to 10,000 Hours. 250 printable cards with song titles, a call sheet, and a 42-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "numbers-music-bingo",
+      "alt": "Numbers music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-numbers.jpeg"
+    },
+    "hook": "A number in every title, from One to 10,000 Hours.",
+    "intro": "99 Problems, 9 to 5, Mambo No. 5, 1999, 867-5309, and 37 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 42 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/6dgnvVvfe5R8jVPx0yoXhm",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-numbers/pl.u-76oNl1BsvkB5EYa",
+    "story": {
+      "h": "It goes all over the place",
+      "p": [
+        "Metallica, Dolly Parton, Taylor Swift and JAY-Z in one game. All anyone has to do is catch the number."
+      ],
+      "sample": {
+        "image": "music-bingo-numbers-sample-cards.png",
+        "w": 882,
+        "h": 484,
+        "alt": "Two Numbers music bingo cards with song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p100": {
+    "title": "Countries Music Bingo: 250 Printable Cards",
+    "meta": "Guess where the artist is from. It's harder than it sounds. 250 printable cards, a call sheet, and a 25-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "countries-music-bingo",
+      "alt": "Countries music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-countries.jpeg"
+    },
+    "hook": "Guess where the artist is from. It's harder than it sounds.",
+    "intro": "Thunderstruck, Dancing Queen, Gangnam Style, Barbie Girl, Zombie, and 20 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Country names in the squares</strong>",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 25 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/72vyGnb0qbSTMqQ00My4q0",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-countries/pl.u-DdAN85oC0jMJzXp",
+    "story": {
+      "h": "Around the world without leaving the table",
+      "p": [
+        "Guests know the song. Do they know it's from Denmark? This one gets tables talking, and most of them guessing."
+      ],
+      "sample": {
+        "image": "music-bingo-countries-sample-cards-full.png",
+        "w": 1056,
+        "h": 535,
+        "alt": "Two Countries music bingo cards with country names",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p122": {
+    "title": "Cities Music Bingo: 250 Printable Cards",
+    "meta": "A tour that runs from Memphis to Istanbul. 250 printable cards with city names, a call sheet, and a 29-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "cities-music-bingo",
+      "alt": "Cities music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-cities.jpeg"
+    },
+    "hook": "A tour that runs from Memphis to Istanbul.",
+    "intro": "Walking in Memphis, Viva Las Vegas, London Calling, Detroit Rock City, Cleveland Rocks, and 24 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>City names in the squares</strong>",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/4zmM7eJaR8tz1VgZz1yHAY",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-cities/pl.u-11zBX8oUNAzDv1p",
+    "story": {
+      "h": "Somebody's hometown is on here",
+      "p": [
+        "The squares are city names. Guests hear the song and mark the place. Ask who's been there and the stories start."
+      ],
+      "sample": {
+        "image": "music-bingo-cities-sample-cards-full.png",
+        "w": 1037,
+        "h": 517,
+        "alt": "Two Cities music bingo cards with city names",
+        "cap": "Two of the 250 cards, as they print."
+      },
+      "mark": "Guests find the answer on their card and dab it."
+    }
+  },
+  "p71": {
+    "title": "Zoo Rock Music Bingo: 250 Printable Cards",
+    "meta": "An animal in every title, and yes, people will howl. 250 printable cards with song titles, a call sheet, and a 34-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "zoo-rock-music-bingo",
+      "alt": "Zoo Rock music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-zoo-rock.jpeg"
+    },
+    "hook": "An animal in every title, and yes, people will howl.",
+    "intro": "Eye of the Tiger, Who Let The Dogs Out, Hound Dog, Crocodile Rock, The Lion Sleeps Tonight, and 29 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 34 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/2AaRgLQzOyhRqJtkTGPGtk",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-zoo-rock/pl.u-V9D7vdac3Rmz4No",
+    "story": {
+      "h": "Expect barking",
+      "p": [
+        "A safe bet for families, schools and anyone who'll make the noise. Offer a small prize for the best one."
+      ],
+      "sample": {
+        "image": "zoo-rock-music-bingo-sample-cards.png",
+        "w": 1056,
+        "h": 573,
+        "alt": "Two Zoo Rock music bingo cards with song titles",
+        "cap": "Two example cards, with squares from this game."
+      }
+    }
+  },
+  "p72": {
+    "title": "Rocker Moms Music Bingo: 250 Printable Cards",
+    "meta": "Every song has a mom in it somewhere. Let her win this time. 250 printable cards, a call sheet, and a 29-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "rocker-moms-music-bingo",
+      "alt": "Rocker Moms music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-rocker-moms.jpeg"
+    },
+    "hook": "Every song has a mom in it somewhere. Let her win this time.",
+    "intro": "Mamma Mia, Stacy's Mom, Mama, I'm Coming Home, Mama Said Knock You Out, Mother, and 24 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: artists in the squares, or song titles",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/07JjGglZllPgP0qKXlYA1W",
+    "apple": "https://itunes.apple.com/us/playlist/music-bingo-rocker-moms/pl.u-mJy8gPRuNbpXW08",
+    "story": {
+      "h": "Give her a night out",
+      "p": [
+        "Brunch is nice. Brunch with a bingo game is the one she tells her friends about. Play it on Mother's Day or any night the moms are out."
+      ],
+      "dated": "Mother's Day is May 9 in 2027.",
+      "sample": {
+        "image": "music-bingo-rocker-moms-sample-cards-full.png",
+        "w": 1055,
+        "h": 538,
+        "alt": "Two Rocker Moms music bingo cards with artists or song titles",
+        "cap": "Two of the 250 cards, as they print."
+      }
+    }
+  },
+  "p149": {
+    "title": "April Fools Music Bingo: 250 Soundalikes Cards",
+    "meta": "Songs that sound just like other songs. That's the joke. 250 printable cards in two versions, a call sheet, and a 38-song playlist for Spotify and Apple Music.",
+    "lead": {
+      "image": "april-fools-music-bingo",
+      "alt": "April Fools music bingo cards and bright bingo daubers beside the game's cover picture",
+      "old": "music-bingo-april-fools-soundalikes.jpeg"
+    },
+    "hook": "Songs that sound just like other songs. That's the joke.",
+    "intro": "Under Pressure, Ice Ice Baby, Ghostbusters, Blurred Lines, Bootylicious, and 33 more.",
+    "gets": [
+      "<strong>250 different cards</strong>, two to a page on regular letter paper",
+      "<strong>Two versions</strong>: April Fools, or Soundalikes for any time of year",
+      "<strong>A call sheet</strong> to check the winner in seconds",
+      "<strong>The playlist</strong>, 38 songs, ready on Spotify and Apple Music"
+    ],
+    "spotify": "https://open.spotify.com/playlist/4BxYvgYmEggnS2de8H0Pjf",
+    "apple": "https://music.apple.com/us/playlist/music-bingo-april-fools-day/pl.u-mJy81qJTNbpXW08",
+    "story": {
+      "h": "Don't mark it too soon",
+      "p": [
+        "It starts like one song and turns out to be another. Guests who rush get fooled. Guests who wait get bingo."
+      ],
+      "dated": "April 1 is a Thursday in 2027.",
+      "sample": {
+        "image": "april-fools-music-bingo-sample-cards.png",
+        "w": 1056,
+        "h": 573,
+        "alt": "Two April Fools music bingo cards in two versions",
+        "cap": "Two example cards, with squares from this game."
+      }
+    }
+  },
+  "p147": {
+    "title": "Decades Music Bingo: 5 Printable Games, 60s to 2000s",
+    "meta": "Five decades of music bingo in one download: the 60s, 70s, 80s, 90s and 2000s. 250 cards, a call sheet and a playlist for each game.",
+    "hook": "Five decades, five different nights, one download.",
+    "intro": "The 60s, The 70s, The 80s, The 90s and The 2000s.",
+    "gets": [
+      "<strong>5 complete games</strong>, each with 250 cards and a call sheet",
+      "<strong>Two versions of every game</strong>: artists in the squares, or song titles",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music"
+    ],
+    "lead": {
+      "image": "decades-music-bingo-5-games",
+      "alt": "Framed covers for the 60s, 70s, 80s, 90s and 2000s music bingo games under a mirror ball, with a sign reading 5 games",
+      "old": "music-bingo-decades-5-pack.jpeg",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "Everybody has a decade",
+      "p": [
+        "Run one a week and you've got five weeks planned. Or play one round from each in a single night and let the room vote for the best."
+      ],
+      "games": [
+        {
+          "name": "The 60s",
+          "href": "/store/p153/the60s.html",
+          "img": "the-60s-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/3tEzjSsyrJ89WUKygnDcni",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-the-60s/pl.u-V9D7mPkS3Rmz4No"
+        },
+        {
+          "name": "The 70s",
+          "href": "/store/p115/the1970s.html",
+          "img": "the-70s-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/1M6PakwYXFESs9yJ4bFdDr",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-the-70s/pl.u-d2b0kMWtLl30eXN"
+        },
+        {
+          "name": "The 80s",
+          "href": "/store/p144/the80s.html",
+          "img": "the-80s-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/1yWFWxtdzRxtZvXnVj5mqk",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-the-80s/pl.u-DdANrYdT0jMJzXp"
+        },
+        {
+          "name": "The 90s",
+          "href": "/store/p113/the90s.html",
+          "img": "the-90s-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/2gna2QV3Wi8DjSUC5ljMPt",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-the-90s/pl.u-e98lkMpca2oxBEj"
+        },
+        {
+          "name": "The 2000s",
+          "href": "/store/p146/the2000s.html",
+          "img": "the-2000s-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/7y3St1IgnYa324yC3WGETw",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-the-2000s/pl.u-9N9LX5pI1jV9LWR"
+        }
+      ]
+    }
+  },
+  "p155": {
+    "title": "Holidays Music Bingo: 6 Printable Games For The Year",
+    "meta": "Six holiday music bingo games in one download, from St. Patrick's Day to Christmas. 250 cards, a call sheet and a playlist for each one.",
+    "hook": "Six holidays, and the party game is already handled.",
+    "intro": "Valentine's Day, St. Patrick's Day, April Fools, Mother's Day, Halloween and Christmas.",
+    "gets": [
+      "<strong>6 complete games</strong>, each with 250 cards and a call sheet",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music",
+      "<strong>1 month free</strong> of <a href=\"https://bingocardgenerator.online/\" target=\"_blank\" rel=\"noopener\">Bingo Card Generator 2.0</a>, for the nights these don't cover. It renews monthly after that unless you cancel"
+    ],
+    "lead": {
+      "image": "holidays-music-bingo-6-games",
+      "alt": "St. Patrick's Day, Christmas and Halloween music bingo cards with shamrocks, a small lit tree and a carved pumpkin",
+      "old": "music-bingo-holidays-6-pack.jpeg",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "You're ready before the date comes up",
+      "p": [
+        "Nobody wants to plan a party game the week of the party. Print the cards, press play, and go enjoy it with everyone else."
+      ],
+      "games": [
+        {
+          "name": "Valentine's Day",
+          "href": null,
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/3rwud0CXkSRIDP1wFR97go",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-girls-vs-boys/pl.u-V9D7v6GH3Rmz4No"
+        },
+        {
+          "name": "St. Patrick's Day",
+          "href": "/store/p136/stpaddysbingo.html",
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/3ZBCpbliKeGqXUQLvlTfHv",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-st-patricks-day/pl.u-mJy8gE0INbpXW08"
+        },
+        {
+          "name": "April Fools",
+          "href": "/store/p149/aprilsfoolsday.html",
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/4BxYvgYmEggnS2de8H0Pjf",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-april-fools-day/pl.u-mJy81qJTNbpXW08"
+        },
+        {
+          "name": "Mother's Day",
+          "href": "/store/p72/rockermoms.html",
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/07JjGglZllPgP0qKXlYA1W",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-rocker-moms/pl.u-mJy8gPRuNbpXW08"
+        },
+        {
+          "name": "Halloween",
+          "href": "/store/p97/halloweenparty.html",
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/6g9S4D2NhvMgsBWzho1B3M",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-halloween-party/pl.u-V9D7vKEF3Rmz4No"
+        },
+        {
+          "name": "Christmas",
+          "href": "/store/p103/christmasparty.html",
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/77H0Jwrxg5TVjmucJYKWi5",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-christmas-party/pl.u-38oWZyeIYvVkKBR"
+        }
+      ]
+    }
+  },
+  "p108": {
+    "title": "Entertainers Music Bingo: Games, TV and Movies (3-Pack)",
+    "meta": "Three music bingo games for people who'd rather talk about TV: video games, TV themes and movie soundtracks. 250 cards and a playlist for each.",
+    "hook": "Three games for people who'd rather talk about TV.",
+    "intro": "Video Games, TV Themes and Movie Soundtracks.",
+    "gets": [
+      "<strong>3 complete games</strong>, each with 250 cards and a call sheet",
+      "<strong>Names in the squares</strong>, not songs: games, shows and movies",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music"
+    ],
+    "lead": {
+      "image": "entertainers-music-bingo-3-games",
+      "alt": "Framed covers for the Video Games, TV Themes and Movie Soundtracks music bingo games with a clapperboard and gold coins",
+      "old": "music-bingo-entertainers-3-pack.jpeg",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "You don't need to know music",
+      "p": [
+        "Guests hear a theme, think of the game, show or movie, and mark it. It's the easiest pack to hand to a mixed crowd, kids included."
+      ],
+      "games": [
+        {
+          "name": "Video Games",
+          "href": "/store/p95/videogames.html",
+          "img": "video-games-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/73LW4GPi3f0KeYriI1aTgc",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-video-games/pl.u-JPAZb29FLmaY387"
+        },
+        {
+          "name": "TV Themes 1",
+          "href": "/store/p102/tvshows.html",
+          "img": "tv-themes-1-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/4sshLzF7RzkKRRytZJj2kA",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-tv-shows/pl.u-aZb0N64t1NkB2rZ"
+        },
+        {
+          "name": "Movie Soundtracks 1",
+          "href": "/store/p106/moviesoundtracks.html",
+          "img": "movie-soundtracks-1-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/2FPV7JZslfAiNHF0dx20oH",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-movie-soundtracks/pl.u-mJy8gWPFNbpXW08"
+        }
+      ]
+    }
+  },
+  "p127": {
+    "title": "Movie Soundtracks Music Bingo: 3 Printable Games",
+    "meta": "Name the movie from the song. Three music bingo games of film soundtracks in one download, with cards, call sheets and playlists.",
+    "hook": "Three nights of \"wait, what movie is this from?\"",
+    "intro": "Movie Soundtracks 1, 2 and 3.",
+    "gets": [
+      "<strong>3 complete games</strong>, each with up to 200 cards and a call sheet",
+      "<strong>Movie titles in the squares</strong>, so guests name the film",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music"
+    ],
+    "lead": {
+      "image": "movie-soundtracks-music-bingo-3-games",
+      "alt": "Movie Soundtracks music bingo cards beside a lit cinema screen and the numbers 1, 2 and 3",
+      "old": "music-bingo-movie-soundtracks-3-pack.jpeg",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "It's the movie, not the song",
+      "p": [
+        "Play one on a movie night, or run all three over a month. Nobody has to know the singer. They only have to remember the scene."
+      ],
+      "games": [
+        {
+          "name": "Movie Soundtracks 1",
+          "href": "/store/p106/moviesoundtracks.html",
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/2FPV7JZslfAiNHF0dx20oH",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-movie-soundtracks/pl.u-mJy8gWPFNbpXW08"
+        },
+        {
+          "name": "Movie Soundtracks 2",
+          "href": null,
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/2JmgrY6v4fhtrGXp5GJlxw",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-movie-soundtracks-2/pl.u-DdANrX5T0jMJzXp"
+        },
+        {
+          "name": "Movie Soundtracks 3",
+          "href": null,
+          "img": null,
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/0k2PabrDGKULRCNyRrcl9h",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-movie-soundtracks-3/pl.u-9N9LX83C1jV9LWR"
+        }
+      ]
+    }
+  },
+  "p101": {
+    "title": "The Year Was Music Bingo: 1983 to 2022 (5-Pack)",
+    "meta": "Pick a year and play its hits. Five music bingo games from 1983, 1992, 2001, 2009 and 2022, with cards, call sheets and playlists.",
+    "hook": "Pick a year. Play its hits.",
+    "intro": "1983, 1992, 2001, 2009 and 2022.",
+    "gets": [
+      "<strong>5 complete games</strong>, each with up to 250 cards",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music"
+    ],
+    "lead": {
+      "image": "the-year-was-music-bingo-5-games",
+      "alt": "Framed covers reading 1983, 1992, 2001, 2009 and 2022 with a sign reading 5 games",
+      "old": "music-bingo-the-year-was-5-pack.jpeg",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "Where were you that year?",
+      "p": [
+        "A great one for reunions and birthdays. Find the year that matters to the guest of honor and the stories come out on their own."
+      ],
+      "games": [
+        {
+          "name": "1983",
+          "href": null,
+          "img": "the-year-was-1983-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/0AdDrKVmA5HkhYz0PC7rOd",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-the-year-was-1983/pl.u-JPAZEj2tLmaY387"
+        },
+        {
+          "name": "1992",
+          "href": null,
+          "img": "the-year-was-1992-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/3kuG4kGTYC6brcm23Sy6sA",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-the-year-was-1992/pl.u-aZb0kyZu1NkB2rZ"
+        },
+        {
+          "name": "2001",
+          "href": null,
+          "img": "the-year-was-2001-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/2OuBP8AoGBBpi5DfTvcjHx",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-the-year-was-2001/pl.u-11zBX4gTNAzDv1p"
+        },
+        {
+          "name": "2009",
+          "href": null,
+          "img": "the-year-was-2009-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/7vq9Ex1QADtnrqeH5VS1h9",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-the-year-was-2009/pl.u-d2b0kEBtLl30eXN"
+        },
+        {
+          "name": "2022",
+          "href": null,
+          "img": "the-year-was-2022-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/1eZG5DGoNmFNVpSjXNmlU0",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-the-year-was-2022/pl.u-V9D7mBdh3Rmz4No"
+        }
+      ]
+    }
+  },
+  "p162": {
+    "title": "Word Games Music Bingo: Anagrams, Antonyms, Acronyms",
+    "meta": "Three tricky music bingo games in one download. Guests unscramble, flip or decode the artist's name before they can mark it.",
+    "hook": "For the table that says bingo is too easy.",
+    "intro": "Anagrams, Antonyms and Acronyms.",
+    "gets": [
+      "<strong>3 complete games</strong>, each with 250 cards and a call sheet",
+      "<strong>A puzzle in every square</strong>: scrambled, backwards or shortened artist names",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music"
+    ],
+    "lead": {
+      "image": "word-games-music-bingo-3-games",
+      "alt": "Framed covers for the Anagrams, Antonyms and Acronyms music bingo games above letter tiles spelling word games",
+      "old": "word-games-3-pack.png",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "Hear it, then solve it",
+      "p": [
+        "Your guests name the artist, then work out which square is hiding them. Trivia crowds love this one, and it still only takes a marker to play."
+      ],
+      "games": [
+        {
+          "name": "Anagrams",
+          "href": "/store/p116/anagrams.html",
+          "img": "anagrams-music-bingo",
+          "sub": "The letters are mixed up",
+          "spotify": "https://open.spotify.com/playlist/5c4F7OtYSFqAd3HPGm6cLE",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-anagrams/pl.u-e98lkVlTa2oxBEj"
+        },
+        {
+          "name": "Antonyms",
+          "href": "/store/p114/antonyms.html",
+          "img": "antonyms-music-bingo",
+          "sub": "The name is backwards",
+          "spotify": "https://open.spotify.com/playlist/2sJ9SJqfGjjbLVIAjPjeOc",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-antonyms/pl.u-JPAZE73CLmaY387"
+        },
+        {
+          "name": "Acronyms",
+          "href": "/store/p158/acronyms.html",
+          "img": "acronyms-music-bingo",
+          "sub": "Only the initials",
+          "spotify": "https://open.spotify.com/playlist/1yABzyBeHDUCQPz9qPFyTn",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-acronyms/pl.u-76oNlv3svkB5EYa"
+        }
+      ],
+      "mark": "Guests solve the square that matches and dab it."
+    }
+  },
+  "p165": {
+    "title": "Around The World Music Bingo: 4 Printable Games",
+    "meta": "Four travel themed music bingo games in one download: Road Trip, Cities, Countries and Out of This World. 250 cards and a playlist for each.",
+    "hook": "Four trips, and nobody has to pack.",
+    "intro": "Road Trip!, Cities, Countries and Out of This World.",
+    "gets": [
+      "<strong>4 complete games</strong>, each with 250 cards and a call sheet",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music"
+    ],
+    "lead": {
+      "image": "around-the-world-music-bingo-4-games",
+      "alt": "Framed covers for the Road Trip, Cities, Countries and Out of This World music bingo games with a globe and a traffic cone",
+      "old": "around-the-world-and-beyond.png",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "Start in the driveway, end in space",
+      "p": [
+        "Run it as a four week series and call it a tour. Stamp a card for every night your guests show up, and give a prize for the full set."
+      ],
+      "games": [
+        {
+          "name": "Road Trip!",
+          "href": "/store/p132/roadtrip.html",
+          "img": "road-trip-music-bingo",
+          "sub": "Cars and highways",
+          "spotify": "https://open.spotify.com/playlist/6ACVrzTLyz9R46POiodecS",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-road-trip/pl.u-d2b0kB2FLl30eXN"
+        },
+        {
+          "name": "Cities",
+          "href": "/store/p122/cities.html",
+          "img": "cities-music-bingo",
+          "sub": "A city in the squares",
+          "spotify": "https://open.spotify.com/playlist/4zmM7eJaR8tz1VgZz1yHAY",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-cities/pl.u-11zBX8oUNAzDv1p"
+        },
+        {
+          "name": "Countries",
+          "href": "/store/p100/Countries.html",
+          "img": "countries-music-bingo",
+          "sub": "Where the artist is from",
+          "spotify": "https://open.spotify.com/playlist/72vyGnb0qbSTMqQ00My4q0",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-countries/pl.u-DdAN85oC0jMJzXp"
+        },
+        {
+          "name": "Out of This World",
+          "href": "/store/p110/outofthisworld.html",
+          "img": "out-of-this-world-music-bingo",
+          "sub": "Songs about space",
+          "spotify": "https://open.spotify.com/playlist/19xrpbwYJzXO5Ce8mYkkMD",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-out-of-this-world/pl.u-9N9L2ads1jV9LWR"
+        }
+      ]
+    }
+  },
+  "p166": {
+    "title": "Party Starter Music Bingo: 4 Printable Games",
+    "meta": "Four easy, loud music bingo games for a party: Life's A Beach, Stadium Songs, Disco and Food Fight. 250 cards and a playlist for each.",
+    "hook": "Four games for a room that came to have fun.",
+    "intro": "Life's A Beach, Stadium Songs, Disco and Food Fight.",
+    "gets": [
+      "<strong>4 complete games</strong>, each with 250 cards and a call sheet",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music"
+    ],
+    "lead": {
+      "image": "party-starter-music-bingo-4-games",
+      "alt": "Framed covers for the Life's A Beach, Stadium Songs, Disco and Food Fight music bingo games with a beach ball and a basketball",
+      "old": "music-bingo-party-starter-4-pack.jpeg",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "Never hosted before? Start here",
+      "p": [
+        "No puzzles and no hard songs. Everyone knows these, so the room warms up fast and you get to relax too."
+      ],
+      "games": [
+        {
+          "name": "Life's A Beach",
+          "href": "/store/p121/lifesabeach.html",
+          "img": "lifes-a-beach-music-bingo",
+          "sub": "Sun and sand",
+          "spotify": "https://open.spotify.com/playlist/79s15S2LMiFeMOfAnUGtws",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-lifes-a-beach/pl.u-76oNkmNTvkB5EYa"
+        },
+        {
+          "name": "Stadium Songs",
+          "href": "/store/p124/stadiumsongs.html",
+          "img": "stadium-songs-music-bingo",
+          "sub": "The ones you stomp to",
+          "spotify": "https://open.spotify.com/playlist/543vHn8MNSHfRd1SocZR0n",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-stadium-songs/pl.u-aZb0kGxu1NkB2rZ"
+        },
+        {
+          "name": "Disco",
+          "href": "/store/p159/Disco.html",
+          "img": "disco-music-bingo",
+          "sub": "Bring good shoes",
+          "spotify": "https://open.spotify.com/playlist/2vB2LEDTzeKMvZ37F19vDm",
+          "apple": "https://music.apple.com/ca/playlist/music-bingo-disco/pl.u-aZb0k26u1NkB2rZ"
+        },
+        {
+          "name": "Food Fight",
+          "href": "/store/p92/foodfight.html",
+          "img": "food-fight-music-bingo",
+          "sub": "Something to eat in every title",
+          "spotify": "https://open.spotify.com/playlist/1rJTAR6k7fFYNyuRJtf0SB",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-food-fight/pl.u-mJy8gd8FNbpXW08"
+        }
+      ]
+    }
+  },
+  "p168": {
+    "title": "Things In Songs Music Bingo: 5 Printable Games",
+    "meta": "Five music bingo games with something hiding in every title: a color, a body part, a food, an animal or a number. 250 cards for each.",
+    "hook": "What song has a color in it? An animal? A body part?",
+    "intro": "Colors, Body Parts, Food Fight, Zoo Rock and Numbers.",
+    "gets": [
+      "<strong>5 complete games</strong>, each with 250 cards and a call sheet",
+      "<strong>Song titles in the squares</strong>, so everybody can play",
+      "<strong>Every playlist</strong>, ready on Spotify and Apple Music"
+    ],
+    "lead": {
+      "image": "things-in-songs-music-bingo-5-games",
+      "alt": "Framed covers for the Colors, Body Parts, Food Fight, Zoo Rock and Numbers music bingo games with bright daubers",
+      "old": "things-in-songs-5pack.png",
+      "here": true
+    },
+    "listen": "The playlists for each game are further down this page.",
+    "story": {
+      "h": "Kids can win this one",
+      "p": [
+        "Nobody has to know who sang it. They only have to catch the color, the animal or the number as it goes by. Good for schools, families and mixed tables."
+      ],
+      "games": [
+        {
+          "name": "Colors",
+          "href": "/store/p145/colors.html",
+          "img": "colors-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/1CXfU0EgK5T7jU0A8UvM1b",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-colors/pl.u-DdANrMeC0jMJzXp"
+        },
+        {
+          "name": "Body Parts",
+          "href": "/store/p109/bodyparts.html",
+          "img": "body-parts-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/0L4dflCdSROy2rTX6ktHnl",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-body-parts/pl.u-V9D7vD9F3Rmz4No"
+        },
+        {
+          "name": "Food Fight",
+          "href": "/store/p92/foodfight.html",
+          "img": "food-fight-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/1rJTAR6k7fFYNyuRJtf0SB",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-food-fight/pl.u-mJy8gd8FNbpXW08"
+        },
+        {
+          "name": "Zoo Rock",
+          "href": "/store/p71/zoorock.html",
+          "img": "zoo-rock-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/2AaRgLQzOyhRqJtkTGPGtk",
+          "apple": "https://itunes.apple.com/us/playlist/music-bingo-zoo-rock/pl.u-V9D7vdac3Rmz4No"
+        },
+        {
+          "name": "Numbers",
+          "href": "/store/p156/numbers.html",
+          "img": "numbers-music-bingo",
+          "sub": null,
+          "spotify": "https://open.spotify.com/playlist/6dgnvVvfe5R8jVPx0yoXhm",
+          "apple": "https://music.apple.com/us/playlist/music-bingo-numbers/pl.u-76oNl1BsvkB5EYa"
+        }
+      ]
+    }
+  },
+  "p130": {
+    "title": "Music Bingo Silver Club: 25 Games, One Payment",
+    "meta": "25 music bingo games in one download: 250 cards, a call sheet and a playlist for each. Almost six months of weekly nights, for one payment.",
+    "hook": "Almost six months of weekly nights, for one payment.",
+    "intro": "The first 25 games in our collection, and the files are yours to keep and reuse.",
+    "gets": [
+      "<strong>25 complete games</strong>, each with 250 cards, a call sheet and its playlists",
+      "<strong>Played in front of real crowds</strong> before they went in the collection",
+      "<strong>The Music Bingo Handbook</strong> ebook, the step-by-step guide to running the night",
+      "<strong>1 month free</strong> of <a href=\"https://bingocardgenerator.online/\" target=\"_blank\" rel=\"noopener\">Bingo Card Generator 2.0</a>, to make your own. It renews monthly after that unless you cancel"
+    ],
+    "listen": "<a href=\"/goldclubplaylists.html\">Hear the playlists</a> before you buy.",
+    "story": {
+      "h": "Your regulars will have a favorite",
+      "p": [
+        "Start with The 80s. Then One Hit Wonders, then Rowdy Country. By week four people are asking what's next."
+      ],
+      "picture": {
+        "image": "music-bingo-silver-club-25-games",
+        "alt": "A silver record reading 25 games in front of a wall of music bingo game covers"
+      },
+      "themes": [
+        [
+          "Decades",
+          "Golden Oldies, The 70s, The 80s, The 90s, The 2000s"
+        ],
+        [
+          "Sing-alongs",
+          "Hair Bands, Guitar Gods, Rowdy Country, One Hit Wonders, Cover Tunes, Girls Vs Boys"
+        ],
+        [
+          "Screen nights",
+          "TV Themes 1, Movie Soundtracks 1 and 2, Cartoons"
+        ],
+        [
+          "Hidden words",
+          "Body Parts, Food Fight, Zoo Rock, Colors, A Bunch of Babies, Road Trip!, Life's A Beach, Out Of This World"
+        ],
+        [
+          "Brain teasers",
+          "Anagrams, Antonyms"
+        ]
+      ],
+      "count": 25,
+      "cta": "Get all 25 games",
+      "math": "That works out to <strong>{per}</strong> a game. One at a time, they're {single} each."
+    }
+  },
+  "p131": {
+    "title": "Music Bingo Starter Pack: Our 10 Best Sellers (Bronze)",
+    "meta": "Our 10 best-selling music bingo games in one download: 250 cards, a call sheet and a playlist for each, plus the Handbook ebook.",
+    "hook": "Our ten best sellers, in one download.",
+    "intro": "Golden Oldies, The 70s, The 80s, The 90s, TV Themes 1, Movie Soundtracks 1, Life's A Beach, One Hit Wonders 1, Road Trip! and Christmas Party.",
+    "gets": [
+      "<strong>10 complete games</strong>, each with 250 cards, a call sheet and its playlists",
+      "<strong>Picked by sales, not by us</strong>. <a href=\"/triviahostresources/our-top-10-most-popular-music-bingo-games-by-sales-over-2023-and-2024-so-far/\">See the sales numbers</a>",
+      "<strong>The Music Bingo Handbook</strong> ebook, the step-by-step guide to running the night",
+      "<strong>A free Day Pass</strong> for <a href=\"https://bingocardgenerator.online/\" target=\"_blank\" rel=\"noopener\">Bingo Card Generator 2.0</a>, a one-time code with nothing to cancel"
+    ],
+    "listen": "<a href=\"/goldclubplaylists.html\">Hear the playlists</a> before you buy.",
+    "story": {
+      "h": "Ten nights that already work",
+      "p": [
+        "These are the ones other hosts keep buying. Run them in any order, see what your room likes, and build from there."
+      ],
+      "picture": {
+        "image": "music-bingo-bronze-club-10-games",
+        "alt": "A bronze record reading 10 games in front of a wall of music bingo game covers"
+      },
+      "count": 10,
+      "cta": "Get all 10 games",
+      "math": "That works out to <strong>{per}</strong> a game. One at a time, they're {single} each."
+    }
+  },
+  "p169": {
+    "title": "General Knowledge Trivia Night One: Printable Pub Show",
+    "meta": "The gentle one. Perfect for a room that's never played. A printable trivia night with five rounds, 50 questions and a tiebreaker.",
+    "lead": {
+      "image": "the-opener-trivia-night-one",
+      "alt": "Night One: The Opener trivia answer sheet, host packet and pencils beside a glowing sign",
+      "old": "trivia-show-gk-night-one.png"
+    },
+    "hook": "The gentle one. Perfect for a room that's never played.",
+    "intro": "<strong>Night One: The Opener.</strong> Five rounds, 50 questions, about two hours with a break. The rounds are Warm-Up, Around the World, At the Movies, Moments in History and True or False.",
+    "gets": [
+      "<strong>A host packet</strong>: every question in order, with the answers",
+      "<strong>Answer sheets</strong>, one per round, ready to photocopy",
+      "<strong>A score sheet</strong> with room for 12 teams",
+      "<strong>A tiebreaker</strong> for when two tables finish level"
+    ],
+    "listen": "No screen, no projector, no software. If you can print, you can host it.",
+    "story": {
+      "h": "Your first night should feel easy",
+      "p": [
+        "Nobody gets embarrassed on this one. Every table gets a few right early, and that's what brings them back next week."
+      ],
+      "steps": [
+        [
+          "Print",
+          "The host packet, answer sheets and score sheet."
+        ],
+        [
+          "Read it out",
+          "Ten questions a round. Tables write their answers."
+        ],
+        [
+          "Swap and mark",
+          "Tables trade sheets while you read the answers."
+        ],
+        [
+          "Crown a winner",
+          "One round counts double, so nobody is out of it early."
+        ]
+      ]
+    }
+  },
+  "p170": {
+    "title": "General Knowledge Trivia Night Two: Printable Pub Show",
+    "meta": "A bit of everything, plus a sport round for the wings table. A printable trivia night with five rounds, 50 questions and a tiebreaker.",
+    "lead": {
+      "image": "the-regular-trivia-night-two",
+      "alt": "Night Two: The Regular trivia answer sheet, host packet and pencils beside a glowing sign",
+      "old": "trivia-show-gk-night-two.png"
+    },
+    "hook": "A bit of everything, plus a sport round for the wings table.",
+    "intro": "<strong>Night Two: The Regular.</strong> Five rounds, 50 questions, about two hours with a break. The rounds are Warm-Up, Science and Nature, Music, Sport and True or False.",
+    "gets": [
+      "<strong>A host packet</strong>: every question in order, with the answers",
+      "<strong>Answer sheets</strong>, one per round, ready to photocopy",
+      "<strong>A score sheet</strong> with room for 12 teams",
+      "<strong>A tiebreaker</strong> for when two tables finish level"
+    ],
+    "listen": "No screen, no projector, no software. If you can print, you can host it.",
+    "story": {
+      "h": "There's a round for every table",
+      "p": [
+        "The sport round wakes up the people who said they were only there for the food."
+      ],
+      "steps": [
+        [
+          "Print",
+          "The host packet, answer sheets and score sheet."
+        ],
+        [
+          "Read it out",
+          "Ten questions a round. Tables write their answers."
+        ],
+        [
+          "Swap and mark",
+          "Tables trade sheets while you read the answers."
+        ],
+        [
+          "Crown a winner",
+          "One round counts double, so nobody is out of it early."
+        ]
+      ]
+    }
+  },
+  "p171": {
+    "title": "General Knowledge Trivia Night Three: Printable Pub Show",
+    "meta": "Food, TV and words. The night with the most friendly arguing. A printable trivia night with five rounds, 50 questions and a tiebreaker.",
+    "lead": {
+      "image": "the-mixer-trivia-night-three",
+      "alt": "Night Three: The Mixer trivia answer sheet, host packet and pencils beside a glowing sign",
+      "old": "trivia-show-gk-night-three.png"
+    },
+    "hook": "Food, TV and words. The night with the most friendly arguing.",
+    "intro": "<strong>Night Three: The Mixer.</strong> Five rounds, 50 questions, about two hours with a break. The rounds are Warm-Up, Food and Drink, Television, Words and Language and True or False.",
+    "gets": [
+      "<strong>A host packet</strong>: every question in order, with the answers",
+      "<strong>Answer sheets</strong>, one per round, ready to photocopy",
+      "<strong>A score sheet</strong> with room for 12 teams",
+      "<strong>A tiebreaker</strong> for when two tables finish level"
+    ],
+    "listen": "No screen, no projector, no software. If you can print, you can host it.",
+    "story": {
+      "h": "Listen to the tables argue",
+      "p": [
+        "These are the topics everybody has an opinion on, so even the quiet ones pipe up."
+      ],
+      "steps": [
+        [
+          "Print",
+          "The host packet, answer sheets and score sheet."
+        ],
+        [
+          "Read it out",
+          "Ten questions a round. Tables write their answers."
+        ],
+        [
+          "Swap and mark",
+          "Tables trade sheets while you read the answers."
+        ],
+        [
+          "Crown a winner",
+          "One round counts double, so nobody is out of it early."
+        ]
+      ]
+    }
+  },
+  "p172": {
+    "title": "General Knowledge Trivia Night Four: Printable Pub Show",
+    "meta": "Full of things your guests are sure they know. They don't. A printable trivia night with five rounds, 50 questions and a tiebreaker.",
+    "lead": {
+      "image": "the-curveball-trivia-night-four",
+      "alt": "Night Four: The Curveball trivia answer sheet, host packet and pencils beside a glowing sign",
+      "old": "trivia-show-gk-night-four.png"
+    },
+    "hook": "Full of things your guests are sure they know. They don't.",
+    "intro": "<strong>Night Four: The Curveball.</strong> Five rounds, 50 questions, about two hours with a break. The rounds are Warm-Up, Firsts and Inventions, Famous Faces, Landmarks and Places and True or False.",
+    "gets": [
+      "<strong>A host packet</strong>: every question in order, with the answers",
+      "<strong>Answer sheets</strong>, one per round, ready to photocopy",
+      "<strong>A score sheet</strong> with room for 12 teams",
+      "<strong>A tiebreaker</strong> for when two tables finish level"
+    ],
+    "listen": "No screen, no projector, no software. If you can print, you can host it.",
+    "story": {
+      "h": "The confident table goes quiet",
+      "p": [
+        "The Firsts and Inventions round catches people out. You'll hear the groans when you read the answers."
+      ],
+      "steps": [
+        [
+          "Print",
+          "The host packet, answer sheets and score sheet."
+        ],
+        [
+          "Read it out",
+          "Ten questions a round. Tables write their answers."
+        ],
+        [
+          "Swap and mark",
+          "Tables trade sheets while you read the answers."
+        ],
+        [
+          "Crown a winner",
+          "One round counts double, so nobody is out of it early."
+        ]
+      ]
+    }
+  },
+  "p173": {
+    "title": "General Knowledge Trivia Night Five: Printable Pub Show",
+    "meta": "The hardest of the five, for regulars who want a real fight. A printable trivia night with five rounds, 50 questions and a tiebreaker.",
+    "lead": {
+      "image": "the-decider-trivia-night-five",
+      "alt": "Night Five: The Decider trivia answer sheet, host packet and pencils beside a glowing sign",
+      "old": "trivia-show-gk-night-five.png"
+    },
+    "hook": "The hardest of the five, for regulars who want a real fight.",
+    "intro": "<strong>Night Five: The Decider.</strong> Five rounds, 50 questions, about two hours with a break. The rounds are Warm-Up, The Animal Kingdom, Numbers and Dates, Art and Literature and True or False.",
+    "gets": [
+      "<strong>A host packet</strong>: every question in order, with the answers",
+      "<strong>Answer sheets</strong>, one per round, ready to photocopy",
+      "<strong>A score sheet</strong> with room for 12 teams",
+      "<strong>A tiebreaker</strong> for when two tables finish level"
+    ],
+    "listen": "No screen, no projector, no software. If you can print, you can host it.",
+    "story": {
+      "h": "Save this one for the regulars",
+      "p": [
+        "Run it once your crowd has played the other four. Winning it means something."
+      ],
+      "steps": [
+        [
+          "Print",
+          "The host packet, answer sheets and score sheet."
+        ],
+        [
+          "Read it out",
+          "Ten questions a round. Tables write their answers."
+        ],
+        [
+          "Swap and mark",
+          "Tables trade sheets while you read the answers."
+        ],
+        [
+          "Crown a winner",
+          "One round counts double, so nobody is out of it early."
+        ]
+      ]
+    }
+  },
+  "p174": {
+    "title": "Halloween Trivia Night: Printable Show, 50 Questions",
+    "meta": "Everyone's already in costume. Give them something to play. A printable trivia night with five rounds, 50 questions and a tiebreaker.",
+    "lead": {
+      "image": "fright-night-halloween-trivia",
+      "alt": "Fright Night trivia answer sheet, host packet and pencils beside a glowing sign",
+      "old": "trivia-show-halloween.png"
+    },
+    "hook": "Everyone's already in costume. Give them something to play.",
+    "intro": "<strong>Fright Night.</strong> Five rounds, 50 questions, about two hours with a break. The rounds are Warm-Up, Monsters and Legends, Horror at the Movies, Traditions and Superstitions and True or False.",
+    "gets": [
+      "<strong>A host packet</strong>: every question in order, with the answers",
+      "<strong>Answer sheets</strong>, one per round, ready to photocopy",
+      "<strong>A score sheet</strong> with room for 12 teams",
+      "<strong>A tiebreaker</strong> for when two tables finish level"
+    ],
+    "listen": "No screen, no projector, no software. If you can print, you can host it.",
+    "story": {
+      "h": "Spooky, not gory",
+      "p": [
+        "It works in a pub, a community hall or a staff party, and nobody has to cover their kid's ears. You can print it that afternoon."
+      ],
+      "steps": [
+        [
+          "Print",
+          "The host packet, answer sheets and score sheet."
+        ],
+        [
+          "Read it out",
+          "Ten questions a round. Tables write their answers."
+        ],
+        [
+          "Swap and mark",
+          "Tables trade sheets while you read the answers."
+        ],
+        [
+          "Crown a winner",
+          "One round counts double, so nobody is out of it early."
+        ]
+      ]
+    }
+  },
+  "p176": {
+    "title": "General Knowledge Trivia 5-Pack: 5 Printable Pub Shows",
+    "meta": "Five complete pub trivia nights in one download. 250 questions, answer sheets and score sheets, and no repeats.",
+    "lead": {
+      "image": "general-knowledge-trivia-5-nights",
+      "alt": "General knowledge trivia answer sheet, host packet, pencils, a buzzer and a bell",
+      "old": "trivia-show-gk-5pack.png"
+    },
+    "hook": "Five weeks of trivia, and you never write a question.",
+    "intro": "The Opener, The Regular, The Mixer, The Curveball and The Decider. 250 questions, and no repeats.",
+    "gets": [
+      "<strong>5 complete nights</strong>, each about two hours with a break",
+      "<strong>A host packet</strong>: every question in order, with the answers",
+      "<strong>Answer sheets</strong>, one per round, ready to photocopy",
+      "<strong>A score sheet</strong> with room for 12 teams"
+    ],
+    "listen": "No screen, no projector, no software. If you can print, you can host it.",
+    "story": {
+      "h": "They get harder as your crowd gets better",
+      "p": [
+        "Night One is gentle. Night Five is a proper fight. Run them in order and your regulars grow into it."
+      ],
+      "steps": [
+        [
+          "Print",
+          "The host packet, answer sheets and score sheet."
+        ],
+        [
+          "Read it out",
+          "Ten questions a round. Tables write their answers."
+        ],
+        [
+          "Swap and mark",
+          "Tables trade sheets while you read the answers."
+        ],
+        [
+          "Crown a winner",
+          "One round counts double, so nobody is out of it early."
+        ]
+      ],
+      "count": 5,
+      "math": "That works out to <strong>{per}</strong> a night. One at a time, they're $11.99 each."
+    }
+  },
+  "p9": {
+    "title": "The Wild West Trivia: Big Screen Game Show",
+    "meta": "A wild west trivia game show for a TV or projector. Five categories, a PowerPoint slideshow, and fun for the whole family.",
+    "lead": {
+      "image": "wild-west-trivia-game-show-tv",
+      "alt": "The Wild West trivia game board on an old TV with two big buzzers",
+      "old": "the-wild-west-trivia-game-show.png"
+    },
+    "hook": "Saddle up. This one's for the whole family.",
+    "intro": "The categories are The Mild West, A Country Tune, Folk Heroes, Name That Cowboy, and \"Hats\" Off To You.",
+    "gets": [
+      "<strong>A PowerPoint slideshow</strong> (.ppsx), ready to play. It needs Microsoft PowerPoint or an equivalent",
+      "<strong>Five categories</strong> on a game board",
+      "<strong>Difficulty 3 out of 5</strong>, tested on real audiences"
+    ],
+    "listen": "You'll need a TV or projector.",
+    "story": {
+      "h": "Somebody will show up in a hat",
+      "p": [
+        "It looks like a TV game show because that's how it plays. Teams pick a square, and the room shouts at the screen."
+      ],
+      "steps": [
+        [
+          "Put it on the screen",
+          "Open the slideshow on a TV or projector."
+        ],
+        [
+          "Pick a square",
+          "Teams choose a category and how many points to risk."
+        ],
+        [
+          "Read and reveal",
+          "Click through the question, then the answer."
+        ],
+        [
+          "Final challenge",
+          "One last round decides it."
+        ]
+      ],
+      "sample": {
+        "image": "the-wild-west-trivia-game-show.png",
+        "w": 1014,
+        "h": 640,
+        "alt": "The Wild West trivia game board with five categories",
+        "cap": "The real game board, as your guests see it."
+      }
+    }
+  },
+  "p13": {
+    "title": "Sports Pub Night: The Olympics Trivia Game Show",
+    "meta": "An Olympics trivia game show for a TV or projector, with hidden side games and a final challenge. A great first show to host.",
+    "lead": {
+      "image": "olympics-trivia-game-show-tv",
+      "alt": "The Olympics trivia game board on a TV with two big buzzers and a basketball",
+      "old": "sports-pub-night-the-olympics.png"
+    },
+    "hook": "A great first game show, all about the Olympics.",
+    "intro": "The categories are The Golden Basket, Tennis Anyone?, Olympic Cities, Stadiums and Current Games.",
+    "gets": [
+      "<strong>A PowerPoint slideshow</strong> (.ppsx), ready to play. It needs Microsoft PowerPoint or an equivalent",
+      "<strong>3 hidden side games</strong>",
+      "<strong>A final challenge</strong> called Toss Off"
+    ],
+    "listen": "You'll need a TV or projector.",
+    "story": {
+      "h": "New to hosting? Start here",
+      "p": [
+        "The slideshow keeps you on track, so you can look up and enjoy the room."
+      ],
+      "steps": [
+        [
+          "Put it on the screen",
+          "Open the slideshow on a TV or projector."
+        ],
+        [
+          "Pick a square",
+          "Teams choose a category and how many points to risk."
+        ],
+        [
+          "Read and reveal",
+          "Click through the question, then the answer."
+        ],
+        [
+          "Final challenge",
+          "One last round decides it."
+        ]
+      ],
+      "sample": {
+        "image": "sports-pub-night-the-olympics.png",
+        "w": 502,
+        "h": 315,
+        "alt": "The Olympics trivia game board with five categories",
+        "cap": "The real game board, as your guests see it."
+      }
+    }
+  },
+  "p28": {
+    "title": "Touchdown Trivia: 4 Football Game Shows",
+    "meta": "Four football trivia game shows for a TV or projector, with hidden side games and a final challenge in each one.",
+    "lead": {
+      "image": "touchdown-trivia-4-game-shows-tv",
+      "alt": "Touchdown Trivia on a TV with two big buzzers and a football",
+      "old": "touchdown-trivia-4-pack.jpeg"
+    },
+    "hook": "Four nights of football, for when there's no game on.",
+    "intro": "4 episodes of football trivia in one download.",
+    "gets": [
+      "<strong>4 complete shows</strong>",
+      "<strong>A PowerPoint slideshow</strong> (.ppsx), ready to play. It needs Microsoft PowerPoint or an equivalent",
+      "<strong>3 hidden side games</strong>",
+      "<strong>A final challenge</strong> called Toss Off"
+    ],
+    "listen": "You'll need a TV or projector.",
+    "story": {
+      "h": "Keep the jerseys out all week",
+      "p": [
+        "Run one on a Thursday and your game day crowd has a second reason to come in."
+      ],
+      "steps": [
+        [
+          "Put it on the screen",
+          "Open the slideshow on a TV or projector."
+        ],
+        [
+          "Pick a square",
+          "Teams choose a category and how many points to risk."
+        ],
+        [
+          "Read and reveal",
+          "Click through the question, then the answer."
+        ],
+        [
+          "Final challenge",
+          "One last round decides it."
+        ]
+      ],
+      "count": 4,
+      "math": "That works out to <strong>{per}</strong> a show."
+    }
+  },
+  "p49": {
+    "title": "Trivia Game Show 5-Pack: General Knowledge",
+    "meta": "Five big screen trivia game shows in one download, with hidden side games and a final challenge in each, plus a hosting ebook.",
+    "lead": {
+      "image": "general-knowledge-game-show-5-pack-tv",
+      "alt": "A trivia game board on a TV with two big buzzers and the number 5",
+      "old": "game-show-trivia-5-pack.png"
+    },
+    "hook": "Five game shows for your screen. You just click and read.",
+    "intro": "General knowledge, from easy to tricky (2 to 4 out of 5).",
+    "gets": [
+      "<strong>5 complete shows</strong>",
+      "<strong>A PowerPoint slideshow</strong> (.ppsx), ready to play. It needs Microsoft PowerPoint or an equivalent",
+      "<strong>Hidden side games and a final challenge</strong> in every one",
+      "<strong>A bonus ebook</strong>: How to Start a Successful Trivia Night"
+    ],
+    "listen": "You'll need a TV or projector.",
+    "story": {
+      "h": "It feels like being on TV",
+      "p": [
+        "Teams pick a square and risk their points. There's always one table that goes for the 5000."
+      ],
+      "steps": [
+        [
+          "Put it on the screen",
+          "Open the slideshow on a TV or projector."
+        ],
+        [
+          "Pick a square",
+          "Teams choose a category and how many points to risk."
+        ],
+        [
+          "Read and reveal",
+          "Click through the question, then the answer."
+        ],
+        [
+          "Final challenge",
+          "One last round decides it."
+        ]
+      ],
+      "sample": {
+        "image": "game-show-trivia-5-pack.png",
+        "w": 613,
+        "h": 384,
+        "alt": "A general knowledge trivia game board with five categories",
+        "cap": "The real game board, as your guests see it."
+      },
+      "count": 5,
+      "math": "That works out to <strong>{per}</strong> a show."
+    }
+  },
+  "p53": {
+    "title": "St. Patrick's Day Trivia: Game Shows Plus Music Bingo",
+    "meta": "St. Patrick's Day trivia for your big screen, with music bingo cards included. One download for the whole night.",
+    "lead": {
+      "image": "st-patricks-day-trivia-game-show-tv",
+      "alt": "The St. Patrick's Day trivia game board on a TV with buzzers, gold coins and a shamrock",
+      "old": "st-patricks-day-trivia-2-pack.png"
+    },
+    "hook": "Trivia first, then music bingo. That's your whole March 17.",
+    "intro": "The categories include Just My Luck, It's Not Easy Being Green, Irish Roots, Name That Whiskey and Hot Potato.",
+    "gets": [
+      "<strong>A PowerPoint slideshow</strong> (.ppsx), ready to play. It needs Microsoft PowerPoint or an equivalent",
+      "<strong>St. Patrick's Day Music Bingo</strong> cards, ready to print"
+    ],
+    "listen": "Hear the bingo playlist on <a href=\"https://open.spotify.com/playlist/3ZBCpbliKeGqXUQLvlTfHv\" target=\"_blank\" rel=\"noopener\">Spotify</a> or <a href=\"https://music.apple.com/us/playlist/music-bingo-st-patricks-day/pl.u-mJy8gE0INbpXW08\" target=\"_blank\" rel=\"noopener\">Apple Music</a>.",
+    "story": {
+      "h": "It isn't only for March",
+      "p": [
+        "Any Irish or beer themed night works. Run the trivia while people order, then hand out the bingo cards when they're warmed up."
+      ],
+      "steps": [
+        [
+          "Put it on the screen",
+          "Open the slideshow on a TV or projector."
+        ],
+        [
+          "Pick a square",
+          "Teams choose a category and how many points to risk."
+        ],
+        [
+          "Read and reveal",
+          "Click through the question, then the answer."
+        ],
+        [
+          "Final challenge",
+          "One last round decides it."
+        ]
+      ],
+      "sample": {
+        "image": "st-patricks-day-trivia-2-pack.png",
+        "w": 542,
+        "h": 339,
+        "alt": "The St. Patrick's Day trivia game board with some squares already played",
+        "cap": "The real game board, as your guests see it."
+      },
+      "dated": "In 2027, St. Patrick's Day is a Wednesday."
+    }
+  },
+  "p123": {
+    "title": "Music Trivia Party: 3 Big Screen Game Shows",
+    "meta": "Three music trivia game shows for a big screen. Up to 10 teams at once, hidden side games and a final challenge in each.",
+    "lead": {
+      "image": "music-trivia-party-3-game-shows-tv",
+      "alt": "The Music Trivia Party game board on a TV with two big buzzers and a record",
+      "old": "music-trivia-party-game-show-3-pack.png"
+    },
+    "hook": "Three music game shows for groups of 3 to 100 and up.",
+    "intro": "Up to 10 teams play at once. One board has The Beatles, The 70s, Instruments, Lyrics and TV Theme Songs.",
+    "gets": [
+      "<strong>3 complete shows</strong>",
+      "<strong>A PowerPoint slideshow</strong> (.ppsx), ready to play. It needs Microsoft PowerPoint or an equivalent",
+      "<strong>Hidden side games and a final challenge</strong> in every one",
+      "<strong>Host notes</strong> you can keep on a second screen"
+    ],
+    "listen": "Hear the playlists: <a href=\"https://open.spotify.com/user/fatcityentertainment/playlist/0Bs4rcDfrfKYVz1pW8qixw\" target=\"_blank\" rel=\"noopener\">MTP 1</a>, <a href=\"https://open.spotify.com/user/fatcityentertainment/playlist/6MupbUmi6cyJ52io7D5iSH\" target=\"_blank\" rel=\"noopener\">MTP 2</a>, <a href=\"https://open.spotify.com/user/fatcityentertainment/playlist/6HXrvYPZB5b5zCkobS3QCF\" target=\"_blank\" rel=\"noopener\">MTP 3</a>.",
+    "story": {
+      "h": "Everyone knows a little about music",
+      "p": [
+        "You play the clip, they shout the answer, and the quiet table turns out to know every guitar solo."
+      ],
+      "steps": [
+        [
+          "Put it on the screen",
+          "Open the slideshow on a TV or projector."
+        ],
+        [
+          "Pick a square",
+          "Teams choose a category and how many points to risk."
+        ],
+        [
+          "Read and reveal",
+          "Click through the question, then the answer."
+        ],
+        [
+          "Final challenge",
+          "One last round decides it."
+        ]
+      ],
+      "sample": {
+        "image": "music-trivia-party-game-show-3-pack.png",
+        "w": 640,
+        "h": 360,
+        "alt": "The Music Trivia Party game board with five categories",
+        "cap": "The real game board, as your guests see it."
+      },
+      "count": 3,
+      "math": "That works out to <strong>{per}</strong> a show."
+    }
+  },
+  "p126": {
+    "title": "Video Game Trivia: 3 Game Shows Plus Music Bingo",
+    "meta": "Three video game trivia shows for a big screen, retro to current, with Video Games Music Bingo cards included free.",
+    "lead": {
+      "image": "video-game-trivia-3-game-shows-tv",
+      "alt": "The Video Games trivia game board on a TV with two big buzzers and gold coins",
+      "old": "video-games-trivia-3-pack.png"
+    },
+    "hook": "Old cartridges to new releases. Gamers finally get their night.",
+    "intro": "The categories include Boss Battles, Open Worlds, Easter Eggs, Infamous Dialogue and Acronyms.",
+    "gets": [
+      "<strong>3 complete shows</strong>",
+      "<strong>A PowerPoint slideshow</strong> (.ppsx), ready to play. It needs Microsoft PowerPoint or an equivalent",
+      "<strong>Hidden side games and a final challenge</strong> in every one",
+      "<strong>Video Games Music Bingo</strong> cards, free with it"
+    ],
+    "listen": "Hear the bingo playlist on <a href=\"https://open.spotify.com/user/fatcityentertainment/playlist/73LW4GPi3f0KeYriI1aTgc\" target=\"_blank\" rel=\"noopener\">Spotify</a> or <a href=\"https://itunes.apple.com/us/playlist/music-bingo-video-games/pl.u-JPAZb29FLmaY387\" target=\"_blank\" rel=\"noopener\">Apple Music</a>.",
+    "story": {
+      "h": "Retro and current, side by side",
+      "p": [
+        "Parents know the old ones and the kids know the new ones, so mixed tables do best."
+      ],
+      "steps": [
+        [
+          "Put it on the screen",
+          "Open the slideshow on a TV or projector."
+        ],
+        [
+          "Pick a square",
+          "Teams choose a category and how many points to risk."
+        ],
+        [
+          "Read and reveal",
+          "Click through the question, then the answer."
+        ],
+        [
+          "Final challenge",
+          "One last round decides it."
+        ]
+      ],
+      "sample": {
+        "image": "video-games-trivia-3-pack.png",
+        "w": 410,
+        "h": 255,
+        "alt": "The Video Games trivia game board with five categories",
+        "cap": "The real game board, as your guests see it."
+      },
+      "count": 3,
+      "math": "That works out to <strong>{per}</strong> a show."
     }
   }
 }

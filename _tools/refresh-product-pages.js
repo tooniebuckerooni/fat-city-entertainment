@@ -46,11 +46,18 @@ const STEPS = [
 ];
 const pic = (image, alt, w, h, cls) => `<picture><source srcset="${UP}${image}.webp" type="image/webp"><img${cls ? ` class="${cls}"` : ""} src="${UP}${image}.jpg" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture>`;
 
+// What's in a bundle: each game with its picture (when it has its own page) and playlists.
+const games = (list) => `\n    <ul class="fce-crowds fce-games">\n      ${list.map((g) => {
+  const name = g.href ? `<a href="${g.href}"><strong>${g.name}</strong></a>` : `<strong>${g.name}</strong>`;
+  const img = g.img ? `<picture><source srcset="${UP}${g.img}-card.webp" type="image/webp"><img src="${UP}${g.img}-card.jpg" width="480" height="320" alt="" loading="lazy" decoding="async"></picture>` : "";
+  return `<li>${img}${name}${g.sub ? `<span>${g.sub}</span>` : ""}<span class="fce-games__listen"><a href="${g.spotify}" target="_blank" rel="noopener">Spotify</a> <a href="${g.apple}" target="_blank" rel="noopener">Apple Music</a></span></li>`;
+}).join("\n      ")}\n    </ul>`;
+
 for (const pid of Object.keys(DATA).filter((k) => /^p\d+$/.test(k) && (!ONLY.length || ONLY.includes(k)))) {
   const d = DATA[pid], file = pagePath(pid);
   let s = fs.readFileSync(file, "utf8"); const before = s;
   const price = (s.match(/itemprop="price" content="([\d.]+)"/) || [])[1];
-  const apple = (s.match(/href="(https:\/\/(?:music|itunes)\.apple\.com\/[^"]+)"/) || [])[1];
+  const apple = d.apple || (s.match(/href="(https:\/\/(?:music|itunes)\.apple\.com\/[^"]+)"/) || [])[1];
 
   // 1. short description
   const listen = d.listen || `Listen first: <a href="${d.spotify}" target="_blank" rel="noopener">Spotify</a> or <a href="${apple}" target="_blank" rel="noopener">Apple Music</a>. Use another app? <a href="https://www.tunemymusic.com/transfer" target="_blank" rel="noopener">Tune My Music</a> copies the playlist over.`;
@@ -58,11 +65,22 @@ for (const pid of Object.keys(DATA).filter((k) => /^p\d+$/.test(k) && (!ONLY.len
   const desc = `<div class="paragraph fce-pitch"><p class="fce-pitch__hook">${d.hook}</p><p>${d.intro}</p><ul>${d.gets.map((g) => `<li>${g}</li>`).join("")}</ul><p>${listen}</p></div>`;
   s = s.replace(/(<div id="wsite-com-product-short-description"[^>]*>)[\s\S]*?<\/div>(\s*<\/div>)/, (_m, a, c) => `${a}\n\t\t\t\t\t\t${desc}${c}`);
 
+  // leftovers: a "moving to our new checkout" note showing beside a working buy button, and two dashed stock lines
+  if (/checkout\/buy\//.test(s)) s = s.replace(/(<p class="ls-pending" style=")(?!display:none;)/, "$1display:none;");
+  s = s.replace("This pack comes with a ready-made Spotify and Apple Music playlists — press play and host.", "This pack comes with ready-made Spotify and Apple Music playlists, so you press play and host.");
+  if (d.gets.some((g) => /ready on Spotify$/.test(g))) s = s.replace("ready-made Spotify and Apple Music playlists, so you press", "a ready-made Spotify playlist, so you press").replace("ready-made Spotify &amp; Apple Music playlists.", "a ready-made Spotify playlist.");
+  s = s.replace("every music bingo game we make &mdash; this one included &mdash; plus", "every music bingo game we make (this one included), plus");
+
+  // a gallery picture that belongs to another game
+  if (d.gallery) s = s.replace(new RegExp(d.gallery.from + "(?:-full|-thumb)?\\.(\\w+)", "g"), (_m, e) => `${d.gallery.to}.${e === "webp" ? "webp" : "png"}`);
+
   // 2. head
   const t = esc(d.title), m = esc(d.meta);
   s = s.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${t}</title>`);
   s = s.replace(/(<meta (?:property="og|name="twitter):title" content=")[^"]*/g, (_m, a) => a + t);
   s = s.replace(/(<meta (?:property="og:|name="twitter:|name=")description" content=")[^"]*/g, (_m, a) => a + m);
+
+  s = s.replace(/("@type": "Product",[\s\S]{0,400}?"description": )"(?:[^"\\]|\\.)*"/, (_m, a) => a + JSON.stringify(d.meta));
 
   // 3. lead picture, everywhere the old one was
   if (d.lead) {
@@ -80,7 +98,7 @@ for (const pid of Object.keys(DATA).filter((k) => /^p\d+$/.test(k) && (!ONLY.len
     // Listing tiles (homepage and storefront included) change only with --tiles,
     // because those pages get their own look and their own yes.
     for (const f of TILES ? [...walk(REPO), path.join(REPO, "sitemap.xml")] : []) {
-      if (f === file) continue;
+      if (f === file || f === path.join(REPO, "index.html") || /goldclubplaylists|christmas|[\\/]store[\\/]p\d+[\\/]/i.test(f)) continue; // homepage has its own owner, Christmas stays as is
       const a = fs.readFileSync(f, "utf8"), b = repoint(a);
       if (a !== b) { console.log(`  picture  ${path.relative(REPO, f)}`); if (WRITE) fs.writeFileSync(f, b); }
     }
@@ -92,10 +110,10 @@ for (const pid of Object.keys(DATA).filter((k) => /^p\d+$/.test(k) && (!ONLY.len
 <section class="fce-story">
   <div class="fce-story__inner">
     ${st.picture ? `<div class="fce-story__pic">${pic(st.picture.image, st.picture.alt, 1080, 720)}</div>\n    ` : ""}<h2>${st.h}</h2>
-    ${st.p.map((p) => `<p>${p}</p>`).join("\n    ")}${st.math ? `\n    <p>${st.math.replace("{per}", "$" + (price / 50).toFixed(2)).replace("{single}", "$" + SINGLE)}</p>` : ""}${st.dated ? `\n    <p class="fce-story__date">${st.dated}</p>` : ""}
+    ${st.p.map((p) => `<p>${p}</p>`).join("\n    ")}${st.math ? `\n    <p>${st.math.replace("{per}", "$" + (price / (st.count || 50)).toFixed(2)).replace("{single}", "$" + SINGLE)}</p>` : ""}${st.dated ? `\n    <p class="fce-story__date">${st.dated}</p>` : ""}
     <ol class="fce-steps">
-      ${STEPS.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("\n      ")}
-    </ol>${st.themes ? `\n    <dl class="fce-themes">\n      ${st.themes.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("\n      ")}\n    </dl>` : ""}${st.sample ? `\n    <figure class="fce-story__sample"><img src="${UP}${st.sample.image}" width="${st.sample.w}" height="${st.sample.h}" alt="${esc(st.sample.alt)}" loading="lazy" decoding="async"><figcaption>${st.sample.cap}</figcaption></figure>` : ""}${st.themes ? `\n    <p class="fce-story__cta"><a class="fce-cta" href="#wsite-com-product-add-to-cart">Get all 50 games</a> <a class="fce-cta-secondary" href="/goldclubplaylists.html">Hear the playlists</a></p>` : ""}
+      ${(st.steps || STEPS).map(([a, b]) => [a, a === "Mark it" && st.mark ? st.mark : b]).map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("\n      ")}
+    </ol>${st.themes ? `\n    <dl class="fce-themes">\n      ${st.themes.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("\n      ")}\n    </dl>` : ""}${st.games ? games(st.games) : ""}${st.sample ? `\n    <figure class="fce-story__sample"><img src="${UP}${st.sample.image}" width="${st.sample.w}" height="${st.sample.h}" alt="${esc(st.sample.alt)}" loading="lazy" decoding="async"><figcaption>${st.sample.cap}</figcaption></figure>` : ""}${st.themes || st.cta ? `\n    <p class="fce-story__cta"><a class="fce-cta" href="#wsite-com-product-add-to-cart">${st.cta || "Get all 50 games"}</a> <a class="fce-cta-secondary" href="/goldclubplaylists.html">Hear the playlists</a></p>` : ""}
   </div>
 </section>
 <!-- /fce:story -->
