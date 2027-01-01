@@ -2804,3 +2804,67 @@ p.fce-reviews-kicker {
 .fce-season--occasions .fce-season-card--text .fce-season-card-line { flex: 0 1 auto; }
 /* The theme header is fixed, so a jump link must stop short of the top. */
 .fce-season--occasions h2[id] { scroll-margin-top: 110px; }
+
+/* Refreshed product and card pages (_tools/refresh-product-pages.js and
+   _tools/refresh-cards-page.js, Jan 2027). Colors come from the music bingo
+   pitch deck: night purple, warm paper, marquee gold. */
+.fce-pitch p { margin: 0 0 12px; }
+.fce-pitch .fce-pitch__hook { margin-bottom: 8px; font-size: 21px; line-height: 1.35; font-weight: 700; color: #1d1733; }
+.fce-pitch.paragraph ul { list-style: none !important; margin: 0 0 14px !important; padding: 0 !important; }
+.fce-pitch.paragraph ul li { position: relative; margin: 0 0 8px !important; padding: 0 0 0 28px !important; list-style: none !important; line-height: 1.5; }
+.fce-pitch.paragraph ul li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #e5175c; opacity: .85; }
+.fce-story { background: #17112c; color: #ece6f7; padding: 0 20px 44px; text-align: left; font-family: "Montserrat", Arial, sans-serif; }
+.fce-story__inner { max-width: 1000px; margin: 0 auto; }
+.fce-story__pic { margin: 0 -20px; }
+.fce-story__pic img { display: block; width: 100%; height: auto; }
+.fce-story h2 { margin: 0; padding: 38px 0 12px; font-size: 30px; line-height: 1.15; font-weight: 700; color: #fff; }
+.fce-story p { max-width: 640px; margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: #ece6f7; }
+.fce-story p strong { color: #f2b84b; }
+.fce-story .fce-story__date { color: #f2b84b; font-weight: 700; }
+.fce-story a { color: #f2b84b; }
+ol.fce-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: step; }
+ol.fce-steps li { counter-increment: step; margin: 0; padding: 16px; border-radius: 10px; background: #2a2148; list-style: none; }
+ol.fce-steps li::before { content: counter(step); display: block; margin-bottom: 6px; font-size: 30px; line-height: 1; font-weight: 700; color: #f2b84b; }
+ol.fce-steps strong { display: block; margin-bottom: 4px; font-size: 18px; color: #fff; }
+ol.fce-steps span { display: block; font-size: 15px; line-height: 1.45; color: #cfc6e0; }
+.fce-story__sample { margin: 28px 0 0; }
+.fce-story__sample img { display: block; width: 100%; height: auto; padding: 12px; box-sizing: border-box; border-radius: 6px; background: #fff; }
+.fce-story__sample figcaption { margin-top: 8px; font-size: 14px; color: #cfc6e0; }
+dl.fce-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px 28px; margin: 30px 0 0; }
+dl.fce-themes dt { margin: 0 0 3px; font-size: 17px; font-weight: 700; color: #f2b84b; }
+dl.fce-themes dd { margin: 0; font-size: 15px; line-height: 1.55; color: #ece6f7; }
+.fce-story__cta { margin: 28px 0 0 !important; }
+.fce-story__cta a { margin: 0 8px 10px 0; }
+.fce-story a.fce-cta { background: #f2b84b; border-color: #f2b84b; color: #17112c !important; }
+.fce-story a.fce-cta:hover { background: #ffd27a; }
+.fce-story a.fce-cta-secondary { background: #f6f1ea; color: #17112c !important; }
+.fce-story a.fce-cta-secondary:hover { background: #fff; }
+@media (max-width: 700px) {
+  ol.fce-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fce-story h2 { font-size: 26px; padding-top: 30px; }
+}
+/* Music bingo cards landing page */
+.fce-cards { font-family: "Montserrat", Arial, sans-serif; text-align: left; color: #2b2540; }
+.fce-cards h1 { margin: 0 0 14px; font-size: 32px; line-height: 1.15; font-weight: 700; color: #17112c; text-align: left; }
+.fce-cards h2 { margin: 38px 0 10px; font-size: 25px; line-height: 1.2; font-weight: 700; color: #17112c; }
+.fce-cards p { margin: 0 0 14px; font-size: 17px; line-height: 1.6; }
+.fce-cards a { color: #a80f3f; }
+.fce-cards__hero { margin: 0 0 18px; }
+.fce-cards__hero img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.fce-cards__lead { font-size: 21px !important; line-height: 1.4 !important; font-weight: 700; color: #17112c; }
+.fce-cards__btns a { margin: 0 8px 10px 0; }
+.fce-crowds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.fce-crowds li { margin: 0; padding: 0; list-style: none; }
+.fce-crowds a { display: block; overflow: hidden; height: 100%; border-radius: 10px; background: #17112c; color: #fff; text-decoration: none; }
+.fce-crowds img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.fce-crowds strong { display: block; padding: 10px 12px 0; font-size: 16px; line-height: 1.25; color: #fff; }
+.fce-crowds span { display: block; padding: 2px 12px 12px; font-size: 14px; line-height: 1.4; color: #cfc6e0; }
+.fce-cards ol.fce-steps { margin-top: 16px; }
+.fce-wins { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.fce-wins li { margin: 0; padding: 8px 14px; border-radius: 999px; background: #efe6f6; font-size: 15px; list-style: none; }
+.fce-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 0; }
+.fce-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+@media (max-width: 700px) {
+  .fce-crowds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fce-cards h1 { font-size: 27px; }
+}

@@ -1,3 +1,5 @@
+> SUPERSEDED Jan 2027: the live page was rewritten in place. Edit the page, do not re-publish this draft.
+
 **Title tag:** How to Run a Music Bingo Night: The Complete Host's Guide
 **Meta description:** Learn how to run a music bingo night that packs the room — setup, timing, prizes, and the mistakes that kill momentum. Free cards included.
 **Target keyword:** how to run a music bingo night

@@ -1651,3 +1651,21 @@ retired on purpose, not lost.
   the orphaned hub, the stale price in prose, the 98-cent saving, the watermark
   that makes an autoload worthless without a pass, and the rule that **a
   seasonal edit's takedown is proved before the thing goes up**.
+
+## Refreshed product pages (Jan 2027)
+Dusty asked for the pitch decks' pictures and words on the product pages, built
+around the guests. First batch: St. Patrick's Day, Golden Oldies, Gold Club, the
+music bingo cards page and the "how to run a night" post.
+
+- **`_content/product-stories.json` + `_tools/refresh-product-pages.js`** own the
+  short description, the lead picture (page, tiles, share image, sitemap), the
+  title and description, and the `<!-- fce:story -->` block. Add a product to the
+  JSON, run with `--write`. Price, buy button, h1 and tracklist are never touched.
+- **`_content/pages/musicdoboffbingocards.html` + `_tools/refresh-cards-page.js`**
+  own the body of that page. Its questions still come from `add-page-copy.js`.
+- The 3D pictures show real cards: the squares are copied from the store's own
+  sample images. Keep it that way, and never show cards a buyer doesn't get yet.
+- `dated` lines name this year's weekday. Check them every January.
+- `add-jsonld.js --write` also rewrites about 70 unrelated pages (their schema had
+  drifted). Commit only the pages you meant to change, or do that sweep by itself.
+- Christmas Party (p103) stays out of all this: it sells, leave it alone.

@@ -1,0 +1,47 @@
+{
+  "_readme": "Words and pictures for refreshed product pages. Read by _tools/refresh-product-pages.js, which owns the short description, the lead picture and the fce:story block on every page listed here. Every song count, format and playlist link must match the product's own files. Guests first: say what the people in the room get, then what the host downloads. No em-dashes. 'dated' lines need a look every year.",
+  "p136": {
+    "title": "St. Patrick's Day Music Bingo: 250 Printable Cards",
+    "meta": "Print 250 St. Patrick's Day music bingo cards, press play on the Spotify or Apple Music playlist, and let the room sing. 29 Irish and pub songs, one download.",
+    "lead": { "image": "st-patricks-day-music-bingo", "alt": "St. Patrick's Day music bingo cards marked with green dots beside a pint of stout and two daubers", "old": "music-bingo-st-patricks-day.png" },
+    "hook": "Irish favorites and beer songs the whole room can shout along to.",
+    "intro": "The Wild Rover, Zombie, Galway Girl, I'm Shipping Up To Boston, and 25 more.",
+    "gets": ["<strong>250 different cards</strong>, two to a page on regular letter paper", "<strong>Song titles in the squares</strong>, so everybody can play", "<strong>A call sheet</strong> to check the winner in seconds", "<strong>The playlist</strong>, 29 songs, ready on Spotify and Apple Music"],
+    "spotify": "https://open.spotify.com/playlist/3ZBCpbliKeGqXUQLvlTfHv",
+    "story": {
+      "h": "Nobody has to know the answer",
+      "p": ["Trivia rewards the know-it-alls. Here your guests hear a song, find the title and mark it. That's the whole game, so the quiet table plays too."],
+      "dated": "March 17 is a Wednesday in 2027. Give people a reason to come out on a weeknight.",
+      "sample": { "image": "music-bingo-st-patricks-day-sample-cards-full.png", "w": 930, "h": 463, "alt": "Two St. Patrick's Day music bingo cards from the pack, with song titles in every square", "cap": "Two of the 250 cards, as they print." }
+    }
+  },
+  "p62": {
+    "title": "Golden Oldies Music Bingo: 250 Printable Cards",
+    "meta": "Golden Oldies music bingo for any age: 250 printable cards with artists or song titles in the squares, a call sheet, and Spotify and Apple Music playlists.",
+    "lead": { "image": "golden-oldies-music-bingo", "alt": "Golden Oldies music bingo cards marked with red dots beside vinyl records on a checkered diner floor", "old": "music-bingo-golden-oldies.jpeg" },
+    "hook": "Elvis, doo-wop, surf and soul. Songs every generation at the table can sing.",
+    "intro": "Jailhouse Rock, My Girl, La Bamba, Stand By Me, Lollipop, and 28 more.",
+    "gets": ["<strong>250 different cards</strong>, two to a page on regular letter paper", "<strong>Two versions</strong>: artists in the squares, or song titles", "<strong>A call sheet</strong> to check the winner in seconds", "<strong>The playlist</strong>, 33 songs, ready on Spotify and Apple Music"],
+    "spotify": "https://open.spotify.com/playlist/2706dBDwenPUgqGXZYodWu",
+    "story": {
+      "h": "Pick how hard they have to think",
+      "p": ["Artist cards get the table arguing over who sang it. Title cards let everyone in, grandkids included. Both versions are in the download, so you can play one after the other."],
+      "sample": { "image": "music-bingo-golden-oldies-sample-cards-full.png", "w": 1056, "h": 536, "alt": "Two Golden Oldies music bingo cards from the pack, with artist names in every square", "cap": "Two cards from the artist version, as they print." }
+    }
+  },
+  "p112": {
+    "title": "Music Bingo Gold Club: All 50 Games, One Payment",
+    "meta": "Fifty music bingo games in one download: 250 cards, a call sheet and a playlist for each. A new night every week for almost a year, for one payment.",
+    "hook": "A new music bingo night every week for almost a year.",
+    "intro": "All 50 games, one payment, and the files are yours to keep and reuse.",
+    "gets": ["<strong>50 complete games</strong>, each with 250 cards, a call sheet and its playlists", "<strong>A night for every crowd</strong>: five decades, movies, TV, country, Motown, disco, and the holidays", "<strong>The Music Bingo Handbook</strong> ebook, the step-by-step guide to running the night", "<strong>1 year free</strong> of <a href=\"https://bingocardgenerator.online/\" target=\"_blank\" rel=\"noopener\">Bingo Card Generator 2.0</a>, to make your own"],
+    "listen": "<a href=\"/goldclubplaylists.html\">Hear all 50 playlists</a> before you buy.",
+    "story": {
+      "picture": { "image": "music-bingo-gold-club-50-games", "alt": "A gold record reading 50 games in front of a wall of music bingo game covers from the Fat City store" },
+      "h": "Your regulars notice repeats",
+      "p": ["One week it's The 80s. Then it's Motown, Movie Soundtracks, Disco, and Road Trip. Each one is a fresh reason to text a friend and come back."],
+      "math": "That works out to <strong>{per}</strong> a game. One at a time, they're {single} each.",
+      "themes": [["Decades", "Golden Oldies, The 60s, The 70s, The 80s, The 90s, The 2000s"], ["Sing-alongs", "Hair Bands, Motown, Disco, 90s R&amp;B, Rowdy Country, One Hit Wonders"], ["Screen nights", "Movie Soundtracks, TV Themes, Cartoons, Video Games"], ["Brain teasers", "Anagrams, Antonyms, Acronyms, Nicknames"], ["Holidays", "St. Patrick's Day, April Fool's Day, Halloween, Christmas"]]
+    }
+  }
+}
