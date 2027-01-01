@@ -78,3 +78,4 @@
   .fp-sizes { grid-template-columns: minmax(0, 1fr); } .fp-list { columns: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .fp-in { transition: none; } .fp-deal .fp-s[data-k] { animation: none; } }
+.fp-body .fp-q + p { margin-top: 20px; }
