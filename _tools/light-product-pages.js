@@ -24,6 +24,8 @@ for (const pid of Object.keys(DATA).filter((k) => /^p\d+$/.test(k) && (!ONLY.len
   for (const w of d.dropGallery || []) s = s.replace(/[ \t]*<a id="wsite-com-product-images-secondary-\d+"[\s\S]*?<\/a>\n?/g, (x) => (x.includes(w) ? "" : x));
   // Only Spotify opens for everyone, so the badge can't promise Apple Music.
   if (!ap) s = s.replace(/(<p class="fce-playlist-badge">)[\s\S]*?<\/p>/, (_m, x) => `${x}<strong>Playlist included.</strong> This pack comes with a ready-made Spotify playlist, so you press play and host. No playlist building, no hunting for songs.</p>`);
+  // The checkout works, so the "moving to our new checkout" note stays hidden before the script loads too.
+  s = s.replace(/(<p class="ls-pending" style=")(?!display:none)/, "$1display:none;");
   const m = esc(d.meta), cover = `${SITE}${UP}${d.cover}`;
   s = s.replace(/(<meta (?:property="og:|name="twitter:|name=")description" content=")[^"]*/g, (_m, x) => x + m);
   let first = true;

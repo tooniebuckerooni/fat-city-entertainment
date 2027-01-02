@@ -2882,6 +2882,7 @@ dl.fce-themes dd { margin: 0; font-size: 15px; line-height: 1.55; color: #ece6f7
 .fce-pl-filter input:focus-visible + label { outline: 3px solid #f2b84b; outline-offset: 2px; }
 .fce-pl-page:has(#fce-pl-starter:checked) .fce-pl-card:not(.is-starter), .fce-pl-page:has(#fce-pl-silver:checked) .fce-pl-card:not(.is-silver) { display: none; }
 .fce-pl-grid-all .fce-pl-card img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; }
+.fce-pl-grid-all .fce-pl-card-body > * { flex: none; }
 .fce-pl-h2 { margin-top: 44px !important; text-align: center; }
 .fce-pl-clubs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 40px; padding: 0; list-style: none; }
 .fce-pl-clubs li { display: flex; flex-direction: column; overflow: hidden; margin: 0; padding: 0 0 18px; border-radius: 12px; background: #17112c; color: #ece6f7; font: 15px/1.5 "Montserrat", Arial, sans-serif; list-style: none; scroll-margin-top: 110px; }
@@ -2907,6 +2908,7 @@ ol.fce-tips li::before { content: counter(tip); position: absolute; left: 0; top
 .fce-post .fce-photos { margin: 0 0 18px; }
 @media (min-width: 701px) { .fce-crowds--list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
+  .fce-pic-right { float: none !important; margin: 0 auto 14px !important; }
   .fce-pl-clubs, .fce-makers { grid-template-columns: minmax(0, 1fr); }
   .fce-pl-filter label { padding: 10px 13px; font-size: 14px; }
   .fce-pl-grid-all { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }

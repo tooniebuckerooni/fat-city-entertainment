@@ -35,6 +35,8 @@ for (const [rel, d] of Object.entries(PAGES)) {
   if (!fs.existsSync(path.join(REPO, "uploads/4/3/3/6/43362499", d.cover))) throw new Error("missing " + d.cover);
   s = s.replace(/<meta property="og:image" content="[^"]*">\n?/g, () => (first ? ((first = false), `<meta property="og:image" content="${SITE}${d.cover}">\n`) : ""));
   s = s.replace(/(<meta name="twitter:image" content=")[^"]*/, (_m, x) => x + SITE + d.cover);
+  // The checkout works, so the "moving to our new checkout" note stays hidden before the script loads too.
+  s = s.replace(/(<p class="ls-pending" style=")(?!display:none)/, "$1display:none;");
   if (d.meta) {
     s = s.replace(/(<meta (?:property="og:|name="twitter:|name=")description" content=")[^"]*/g, (_m, x) => x + esc(d.meta));
     s = s.replace(/("@type": "Product",[\s\S]{0,400}?"description": )"(?:[^"\\]|\\.)*"/, (_m, x) => x + JSON.stringify(d.meta));

@@ -222,6 +222,7 @@ ${steps([["Week 1", "The 80s, with a big sing-along to finish."], ["Week 2", "Ro
 // This one is written the way Dusty talks. Leave it alone, apart from what was broken.
 const party = (s, f) => {
   const fixes = [
+    ['<span style="display: table;width:303px', '<span class="fce-pic-right" style="display: table;width:303px'], // on a phone the troll squeezed the first line
     ["Here is complete instructions in how to create", "Here are complete instructions on how to create"],
     ["Now Over 30 Different Games To Choose From", "Now 50 Different Games To Choose From"],
     ["you can simple play this playlist!", 'you can simply play <a href="https://open.spotify.com/playlist/1yWFWxtdzRxtZvXnVj5mqk" target="_blank" rel="noopener">this playlist</a>! (That one\'s The 80s. <a href="/goldclubplaylists.html">Here are the other 49</a>.)'],
