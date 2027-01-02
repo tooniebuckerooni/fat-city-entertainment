@@ -1,0 +1,61 @@
+{
+  "_about": "The light touch for single games (Dusty, Jan 1 2027: the full redo 'will remove too much character'). The game's own cover, title and theme line stay as he wrote them. Only tidy, fix facts, and name real songs. Nothing here may be reusable on another game's page.",
+  "p160": {
+    "theme": "90s R&B was unique for its blend of soulful melodies, intricate harmonies, and innovative production techniques.",
+    "songs": "TLC, Boyz II Men, Aaliyah, Usher, Brandy, Ginuwine and 37 more.",
+    "answers": "Answers are artists' names in the squares. <strong>Now including a song title version!</strong>",
+    "time": "43 songs, 3 hours 6 minutes",
+    "cover": "music-bingo-90s-rnb.png",
+    "meta": "90s R&B music bingo with 250 printable cards. TLC, Boyz II Men, Aaliyah, Usher and 39 more, with artist and song title versions.",
+    "look": { "image": "90s-rnb-music-bingo", "alt": "Two 90s R&B music bingo cards standing beside the game's cover and a record", "cap": "Destiny's Child, Snoop Dogg and Salt-n-Pepa, all on one card." }
+  },
+  "p63": {
+    "theme": "All the best \"Hair Bands\" from the 70s, 80s, and 90s. A very fun high-energy game! Popular for everyone.",
+    "songs": "Cherry Pie, We're Not Gonna Take It, Unskinny Bop, Dr. Feelgood, Here I Go Again and 26 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "31 songs, 2 hours 17 minutes",
+    "cover": "music-bingo-hair-bands.jpeg",
+    "meta": "All the best \"Hair Bands\" from the 70s, 80s, and 90s. 250 printable music bingo cards with Bon Jovi, Poison, Whitesnake, Twisted Sister and more."
+  },
+  "p110": {
+    "theme": "From \"Spaceman\" to \"Star Wars\" this space-themed Music Bingo game is out of this world!",
+    "songs": "Rocket Man, Starman, Space Cowboy, Supermassive Black Hole, Drops of Jupiter and 24 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "29 songs, 2 hours 5 minutes",
+    "cover": "music-bingo-out-of-this-world.jpeg",
+    "meta": "From \"Spaceman\" to \"Star Wars\" this space-themed music bingo game is out of this world! 250 printable cards, 29 songs, two versions."
+  },
+  "p141": {
+    "theme": "High Energy Country Bangers From the 90s to Today.",
+    "songs": "Save a Horse (Ride a Cowboy), Boot Scootin' Boogie, She Thinks My Tractor's Sexy, Red Solo Cup and 32 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "36 songs, 2 hours 3 minutes",
+    "cover": "music-bingo-rowdy-country.png",
+    "meta": "High energy country bangers from the 90s to today. 250 printable music bingo cards with Shania, Toby Keith, Gretchen Wilson, Luke Combs and more."
+  },
+  "p149": {
+    "theme": "Songs That Copied Other Songs, or \"Soundalikes\". Super Fun and Confusing!",
+    "songs": "Is it Under Pressure or Ice Ice Baby? Ghostbusters or I Want A New Drug? Werewolves of London or All Summer Long? They're all in here.",
+    "answers": "Answers are artists that wrote songs that also start like other songs. Be prepared to be tricked off the bat.</li><li><strong>Now included: a \"Soundalikes\" version</strong> with a different title, so you can play this game at any time of year",
+    "time": "38 songs, 2 hours 24 minutes",
+    "cover": "music-bingo-april-fools-soundalikes.jpeg",
+    "meta": "Songs that copied other songs, or \"Soundalikes\". Super fun and confusing! 250 printable music bingo cards for April Fools or any time of year.",
+    "look": { "image": "april-fools-music-bingo", "alt": "Two April Fools music bingo cards beside the jack-in-the-box cover", "cap": "The artist you hear first might not be the one you need." }
+  },
+  "p62": {
+    "theme": "All your favorites from all the way back to the Malt Shop. The perfect family bingo game!",
+    "songs": "Lollipop, Yakety Yak, Splish Splash, Jailhouse Rock, Great Balls Of Fire and 28 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "33 songs, 1 hour 21 minutes",
+    "cover": "music-bingo-golden-oldies.jpeg",
+    "meta": "All your favorites from all the way back to the Malt Shop. 250 printable music bingo cards with Elvis, Buddy Holly, The Beach Boys and more."
+  },
+  "p136": {
+    "theme": "Plenty of Irish songs and songs about beer!",
+    "songs": "I'm Shipping Up To Boston, The Wild Rover, Seven Drunken Nights, Whiskey In The Jar, Sad Leprechaun and 24 more.",
+    "answers": "Answers are traditional Irish and beer drinking tunes for your St. Patrick's Day festivities",
+    "time": "29 songs, 1 hour 47 minutes",
+    "cover": "music-bingo-st-patricks-day.png",
+    "meta": "Plenty of Irish songs and songs about beer! 250 printable St. Patrick's Day music bingo cards, from The Wild Rover to I'm Shipping Up To Boston."
+  }
+}

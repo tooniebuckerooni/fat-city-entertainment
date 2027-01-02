@@ -2868,3 +2868,6 @@ dl.fce-themes dd { margin: 0; font-size: 15px; line-height: 1.55; color: #ece6f7
   .fce-crowds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fce-cards h1 { font-size: 27px; }
 }
+.fce-look { margin: 18px 0 0; }
+.fce-look img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.fce-look figcaption { margin-top: 6px; font-size: 14px; color: #6b6b6b; }
