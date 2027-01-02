@@ -7,7 +7,11 @@
     "time": "43 songs, 3 hours 6 minutes",
     "cover": "music-bingo-90s-rnb.png",
     "meta": "90s R&B music bingo with 250 printable cards. TLC, Boyz II Men, Aaliyah, Usher and 39 more, with artist and song title versions.",
-    "look": { "image": "90s-rnb-music-bingo", "alt": "Two 90s R&B music bingo cards standing beside the game's cover and a record", "cap": "Destiny's Child, Snoop Dogg and Salt-n-Pepa, all on one card." }
+    "look": {
+      "image": "90s-rnb-music-bingo",
+      "alt": "Two 90s R&B music bingo cards standing beside the game's cover and a record",
+      "cap": "Destiny's Child, Snoop Dogg and Salt-n-Pepa, all on one card."
+    }
   },
   "p63": {
     "theme": "All the best \"Hair Bands\" from the 70s, 80s, and 90s. A very fun high-energy game! Popular for everyone.",
@@ -40,7 +44,11 @@
     "time": "38 songs, 2 hours 24 minutes",
     "cover": "music-bingo-april-fools-soundalikes.jpeg",
     "meta": "Songs that copied other songs, or \"Soundalikes\". Super fun and confusing! 250 printable music bingo cards for April Fools or any time of year.",
-    "look": { "image": "april-fools-music-bingo", "alt": "Two April Fools music bingo cards beside the jack-in-the-box cover", "cap": "The artist you hear first might not be the one you need." }
+    "look": {
+      "image": "april-fools-music-bingo",
+      "alt": "Two April Fools music bingo cards beside the jack-in-the-box cover",
+      "cap": "The artist you hear first might not be the one you need."
+    }
   },
   "p62": {
     "theme": "All your favorites from all the way back to the Malt Shop. The perfect family bingo game!",
@@ -57,5 +65,305 @@
     "time": "29 songs, 1 hour 47 minutes",
     "cover": "music-bingo-st-patricks-day.png",
     "meta": "Plenty of Irish songs and songs about beer! 250 printable St. Patrick's Day music bingo cards, from The Wild Rover to I'm Shipping Up To Boston."
+  },
+  "p113": {
+    "theme": "Chock-full of angst, this game is a must have for fans of the 90s.",
+    "songs": "Black Hole Sun, Under the Bridge, Just A Girl, Zombie, Mr. Jones and 25 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "30 songs, 2 hours 9 minutes",
+    "cover": "music-bingo-the-90s.jpeg",
+    "meta": "The 90s, chock-full of angst. 250 printable music bingo cards with Nirvana, No Doubt, Pearl Jam, Alice In Chains and more, in two versions."
+  },
+  "p97": {
+    "theme": "No Halloween party will be complete without it. Celebrate the best of Halloween music with this spooky edition!",
+    "songs": "Thriller, Monster Mash, Ghostbusters, Werewolves of London, The Addams Family and 25 more.",
+    "answers": "Answers are spooky song titles",
+    "time": "30 songs, 2 hours 2 minutes",
+    "cover": "music-bingo-halloween-party.jpeg",
+    "meta": "No Halloween party is complete without it. 250 printable Halloween music bingo cards, from Thriller and Monster Mash to Werewolves of London.",
+    "look": {
+      "image": "halloween-party-music-bingo",
+      "alt": "Two Halloween Party music bingo cards beside the haunted house cover and two jack-o-lanterns",
+      "cap": "Hells Bells, Creep and Bark at the Moon. Mind the pumpkins."
+    }
+  },
+  "p109": {
+    "theme": "\"Hold My Hand\" and crumple your \"Bubble Toes\", this Music Bingo game will have your body trembling!",
+    "songs": "Footloose, Fat Lip, Hips Don't Lie, Hungry Eyes, Jar of Hearts and 30 more.",
+    "answers": "Answers are all songs with different BODY PARTS in the title",
+    "time": "35 songs, 2 hours 13 minutes",
+    "cover": "music-bingo-body-parts.png",
+    "meta": "\"Hold My Hand\" and crumple your \"Bubble Toes\". 250 printable music bingo cards where every song has a body part in the title."
+  },
+  "p144": {
+    "theme": "The 80s is maybe the most popular nostalgic era! High energy pop, rock, and over-the-top ballads which everyone can sing along to.",
+    "songs": "Glory Days, I Won't Back Down, Rock Me Amadeus, Take Me Home Tonight, Invisible Touch and 30 more.",
+    "answers": "Answers are artists from the 80s. <strong>Now including a song title version!</strong>",
+    "time": "35 songs, 2 hours 20 minutes",
+    "cover": "music-bingo-the-80s.png",
+    "meta": "High energy pop, rock, and over-the-top ballads from the 80s. 250 printable music bingo cards with Queen, Wham!, Van Halen, Falco and more."
+  },
+  "p146": {
+    "theme": "Energetic, newer music that will get your crowd on their feet.",
+    "songs": "Hot In Herre, Sk8er Boi, SexyBack, Crank That, Seven Nation Army and 29 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "34 songs, 2 hours 7 minutes",
+    "cover": "music-bingo-the-2000s.png",
+    "meta": "Energetic 2000s music that will get your crowd on their feet. 250 printable bingo cards with Outkast, Nelly, Avril Lavigne, Lady Gaga and more."
+  },
+  "p115": {
+    "theme": "The era of disco and rock battles. Fun tunes everyone will enjoy.",
+    "songs": "Dancing Queen, Stayin' Alive, I Will Survive, Tiny Dancer, Sweet Home Alabama and 31 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "36 songs, 2 hours 23 minutes",
+    "cover": "music-bingo-the-70s.jpeg",
+    "meta": "The era of disco and rock battles. 250 printable 70s music bingo cards with ABBA, the Bee Gees, Black Sabbath, Dolly Parton and more."
+  },
+  "p153": {
+    "theme": "Get out the Go-Go boots and Lava Lamps, this fun game will take you back...",
+    "songs": "Good Vibrations, Louie Louie, My Boyfriend's Back, Delilah, Spinning Wheel and 33 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "38 songs, 1 hour 52 minutes",
+    "cover": "music-bingo-the-60s.png",
+    "meta": "Get out the Go-Go boots and Lava Lamps. 250 printable 60s music bingo cards with The Monkees, The Supremes, Elvis, The Doors and more."
+  },
+  "p92": {
+    "theme": "Fun fun music all with food in the titles! Cherry Pie, Blueberry Hill, Peaches! The perfect game to work up an appetite!",
+    "songs": "Pour Some Sugar On Me, Chicken Fried, Banana Pancakes, The Ketchup Song, Raspberry Beret and 23 more.",
+    "answers": "Answers are song titles with types of food in them",
+    "time": "28 songs, 1 hour 48 minutes",
+    "cover": "music-bingo-food-fight.jpeg",
+    "meta": "Cherry Pie, Blueberry Hill, Peaches! 250 printable music bingo cards, all with food in the titles. The perfect game to work up an appetite."
+  },
+  "p138": {
+    "theme": "Celebrate originality in songwriting. All songs have \"Baby\" in the title.",
+    "songs": "Ice Ice Baby, Baby Got Back, Always Be My Baby, Bossa Nova Baby, Cry Baby and 24 more.",
+    "answers": "Answers are all songs with \"Baby\" in the title, plus one sneaky \"Babe\"",
+    "time": "29 songs, 1 hour 40 minutes",
+    "cover": "music-bingo-a-bunch-of-babies.png",
+    "meta": "Celebrate originality in songwriting: 29 songs with \"Baby\" in the title, from Ice Ice Baby to Baby Got Back, on 250 printable bingo cards."
+  },
+  "p132": {
+    "theme": "This is the Pink Cadillac of music bingo games. A night Mustang Sally will remember forever... Fun for most groups and ages.",
+    "songs": "Life is a Highway, Hit the Road Jack, I Can't Drive 55, Little Red Corvette, Car Wash and 29 more.",
+    "answers": "Answers are all songs with fun words from a road trip",
+    "time": "34 songs, 2 hours 9 minutes",
+    "cover": "music-bingo-road-trip.jpeg",
+    "meta": "The Pink Cadillac of music bingo games. 250 printable Road Trip cards, with Life is a Highway, Hit the Road Jack, Low Rider and more."
+  },
+  "p145": {
+    "theme": "A super fantastic game enjoyable for all ages. Each song has a color in the title.",
+    "songs": "Yellow Submarine, Purple Haze, Back In Black, White Wedding, The Purple People Eater and 29 more.",
+    "answers": "Answers are song titles with colors in them",
+    "time": "34 songs, 2 hours 10 minutes",
+    "cover": "music-bingo-colors.png",
+    "meta": "A super fantastic game for all ages. Every song has a color in the title, from Yellow Submarine to Purple Haze, on 250 printable bingo cards."
+  },
+  "p124": {
+    "theme": "Sports, Sports, Sports, Sports, Sports, Sports..... Fun game songs and \"pump-up\" tunes. Try out a round before the \"Big Game\".",
+    "songs": "We Will Rock You, Jump Around, Eye of the Tiger, Take Me Out to the Ball Game, Sweet Caroline and 24 more.",
+    "answers": "Answers are songs that you'll hear in a sports arena",
+    "time": "29 songs, 2 hours 11 minutes",
+    "cover": "music-bingo-stadium-songs.jpeg",
+    "meta": "Sports, sports, sports. 250 printable Stadium Songs bingo cards with We Will Rock You, Jump Around and more. Try a round before the \"Big Game\"."
+  },
+  "p158": {
+    "theme": "All you get is the first letters of the artist's name. You have to figure it out from there. An instant classic for more difficult music trivia enthusiasts.",
+    "songs": "TLC and DMX are the easy ones. Then come SOAD, MCR, DCFC and BTO.",
+    "answers": "Answers are acronyms, the first letters of the artist's name",
+    "time": "42 songs, 2 hours 45 minutes",
+    "cover": "music-bingo-acronyms.png",
+    "meta": "All you get is the first letters of the artist's name: TLC, ELO, SOAD, DCFC. 250 printable music bingo cards for harder music trivia fans.",
+    "look": {
+      "image": "acronyms-music-bingo",
+      "alt": "Two Acronyms music bingo cards beside the game cover and letter tiles that spell YOLO",
+      "cap": "Yes, the free space says YOLO!"
+    },
+    "more": "Featured in <a href=\"/triviahostresources/new-music-bingo-packs-worth-trying/\">6 New Music Bingo Packs Just Landed in the Trivia Store</a>."
+  },
+  "p102": {
+    "theme": "As seen on TV. Plenty of new and old TV theme songs.",
+    "songs": "Seinfeld, Cheers, Knight Rider, The Munsters, The X-Files, Game of Thrones and 34 more.",
+    "answers": "Answers are TV show titles",
+    "time": "40 songs, 54 minutes",
+    "cover": "music-bingo-tv-shows-1.png",
+    "meta": "As seen on TV. 40 theme songs, new and old, from The Munsters and Cheers to Game of Thrones, on 250 printable music bingo cards."
+  },
+  "p163": {
+    "theme": "Maybe even better than the 1st?? Plenty of fun to recognize TV theme songs from our past.",
+    "songs": "Gilligan's Island, M*A*S*H, The Golden Girls, Full House, COPS, Stranger Things and 49 more.",
+    "answers": "Answers are TV show titles",
+    "time": "55 songs, 1 hour 15 minutes",
+    "cover": "music-bingo-tv-shows-2.png",
+    "meta": "Maybe even better than the 1st?? 55 more TV theme songs, from Gilligan's Island to Stranger Things, on 250 printable music bingo cards.",
+    "look": {
+      "image": "tv-themes-2-music-bingo",
+      "alt": "Two TV Themes 2 music bingo cards beside an old television showing the game cover",
+      "cap": "South Park, Rugrats and Mr. Rogers, all on one card."
+    },
+    "more": "Featured in <a href=\"/triviahostresources/new-music-bingo-packs-worth-trying/\">6 New Music Bingo Packs Just Landed in the Trivia Store</a>."
+  },
+  "p106": {
+    "theme": "Can you remember the movie from its theme song? The perfect game for Bingo nights with your cinema-loving friends!",
+    "songs": "My Heart Will Go On, Danger Zone, Lose Yourself, Skyfall, Kiss From a Rose and 24 more.",
+    "answers": "Answers are movie titles. You must figure out where the song came from",
+    "time": "29 songs, 2 hours",
+    "cover": "music-bingo-movie-soundtracks-1.jpeg",
+    "meta": "Can you remember the movie from its song? 250 printable music bingo cards with Danger Zone, Skyfall, Lose Yourself and more movie songs."
+  },
+  "p111": {
+    "theme": "Battle of the sexes, all songs have Boy/Girl Man/Woman in the title.",
+    "songs": "Girls Just Want To Have Fun, The Boys Are Back In Town, Jessie's Girl, Man! I Feel Like A Woman!, Maneater and 32 more.",
+    "answers": "Answers are songs with a Girl, Boy, Man, Woman, Guy or Lady in the title",
+    "time": "37 songs, 2 hours 18 minutes",
+    "cover": "music-bingo-girls-vs-boys.jpeg",
+    "meta": "Battle of the sexes! 250 printable music bingo cards, from Girls Just Want To Have Fun to The Boys Are Back In Town and Jessie's Girl."
+  },
+  "p116": {
+    "theme": "I hope you're ready for a tough one. Before you can \"dob\" off your square, you must un-jumble the artist's name!",
+    "songs": "A FAT MOLE is Meat Loaf. BEER BOGS is Bob Seger. You're on your own for MAPLE JAR.",
+    "answers": "Answers are artists' names, but jumbled into anagrams",
+    "time": "32 songs, 2 hours 23 minutes",
+    "cover": "music-bingo-anagrams.jpeg",
+    "meta": "A FAT MOLE is Meat Loaf. Un-jumble the artist before you can \"dob\" your square. 250 printable Anagrams music bingo cards for a tougher night."
+  },
+  "p114": {
+    "theme": "You have to figure out the opposite of the band names before you can make a Bingo.",
+    "songs": "Clothed Gentlemen is Barenaked Ladies. Silent Tails is Talking Heads. Good luck with Shallow Red Nothing.",
+    "answers": "Answers are the OPPOSITE of the artist's name",
+    "time": "27 songs, 1 hour 47 minutes",
+    "cover": "music-bingo-antonyms.png",
+    "meta": "Clothed Gentlemen is Barenaked Ladies. Figure out the opposite of each band name to make a Bingo. 250 printable Antonyms music bingo cards."
+  },
+  "p121": {
+    "theme": "A great and casual game everyone will enjoy. Beachy tunes from all eras.",
+    "songs": "Margaritaville, Kokomo, Surfin' U.S.A., Wipe Out, Buy Me a Boat and 25 more.",
+    "answers": "Answers are song titles",
+    "time": "30 songs, 1 hour 40 minutes",
+    "cover": "music-bingo-lifes-a-beach.jpeg",
+    "meta": "Beachy tunes from all eras. 250 printable Life's A Beach music bingo cards with Margaritaville, Kokomo, Surfin' U.S.A., Wipe Out and more."
+  },
+  "p143": {
+    "theme": "Classic soul music from Detroit that will uplift your heart and get your crowd dancing and shakin!",
+    "songs": "I Want You Back, Please Mr. Postman, I Heard It Through The Grapevine, Do You Love Me, Superstition and 27 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "32 songs, 2 hours 3 minutes",
+    "cover": "music-bingo-motown.png",
+    "meta": "Classic soul music from Detroit that will get your crowd dancing and shakin! 250 printable Motown bingo cards with The Temptations and more.",
+    "look": {
+      "image": "motown-music-bingo",
+      "alt": "Two Motown music bingo cards beside the game cover and a record",
+      "cap": "Diana Ross, Edwin Starr and The Isley Brothers, all on one card."
+    }
+  },
+  "p159": {
+    "theme": "Disco, the greatest genre of music, emerged in the 1970s as a cultural phenomenon. Its infectious rhythm, pulsating beats, and vibrant energy brought people together on dance floors, celebrating diversity and self-expression.",
+    "songs": "Le Freak, Funkytown, We Are Family, Boogie Wonderland, I Will Survive and 30 more.",
+    "answers": "Answers are disco artists. <strong>Now including a song title version!</strong>",
+    "time": "35 songs, 2 hours 51 minutes",
+    "cover": "music-bingo-disco.jpeg",
+    "meta": "Disco, the greatest genre of music. 250 printable bingo cards with Donna Summer, Chic, the Bee Gees, Earth Wind & Fire and more, two versions.",
+    "look": {
+      "image": "disco-music-bingo",
+      "alt": "Two Disco music bingo cards beside the game cover, a record and a mirror ball",
+      "cap": "ABBA, Rick James and Thelma Houston, all under one mirror ball."
+    }
+  },
+  "p148": {
+    "theme": "Hot guitar riffs, right out of the gate. A fantastic game for rock and rollers, and all lovers of epic bangers.",
+    "songs": "Smoke on the Water, Thunderstruck, Whole Lotta Love, La Grange, Sweet Home Alabama and 31 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "36 songs, 2 hours 28 minutes",
+    "cover": "music-bingo-guitar-gods.jpeg",
+    "meta": "Hot guitar riffs, right out of the gate. 250 printable Guitar Gods music bingo cards with Led Zeppelin, AC/DC, Hendrix, ZZ Top and more."
+  },
+  "p167": {
+    "theme": "Fast, loud and over before anyone gets comfortable, which is exactly how a round should feel.",
+    "songs": "Blitzkrieg Bop, Anarchy in the U.K., Rock the Casbah, Holiday in Cambodia, American Idiot and 33 more.",
+    "answers": "Answers are song titles in the squares",
+    "time": "38 songs",
+    "cover": "punk-rock-music-bingo.png",
+    "meta": "Three chords and bad attitudes. 250 printable Punk Rock music bingo cards with Blitzkrieg Bop, Rock the Casbah and 36 more songs.",
+    "look": {
+      "image": "punk-rock-music-bingo-cards",
+      "alt": "Two Punk Rock music bingo cards beside the game cover and a guitar amp",
+      "cap": "Bro Hymn, Time Bomb and Suspect Device. Crank it."
+    },
+    "spotify": "https://open.spotify.com/playlist/15cE6XVadnlh6iwblxIScl",
+    "dropGallery": [
+      "golden-oldies"
+    ]
+  },
+  "p95": {
+    "theme": "The perfect game to entertain your squad with songs from classic video games and new!",
+    "songs": "Pac-Man, Tetris, Frogger, Donkey Kong Country, Skyrim, Fortnite and 24 more.",
+    "answers": "Answers are titles of video games",
+    "time": "30 songs, 1 hour 30 minutes",
+    "cover": "music-bingo-video-games.jpeg",
+    "meta": "Entertain your squad with songs from classic video games and new, from Pac-Man and Tetris to Fortnite, on 250 printable music bingo cards."
+  },
+  "p133": {
+    "theme": "Fun for all ages. Enjoy a colorful journey down memory lane with classics, and some newer, cartoon, movies, and shows.",
+    "songs": "The Flintstones, SpongeBob SquarePants, Darkwing Duck, Inspector Gadget, The Lion King, Frozen and 31 more.",
+    "answers": "Answers are the names of popular cartoon shows and movies",
+    "time": "37 songs, 1 hour 23 minutes",
+    "cover": "music-bingo-cartoons.jpeg",
+    "meta": "A colorful journey down memory lane. 250 printable Cartoons music bingo cards, from The Flintstones and DuckTales to Frozen. Fun for all ages."
+  },
+  "p117": {
+    "theme": "I hope you're ready for a tough one, but very fun for audiophiles! Answer each square with the Artist's Nickname...",
+    "songs": "The Boss, The King, Slow Hand, Walrus of Love, Mr. Las Vegas. Who's who?",
+    "answers": "Answers are artists' popular pseudonyms",
+    "time": "25 songs, 1 hour 40 minutes",
+    "cover": "music-bingo-nicknames.jpeg",
+    "meta": "The Boss, Slow Hand, Walrus of Love. Match the song to the artist's nickname. 250 printable Nicknames music bingo cards, tough but very fun."
+  },
+  "p129": {
+    "theme": "Have a great time arguing if it was \"better than the original\". Very fun songs that may stump you in the first seconds...",
+    "songs": "Hurt, The Sound of Silence, Smooth Criminal, Mad World, Landslide and 34 more.",
+    "answers": "Answers are song titles from a cover artist, not the original",
+    "time": "39 songs, 2 hours 34 minutes",
+    "cover": "music-bingo-cover-tunes.jpeg",
+    "meta": "Argue all night if it was \"better than the original\". 250 printable Cover Tunes music bingo cards with Hurt, Mad World, Landslide and more."
+  },
+  "p156": {
+    "theme": "This is a really fun game that will go all over the place! From 1 to 867-5309, each song is more bizarre and entertaining than the last. Many different ages and genres, definitely worth checking out.",
+    "songs": "99 Problems, 9 to 5, 1999, Mambo No. 5, 50 Ways to Leave Your Lover and 37 more.",
+    "answers": "Answers are song titles with NUMBERS in the title",
+    "time": "42 songs, 2 hours 42 minutes",
+    "cover": "music-bingo-numbers.jpeg",
+    "meta": "From 1 to 867-5309, every song has a number in the title and each is more bizarre than the last. 250 printable Numbers music bingo cards."
+  },
+  "p100": {
+    "theme": "Can you name the Country the Musicians are from? A tough one, but fun!",
+    "songs": "Thunderstruck, Gangnam Style, Barbie Girl, Take on Me, Rock Me Amadeus. So where are they all from?",
+    "answers": "Answers are countries that the artist is from",
+    "time": "25 songs, 1 hour 43 minutes",
+    "cover": "music-bingo-countries.jpeg",
+    "meta": "Can you name the country the musicians are from? A tough one, but fun! 250 printable Countries music bingo cards, from Jamaica to Norway."
+  },
+  "p122": {
+    "theme": "Travel around the world in an evening. Fun and challenging game for your worldly audience.",
+    "songs": "Walking in Memphis, Viva Las Vegas, London Calling, Detroit Rock City, Drinking in L.A. and 24 more.",
+    "answers": "Answers are names of cities",
+    "time": "29 songs, 1 hour 38 minutes",
+    "cover": "music-bingo-cities.jpeg",
+    "meta": "Travel around the world in an evening. 250 printable Cities music bingo cards with Walking in Memphis, London Calling, Viva Las Vegas and more."
+  },
+  "p71": {
+    "theme": "Lion Sleeps Tonight, War Pigs, Monkey Wrench, Gorilla, Pony, Cat People, Hound Dog. It keeps going and going. Fun fun music trivia!",
+    "songs": "Eye of the Tiger, Rock Lobster, I Am The Walrus, Who Let The Dogs Out, The Hamster Dance Song and 29 more.",
+    "answers": "Answers are songs with animals in the titles",
+    "time": "34 songs, 2 hours 28 minutes",
+    "cover": "music-bingo-zoo-rock.jpeg",
+    "meta": "War Pigs, Monkey Wrench, Hound Dog. It keeps going and going. 250 printable Zoo Rock music bingo cards with an animal in every title."
+  },
+  "p72": {
+    "theme": "The perfect game for Mother's Day or any other party moms are invited to!",
+    "songs": "Stacy's Mom, Mamma Mia, Mother, Mama Said Knock You Out and 25 more.",
+    "answers": "Answers are artists in the squares. <strong>Song title version now included too!</strong>",
+    "time": "29 songs, 1 hour 59 minutes",
+    "cover": "music-bingo-rocker-moms.jpeg",
+    "meta": "The perfect game for Mother's Day or any party moms are invited to! 250 printable Rocker Moms music bingo cards with Stacy's Mom, Mother and more."
   }
 }

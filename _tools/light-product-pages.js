@@ -14,12 +14,16 @@ for (const pid of Object.keys(DATA).filter((k) => /^p\d+$/.test(k) && (!ONLY.len
   const file = fs.readdirSync(dir).filter((f) => f.endsWith(".html")).map((f) => path.join(dir, f)).find((f) => !/http-equiv="refresh"/i.test(fs.readFileSync(f, "utf8")));
   let s = fs.readFileSync(file, "utf8"); const before = s;
   const at = s.indexOf('id="wsite-com-product-short-description"'), box = s.slice(at, s.indexOf("fce:playlist-slot", at));
-  const sp = (box.match(/href="(https:\/\/open\.spotify\.com\/[^"]+)"/) || [])[1], ap = (box.match(/href="(https:\/\/(?:music|itunes)\.apple\.com\/[^"]+)"/) || [])[1];
-  if (!sp || !ap) throw new Error(pid + ": playlist links not found");
+  const sp = (box.match(/href="(https:\/\/open\.spotify\.com\/[^"]+)"/) || [])[1] || d.spotify, ap = (box.match(/href="(https:\/\/(?:music|itunes)\.apple\.com\/[^"]+)"/) || [])[1];
+  if (!sp || (!ap && !d.spotify)) throw new Error(pid + ": playlist links not found");
   const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
   const look = d.look ? `<figure class="fce-look"><picture><source srcset="${UP}${d.look.image}.webp" type="image/webp"><img src="${UP}${d.look.image}.jpg" width="900" height="600" alt="${esc(d.look.alt)}" loading="lazy" decoding="async"></picture><figcaption>${amp(d.look.cap)}</figcaption></figure>` : "";
-  const desc = `<div class="paragraph fce-pitch"><p class="fce-pitch__hook">${amp(d.theme)}</p><p>${amp(d.songs)}</p><ul><li>250 randomized music bingo cards, made to print perfectly (landscape) on regular letter paper</li><li>${amp(d.answers)}</li><li>Callsheet</li></ul><p><strong>${d.time}.</strong> Play about 60 seconds of each song. Go for a Line, 4 Corners, or a Blackout! <strong>Or make up your own Bingos!</strong></p><p>Follow the playlist and go: ${a(sp, "Spotify")} or ${a(ap, "Apple Music")}. ${a("https://www.tunemymusic.com/transfer", "Copy it to any other app")}.</p>${look}</div>`;
+  const desc = `<div class="paragraph fce-pitch"><p class="fce-pitch__hook">${amp(d.theme)}</p><p>${amp(d.songs)}</p><ul><li>250 randomized music bingo cards, made to print perfectly (landscape) on regular letter paper</li><li>${amp(d.answers)}</li><li>Callsheet</li></ul><p><strong>${d.time}.</strong> Play about 60 seconds of each song. Go for a Line, 4 Corners, or a Blackout! <strong>Or make up your own Bingos!</strong></p><p>Follow the playlist and go: ${a(sp, "Spotify")}${ap ? " or " + a(ap, "Apple Music") : ""}. ${a("https://www.tunemymusic.com/transfer", "Copy it to any other app")}.</p>${d.more ? `<p>${d.more}</p>` : ""}${look}</div>`;
   s = s.replace(/(<div id="wsite-com-product-short-description"[^>]*>)[\s\S]*?<\/div>(\s*<\/div>)/, (_m, x, c) => `${x}\n\t\t\t\t\t\t${desc}${c}`);
+  // Pictures of a different game that were left in the gallery.
+  for (const w of d.dropGallery || []) s = s.replace(/[ \t]*<a id="wsite-com-product-images-secondary-\d+"[\s\S]*?<\/a>\n?/g, (x) => (x.includes(w) ? "" : x));
+  // Only Spotify opens for everyone, so the badge can't promise Apple Music.
+  if (!ap) s = s.replace(/(<p class="fce-playlist-badge">)[\s\S]*?<\/p>/, (_m, x) => `${x}<strong>Playlist included.</strong> This pack comes with a ready-made Spotify playlist, so you press play and host. No playlist building, no hunting for songs.</p>`);
   const m = esc(d.meta), cover = `${SITE}${UP}${d.cover}`;
   s = s.replace(/(<meta (?:property="og:|name="twitter:|name=")description" content=")[^"]*/g, (_m, x) => x + m);
   let first = true;
